@@ -5,19 +5,14 @@ import Link from "next/link";
 import { useState } from "react";
 import type { CardProduct } from "@/lib/commerce/card";
 import { Price } from "@/components/ui/Price";
-import { useBag } from "@/components/store/store";
-import { PlusIcon, CloseIcon } from "@/components/ui/Icons";
 
 /**
  * Editorial product card: the image dominates; text is small and quiet.
  * Desktop hover steps through the product photos (on-model first) as the
- * pointer moves across the image, and reveals quick add.
+ * pointer moves across the image.
  */
 export function ProductCard({ product, priority = false, sizes = "(min-width:1280px) 25vw, (min-width:768px) 33vw, 50vw", initialColor }: { product: CardProduct; priority?: boolean; sizes?: string; initialColor?: string }) {
   const [colorSlug, setColorSlug] = useState(initialColor ?? product.colors[0]?.slug);
-  const [quick, setQuick] = useState(false);
-  const [added, setAdded] = useState<string | null>(null);
-  const { add } = useBag();
   const color = product.colors.find((c) => c.slug === colorSlug) ?? product.colors[0];
   const href = `/products/${product.handle}${colorSlug !== product.colors[0]?.slug ? `?color=${colorSlug}` : ""}`;
   const name = product.title.replace(/^MASAL\s+/, "");
@@ -37,19 +32,8 @@ export function ProductCard({ product, priority = false, sizes = "(min-width:128
     setShown(1 + Math.floor(x * n));
   }
 
-  function quickAdd(size: string) {
-    const v = variantsForColor.find((x) => x.size === size);
-    if (!v || !v.available) return;
-    add({ variantId: v.id, handle: product.handle, title: product.title, color: color.slug, colorName: color.name, size, price: v.price, image: color.front, maxQuantity: v.qty });
-    setAdded(size);
-    setTimeout(() => {
-      setAdded(null);
-      setQuick(false);
-    }, 1400);
-  }
-
   return (
-    <article className="group/card relative" onMouseLeave={() => setQuick(false)}>
+    <article className="group/card relative">
       <div className="relative aspect-[4/5] overflow-hidden bg-tile">
         <Link
           href={href}
@@ -102,49 +86,6 @@ export function ProductCard({ product, priority = false, sizes = "(min-width:128
           </span>
         )}
 
-        {/* Quick add — desktop: bar on hover; mobile: + button */}
-        {!soldOut && (
-          <>
-            <button
-              type="button"
-              onClick={() => setQuick((v) => !v)}
-              className="absolute bottom-3 right-3 flex h-9 w-9 items-center justify-center bg-white/95 text-espresso md:hidden"
-              aria-label={quick ? "Close quick add" : `Quick add ${name}`}
-              aria-expanded={quick}
-            >
-              {quick ? <CloseIcon size={15} /> : <PlusIcon size={16} />}
-            </button>
-            <div
-              className={`absolute inset-x-0 bottom-0 bg-white/95 backdrop-blur-sm transition-[transform,translate,opacity] duration-500 ease-[var(--ease-luxe)] md:translate-y-full md:opacity-0 md:group-hover/card:translate-y-0 md:group-hover/card:opacity-100 md:focus-within:translate-y-0 md:focus-within:opacity-100 ${
-                quick ? "max-md:translate-y-0 max-md:opacity-100" : "max-md:pointer-events-none max-md:translate-y-full max-md:opacity-0"
-              }`}
-              role="group"
-              aria-label="Select a size to add to bag"
-            >
-              <p className="pt-3 text-center text-[9.5px] font-medium uppercase tracking-[0.2em] text-muted">{added ? "Added to bag" : "Quick add"}</p>
-              <div className="flex flex-wrap justify-center gap-x-1 px-2 pb-3 pt-1.5">
-                {product.sizes.map((s) => {
-                  const v = variantsForColor.find((x) => x.size === s);
-                  const ok = !!v?.available;
-                  return (
-                    <button
-                      key={s}
-                      type="button"
-                      disabled={!ok}
-                      onClick={() => quickAdd(s)}
-                      className={`h-8 min-w-8 px-1.5 text-[11.5px] tabular-nums transition-colors ${
-                        added === s ? "bg-espresso text-ivory" : "text-espresso hover:underline hover:underline-offset-4"
-                      } disabled:cursor-not-allowed disabled:text-stone disabled:line-through`}
-                      aria-label={`Add size ${s}${ok ? "" : " (sold out)"}`}
-                    >
-                      {s}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          </>
-        )}
       </div>
 
       <div className="mt-4 text-center">

@@ -223,16 +223,9 @@ function useIsDesktop() {
   return desktop;
 }
 
-/** Discreet, honest label for images that are not photographs. */
-function ImageBadge({ image }: { image: ProductImage }) {
-  if (!image.rendered && !image.generated) return null;
-  const text = image.generated ? "AI-generated image" : "3D render";
-  const title = image.generated ? "This image was generated with AI to visualise the garment; it is not a photograph." : "This image is a computer-generated 3D render of the garment, not a photograph.";
-  return (
-    <span className="pointer-events-none absolute left-3 top-3 bg-white/80 px-2 py-0.5 text-[9px] font-medium uppercase tracking-[0.16em] text-muted" title={title}>
-      {text}
-    </span>
-  );
+/** Image labels are switched off for now (images are labelled in their alt text). */
+function ImageBadge(_props: { image: ProductImage }) {
+  return null;
 }
 
 /**
@@ -335,8 +328,6 @@ function Lightbox({ images, start, title, onClose }: { images: ProductImage[]; s
       <div className="flex h-16 shrink-0 items-center justify-between px-4 md:px-8">
         <p className="label text-muted" aria-live="polite">
           {i + 1} / {images.length}
-          {img.rendered && <span className="ml-3 text-[10px]">· 3D render</span>}
-          {img.generated && <span className="ml-3 text-[10px]">· AI-generated image</span>}
         </p>
         <div className="flex items-center gap-1">
           <button type="button" className="flex h-11 w-11 items-center justify-center hover:bg-cream" onClick={() => setZoom((z) => Math.min(3, z + 0.75))} aria-label="Zoom in">

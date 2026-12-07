@@ -157,15 +157,11 @@ await step("Journey: home → collection → filter/sort → product → add to 
   await ctx.close();
 });
 
-// 4. Quick add from product card + market/currency switch.
-await step("Quick add from card + currency switch", async () => {
+// 4. Market/currency switch updates prices on cards.
+await step("Currency switch updates card prices", async () => {
   const { ctx, page } = await newPage();
   await page.goto(BASE + "/collections/sets", { waitUntil: "networkidle" });
-  const card = page.locator("main article").first();
-  await card.hover();
-  await card.getByRole("group", { name: /select a size/i }).getByRole("button", { name: "Add size M" }).click();
-  await page.getByRole("dialog", { name: /bag/i }).waitFor();
-  await page.keyboard.press("Escape");
+  assert((await page.locator("main article button[aria-label^='Quick add']").count()) === 0, "quick add should be removed");
   await page.locator("footer select").first().selectOption("US");
   await page.waitForTimeout(200);
   const txt = await page.locator("main article").first().textContent();
