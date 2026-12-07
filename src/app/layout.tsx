@@ -68,6 +68,8 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
+const HERO_LOCK = `(function(){var d=document.documentElement,w=innerWidth;function s(){d.style.setProperty("--hero-vh",innerHeight+"px")}s();addEventListener("resize",function(){if(innerWidth!==w){w=innerWidth;s()}})})()`;
+
 export default async function RootLayout({ children }: LayoutProps<"/">) {
   const [products, settings] = await Promise.all([getProducts(), getSiteSettings()]);
   return (
@@ -76,6 +78,13 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         <script
           // mark JS availability before paint so reveal animations never hide content without JS
           dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }}
+        />
+        <script
+          // Phones: lock the hero height to the viewport measured on load (--hero-vh).
+          // Some mobile browsers change the viewport height while the address bar
+          // hides during scrolling, which made the hero image rescale (a visible zoom).
+          // Only a width change (rotation) re-measures.
+          dangerouslySetInnerHTML={{ __html: HERO_LOCK }}
         />
       </head>
       <body>

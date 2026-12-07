@@ -15,8 +15,10 @@ export function Hero() {
   const { props: { srcSet: desktop } } = getImageProps({ ...common, src: d.src, width: d.width, height: d.height });
   const { props: { srcSet: mobile, ...rest } } = getImageProps({ ...common, src: m.src, width: m.width, height: m.height });
 
+  // Phones use --hero-vh (set once on load in the root layout) instead of a live
+  // viewport unit, so the image doesn't rescale when the address bar hides.
   return (
-    <section className="relative mt-[calc(var(--announce-h)+var(--header-h))] h-[calc(100svh-var(--announce-h)-var(--header-h))] min-h-[560px] w-full overflow-hidden bg-espresso text-white" aria-labelledby="hero-title">
+    <section className="relative mt-[calc(var(--announce-h)+var(--header-h))] h-[calc(var(--hero-vh,100svh)-var(--announce-h)-var(--header-h))] lg:h-[calc(100svh-var(--announce-h)-var(--header-h))] min-h-[560px] w-full overflow-hidden bg-espresso text-white" aria-labelledby="hero-title">
       <picture>
         <source media="(min-width: 768px)" srcSet={desktop} />
         <source media="(max-width: 767px)" srcSet={mobile} />
