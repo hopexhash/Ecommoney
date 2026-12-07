@@ -251,7 +251,7 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
         role="dialog"
         aria-modal="true"
         aria-label="Menu"
-        className={`absolute inset-y-0 left-0 flex w-[88%] max-w-[420px] flex-col bg-white transition-transform duration-700 ease-[var(--ease-drawer)] ${open ? "translate-x-0" : "-translate-x-full"}`}
+        className={`absolute inset-y-0 left-0 flex w-[88%] max-w-[420px] flex-col bg-cream transition-transform duration-700 ease-[var(--ease-drawer)] ${open ? "translate-x-0" : "-translate-x-full"}`}
       >
         <div className="flex h-[var(--header-h)] shrink-0 items-center justify-between border-b border-line bg-cream px-5">
           <Wordmark size="sm" />
