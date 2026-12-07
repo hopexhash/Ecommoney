@@ -8,7 +8,7 @@ import { ArrowLeft, ArrowRight } from "@/components/ui/Icons";
 
 /**
  * Editorial product carousel: 4 cards on desktop, ~1.6 on mobile, native
- * scroll-snap (swipe on touch), slim arrows and a progress line.
+ * scroll-snap (swipe on touch) and slim arrows.
  */
 export function ProductRail({
   products,
@@ -100,13 +100,8 @@ export function ProductRail({
         </ul>
         {!title && <div className="mt-6 flex justify-end">{arrows}</div>}
       </div>
-      {state.ratio < 1 && (
-        <div className="mt-10 h-px w-full bg-line lg:hidden" aria-hidden="true">
-          <div className="h-px bg-espresso transition-[margin] duration-300" style={{ width: `${Math.max(12, state.ratio * 100)}%`, marginLeft: `${state.progress * (100 - Math.max(12, state.ratio * 100))}%` }} />
-        </div>
-      )}
       {href && (
-        <div className="mt-8 text-center sm:hidden lg:mt-12 lg:block">
+        <div className="mt-10 text-center sm:hidden lg:mt-12 lg:block">
           <Link href={href} className="btn btn-outline btn-sm">
             {cta}
           </Link>
