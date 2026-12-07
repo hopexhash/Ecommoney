@@ -94,7 +94,7 @@ export function CheckoutPreview({ sample }: { sample: PreviewLine[] }) {
         </button>
         <div className={`grid transition-[grid-template-rows] duration-500 ease-[var(--ease-expo)] ${summaryOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
           <div className="min-h-0 overflow-hidden">
-            <div className="container-luxe pb-6">{summary}</div>
+            <div className="container-luxe pb-6 pt-3">{summary}</div>
           </div>
         </div>
       </div>
