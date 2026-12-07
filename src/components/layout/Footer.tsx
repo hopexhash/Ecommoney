@@ -108,7 +108,7 @@ export function Footer() {
           </Reveal>
 
           <div className="flex flex-col items-center gap-6 border-t border-ivory/15 py-10">
-            <Wordmark mark="lockup" size="lg" className="text-ivory" />
+            <Wordmark mark="monogram" size="xl" className="text-ivory md:h-[76px]" />
             {SOCIAL.length > 0 && (
               <ul className="flex items-center gap-5" aria-label="Social media">
                 {SOCIAL.map(({ href, label, Icon }) => (
