@@ -67,11 +67,8 @@ export function ScrollRestorer() {
     history.scrollRestoration = "manual";
     cur.url = here();
     cur.y = window.scrollY;
-    // A page reload keeps its position too (as the browser would).
-    if ((performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined)?.type === "reload") {
-      const y = read()[here()];
-      if (y) restore(y);
-    }
+    // A reload (including pull-to-refresh) opens at the top of the page.
+    window.scrollTo(0, 0);
     const onScroll = () => {
       if (!busy && here() === cur.url) cur.y = window.scrollY;
     };
