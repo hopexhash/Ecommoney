@@ -19,7 +19,7 @@ type Mark = keyof typeof MARKS;
 const HEIGHTS: Record<Mark, Record<"xs" | "sm" | "md" | "lg" | "xl", string>> = {
   wordmark: { xs: "h-[12px]", sm: "h-[18px]", md: "h-[18px] md:h-[21px] 3xl:h-[23px]", lg: "h-[26px] md:h-[32px]", xl: "h-[clamp(1.6rem,4.5vw,3.4rem)]" },
   lockup: { xs: "h-[22px]", sm: "h-[30px]", md: "h-[40px]", lg: "h-[46px] md:h-[60px]", xl: "h-[clamp(3rem,9vw,6.5rem)]" },
-  monogram: { xs: "h-[18px]", sm: "h-[24px]", md: "h-[32px]", lg: "h-[44px]", xl: "h-[64px]" },
+  monogram: { xs: "h-[18px]", sm: "h-[24px]", md: "h-[32px]", lg: "h-[40px] md:h-[56px]", xl: "h-[64px]" },
 };
 
 type Size = keyof (typeof HEIGHTS)["wordmark"];

@@ -528,7 +528,7 @@ html.intro .rise {
   animation-delay: var(--di, var(--d, 0ms));
 }
 html.intro .words-in {
-  --words-delay: 700ms;
+  --words-delay: 800ms !important;
 }
 
 /* Page transitions (React <ViewTransition> in app/template.tsx). The header

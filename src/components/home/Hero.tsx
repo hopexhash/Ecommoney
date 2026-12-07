@@ -31,23 +31,23 @@ export function Hero() {
         <img {...rest} className="hero-drift absolute inset-0 h-full w-full object-cover object-[50%_12%] md:object-[60%_30%] lg:object-[60%_0%] lg:origin-top" fetchPriority="high" />
       </picture>
       <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(25,25,25,0.08)_0%,rgba(25,25,25,0)_40%,rgba(25,25,25,0.45)_100%)]" />
-      <div className="absolute inset-0 bg-[rgba(25,25,25,0.18)] lg:hidden" />
-      <div className="absolute inset-0 hidden bg-[linear-gradient(90deg,rgba(25,25,25,0.38)_0%,rgba(25,25,25,0.12)_38%,rgba(25,25,25,0)_55%)] lg:block" />
+      <div className="absolute inset-0 bg-[rgba(25,25,25,0.22)]" />
       </div>
 
-      <div className="relative flex h-full flex-col items-center justify-center px-6 pb-6 text-center lg:mx-auto lg:justify-end lg:max-w-[1680px] lg:items-start lg:px-(--gutter) lg:pb-[max(4rem,10vh)] lg:text-left 3xl:max-w-[1840px]">
-        <div className="rise mb-5 text-white lg:mb-8" style={{ "--d": "200ms", "--di": "450ms" } as React.CSSProperties}>
-          <Logo mark="lockup" size="lg" title={null} className="mx-auto lg:mx-0" />
+      {/* Centred campaign copy: white BB monogram, season, rounded call to action. */}
+      <div className="relative flex h-full flex-col items-center justify-center px-6 pb-6 text-center">
+        <div className="rise mb-7 text-white md:mb-9" style={{ "--d": "200ms", "--di": "450ms" } as React.CSSProperties}>
+          <Logo mark="monogram" size="lg" title="BAGDATLI" className="mx-auto" />
         </div>
-        <h1 id="hero-title" className="heading words-in max-w-[22ch] text-[clamp(1.3rem,5.6vw,2.2rem)] text-white lg:max-w-none lg:text-[clamp(2.2rem,3.1vw,4rem)] lg:leading-[1.1]">
-          <SplitWords lines={["Timeless style.", "Distinctive character."]} />
-        </h1>
-        <p className="rise mt-5 hidden max-w-[44ch] text-[14px] leading-[1.8] text-white/85 lg:block 3xl:text-[15px]" style={{ "--d": "520ms", "--di": "980ms" } as React.CSSProperties}>
-          Discover a considered collection of timeless essentials, refined silhouettes and enduring sophistication.
+        <p className="rise text-[12px] font-medium uppercase tracking-[0.28em] text-white/90 md:text-[12.5px]" style={{ "--d": "320ms", "--di": "700ms" } as React.CSSProperties}>
+          Now live
         </p>
-        <div className="rise mt-8 lg:mt-10" style={{ "--d": "620ms", "--di": "1100ms" } as React.CSSProperties}>
-          <Link href="/collections/all" className="btn btn-ghost-light">
-            Discover the collection
+        <h1 id="hero-title" className="heading words-in mt-5 text-[clamp(1.35rem,4.6vw,1.9rem)] tracking-[0.18em] text-white md:mt-6 lg:text-[clamp(1.6rem,2vw,2.3rem)]" style={{ "--words-delay": "420ms" } as React.CSSProperties}>
+          <SplitWords text="Fall/Winter 26" />
+        </h1>
+        <div className="rise mt-8 md:mt-10" style={{ "--d": "620ms", "--di": "1100ms" } as React.CSSProperties}>
+          <Link href="/collections/new-arrivals" className="btn btn-ghost-light rounded-full px-12 md:px-14">
+            Shop now
           </Link>
         </div>
       </div>
