@@ -17,6 +17,9 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
+/** Homepage "Denim / Sets" image blocks — switched off for now, kept for later. */
+const SHOW_COLLECTION_BLOCKS = false;
+
 const WORLD = [
   { slot: "worldDenim", title: "The Denim Edit", href: "/journal/how-to-choose-the-right-jean-fit" },
   { slot: "worldEffortless", title: "Effortless Everyday", href: "/journal/how-to-wear-a-matching-set" },
@@ -88,7 +91,8 @@ export default async function HomePage() {
         <ProductRail id="signature-sets" eyebrow="Matching sets" title="Signature Sets" label="Signature sets" products={sets} href="/collections/sets" cta="Shop all sets" />
       </section>
 
-      {/* 6 — Collection navigation */}
+      {/* 6 — Collection navigation (hidden for now — set SHOW_COLLECTION_BLOCKS to true to bring it back) */}
+      {SHOW_COLLECTION_BLOCKS && (
       <section id="collections-nav" className="container-luxe pb-24 md:pb-32" aria-label="Collections">
         <div className="grid gap-5 md:grid-cols-2 md:gap-6">
           {[
@@ -109,6 +113,7 @@ export default async function HomePage() {
           ))}
         </div>
       </section>
+      )}
 
       {/* 7 — The MASAL world */}
       <section className="bg-mist py-24 md:py-32" aria-labelledby="masal-world">
