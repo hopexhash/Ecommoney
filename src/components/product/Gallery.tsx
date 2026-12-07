@@ -235,31 +235,51 @@ function ImageBadge({ image }: { image: ProductImage }) {
   );
 }
 
-/** Desktop hover zoom: magnifies 2× and follows the pointer. */
+/**
+ * Desktop click-to-zoom: click zooms in at the clicked point (2×) and the
+ * zoomed image follows the pointer; click again or leave to zoom out.
+ * A corner button opens the fullscreen viewer.
+ */
 function ZoomImage({ image, onOpen, priority }: { image: ProductImage; onOpen: () => void; priority: boolean }) {
-  const [origin, setOrigin] = useState<string | null>(null);
+  const [zoomed, setZoomed] = useState(false);
+  const [origin, setOrigin] = useState("50% 50%");
+  const point = (e: React.MouseEvent<HTMLElement>) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    return `${((e.clientX - r.left) / r.width) * 100}% ${((e.clientY - r.top) / r.height) * 100}%`;
+  };
   return (
-    <button
-      type="button"
-      className="absolute inset-0 block h-full w-full cursor-zoom-in overflow-hidden"
-      onMouseMove={(e) => {
-        const r = e.currentTarget.getBoundingClientRect();
-        setOrigin(`${((e.clientX - r.left) / r.width) * 100}% ${((e.clientY - r.top) / r.height) * 100}%`);
-      }}
-      onMouseLeave={() => setOrigin(null)}
-      onClick={onOpen}
-      aria-label={`${image.alt}. Open fullscreen`}
-    >
-      <Image
-        src={image.src}
-        alt={image.alt}
-        fill
-        preload={priority}
-        sizes="(min-width:1280px) 52vw, (min-width:768px) 55vw, 100vw"
-        className="object-cover transition-transform duration-700 ease-[var(--ease-luxe)]"
-        style={origin ? { transform: "scale(1.6)", transformOrigin: origin } : undefined}
-      />
-    </button>
+    <>
+      <button
+        type="button"
+        className={`absolute inset-0 block h-full w-full overflow-hidden ${zoomed ? "cursor-zoom-out" : "cursor-zoom-in"}`}
+        onClick={(e) => {
+          setOrigin(point(e));
+          setZoomed((z) => !z);
+        }}
+        onMouseMove={(e) => zoomed && setOrigin(point(e))}
+        onMouseLeave={() => setZoomed(false)}
+        aria-pressed={zoomed}
+        aria-label={`${image.alt}. ${zoomed ? "Zoom out" : "Zoom in"}`}
+      >
+        <Image
+          src={image.src}
+          alt={image.alt}
+          fill
+          preload={priority}
+          sizes="(min-width:1280px) 52vw, (min-width:768px) 55vw, 100vw"
+          className="object-cover transition-[transform,scale] duration-500 ease-[var(--ease-luxe)]"
+          style={{ transform: zoomed ? "scale(2)" : "scale(1)", transformOrigin: origin }}
+        />
+      </button>
+      <button
+        type="button"
+        onClick={onOpen}
+        className="absolute right-3 top-3 z-[1] flex h-9 w-9 items-center justify-center bg-white/85 text-espresso transition-colors hover:bg-white"
+        aria-label="Open fullscreen gallery"
+      >
+        <ExpandIcon size={16} />
+      </button>
+    </>
   );
 }
 
