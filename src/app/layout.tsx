@@ -10,6 +10,7 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { CartDrawer } from "@/components/cart/CartDrawer";
 import { ScrollRestorer } from "@/components/layout/ScrollRestorer";
+import { MONOGRAM_RATIO, MONOGRAM_SRC } from "@/components/brand/logo-meta";
 import { SiteChrome } from "@/components/layout/SiteChrome";
 import { JsonLd, organizationLd, websiteLd } from "@/lib/seo";
 
@@ -85,7 +86,7 @@ export const viewport: Viewport = {
 // First visit in a session: play the branded entrance (html.intro) unless the
 // visitor prefers reduced motion or the device asks to save data / is low on
 // memory. The class is removed once the sequence has finished.
-const INTRO = `(function(){try{var d=document.documentElement,n=navigator,c=n.connection;if(sessionStorage.getItem("bagdatli:intro")||matchMedia("(prefers-reduced-motion: reduce)").matches||(c&&c.saveData)||(n.deviceMemory&&n.deviceMemory<2))return;sessionStorage.setItem("bagdatli:intro","1");d.classList.add("intro");setTimeout(function(){d.classList.remove("intro")},2600)}catch(e){}})()`;
+const INTRO = `(function(){try{var d=document.documentElement,n=navigator,c=n.connection;if(sessionStorage.getItem("bagdatli:intro")||matchMedia("(prefers-reduced-motion: reduce)").matches||(c&&c.saveData)||(n.deviceMemory&&n.deviceMemory<2))return;sessionStorage.setItem("bagdatli:intro","1");d.classList.add("intro");setTimeout(function(){d.classList.remove("intro")},4000)}catch(e){}})()`;
 
 const HERO_LOCK = `(function(){var d=document.documentElement,w=innerWidth;function s(){d.style.setProperty("--hero-vh",innerHeight+"px")}s();addEventListener("resize",function(){if(innerWidth!==w){w=innerWidth;s()}})})()`;
 
@@ -108,6 +109,14 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: INTRO }} />
       </head>
       <body>
+        {/* First-visit splash (shown only while html.intro is set). */}
+        <div className="intro-splash" aria-hidden="true">
+          <span
+            className="mono block h-[56px] md:h-[72px]"
+            style={{ aspectRatio: String(MONOGRAM_RATIO), backgroundColor: "currentColor", WebkitMaskImage: `url(${MONOGRAM_SRC})`, maskImage: `url(${MONOGRAM_SRC})`, WebkitMaskSize: "contain", maskSize: "contain", WebkitMaskRepeat: "no-repeat", maskRepeat: "no-repeat", WebkitMaskPosition: "center", maskPosition: "center" }}
+          />
+          <span className="rule" />
+        </div>
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-espresso focus:px-4 focus:py-3 focus:text-ivory">
           Skip to content
         </a>

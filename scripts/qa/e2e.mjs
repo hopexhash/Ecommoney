@@ -261,7 +261,7 @@ await step("Motion: intro once per session, reduced motion, no layout shift, his
   await page.getByRole("button", { name: /shopping bag/i }).click();
   await page.getByRole("dialog", { name: /bag/i }).waitFor();
   await page.keyboard.press("Escape");
-  await page.waitForFunction(() => !document.documentElement.classList.contains("intro"), null, { timeout: 4000 });
+  await page.waitForFunction(() => !document.documentElement.classList.contains("intro"), null, { timeout: 7000 });
   const cls = await page.evaluate(() => window.__cls);
   assert(cls < 0.02, `homepage layout shift ${cls}`);
   await page.reload({ waitUntil: "domcontentloaded" });

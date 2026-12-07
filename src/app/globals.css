@@ -513,22 +513,84 @@ html:not(.js) .reveal-stagger > * {
 }
 
 /* First visit in a session (html.intro, set before paint by the root layout):
-   ivory ground → wordmark → navigation → image unveil → headline → CTA.
-   About 1.8s in total; nothing blocks interaction. */
+   1. a full espresso screen on which the white BB monogram rises into view,
+   2. the screen lifts away upwards (clip-path wipe),
+   3. wordmark → navigation → image unveil → headline → CTA follow.
+   About 3s in total. The splash ignores pointer events, so the site can be
+   used throughout. --splash is the time the splash takes before it lifts. */
+html.intro {
+  --splash: 1150ms;
+}
+.intro-splash {
+  display: none;
+}
+html.intro .intro-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-espresso);
+  color: var(--color-ivory);
+  pointer-events: none;
+  animation: splash-out 0.9s var(--ease-expo) var(--splash) both;
+}
+html.intro .intro-splash > .mono {
+  animation: mono-in 1s var(--ease-expo) 0.1s both;
+}
+html.intro .intro-splash > .rule {
+  position: absolute;
+  top: calc(50% + 46px);
+  left: 50%;
+  width: 56px;
+  height: 1px;
+  margin-left: -28px;
+  background: currentColor;
+  opacity: 0.5;
+  transform-origin: center;
+  animation: rule-in 0.8s var(--ease-expo) 0.45s both;
+}
+@keyframes mono-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.94);
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes rule-in {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes splash-out {
+  from {
+    clip-path: inset(0 0 0 0);
+  }
+  to {
+    clip-path: inset(0 0 100% 0);
+    visibility: hidden;
+  }
+}
 html.intro [data-intro] {
   --rise: 10px;
   animation: fade-up 0.65s var(--ease-expo) both;
-  animation-delay: var(--di, 0ms);
+  animation-delay: calc(var(--splash) + var(--di, 0ms));
 }
 html.intro .hero-frame {
   animation-duration: 1.2s;
-  animation-delay: 0.25s;
+  animation-delay: calc(var(--splash) + 0.25s);
 }
 html.intro .rise {
-  animation-delay: var(--di, var(--d, 0ms));
+  animation-delay: calc(var(--splash) + var(--di, var(--d, 0ms)));
 }
 html.intro .words-in {
-  --words-delay: 800ms !important;
+  --words-delay: calc(var(--splash) + 800ms) !important;
 }
 
 /* Page transitions (React <ViewTransition> in app/template.tsx). The header
