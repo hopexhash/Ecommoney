@@ -358,7 +358,8 @@ select.field {
     transform: scale(1.08) translate3d(0, 0, 0);
   }
   to {
-    transform: scale(1.0) translate3d(-0.6%, -0.4%, 0);
+    /* stays slightly scaled so the drift never uncovers the frame's edges */
+    transform: scale(1.02) translate3d(-0.6%, 0, 0);
   }
 }
 .hero-drift {

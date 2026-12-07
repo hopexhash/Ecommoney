@@ -18,17 +18,17 @@ export function Hero() {
   // Phones use --hero-vh (set once on load in the root layout) instead of a live
   // viewport unit, so the image doesn't rescale when the address bar hides.
   return (
-    <section className="relative mt-[calc(var(--announce-h)+var(--header-h))] h-[calc(var(--hero-vh,100svh)-var(--announce-h)-var(--header-h))] lg:h-[calc(100svh-var(--announce-h)-var(--header-h))] min-h-[560px] w-full overflow-hidden bg-espresso text-white" aria-labelledby="hero-title">
+    <section className="relative mt-[calc(var(--announce-h)+var(--header-h))] h-[calc(var(--hero-vh,100svh)-var(--announce-h)-var(--header-h))] lg:h-[calc(78svh-var(--announce-h)-var(--header-h))] min-h-[560px] w-full overflow-hidden bg-espresso text-white" aria-labelledby="hero-title">
       <picture>
         <source media="(min-width: 768px)" srcSet={desktop} />
         <source media="(max-width: 767px)" srcSet={mobile} />
         {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text */}
-        <img {...rest} className="hero-drift absolute inset-0 h-full w-full object-cover object-[50%_35%] md:object-[60%_40%]" fetchPriority="high" />
+        <img {...rest} className="hero-drift absolute inset-0 h-full w-full object-cover object-[50%_35%] md:object-[60%_40%] lg:object-[60%_0%] lg:origin-top" fetchPriority="high" />
       </picture>
       <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(25,25,25,0.08)_0%,rgba(25,25,25,0)_40%,rgba(25,25,25,0.45)_100%)]" />
       <div className="absolute inset-0 hidden bg-[linear-gradient(90deg,rgba(25,25,25,0.38)_0%,rgba(25,25,25,0.12)_38%,rgba(25,25,25,0)_55%)] lg:block" />
 
-      <div className="relative flex h-full flex-col items-center justify-end px-6 pb-[max(4.5rem,11vh)] text-center lg:mx-auto lg:max-w-[1680px] lg:items-start lg:px-(--gutter) lg:pb-[max(5rem,14vh)] lg:text-left 3xl:max-w-[1840px]">
+      <div className="relative flex h-full flex-col items-center justify-end px-6 pb-[max(4.5rem,11vh)] text-center lg:mx-auto lg:max-w-[1680px] lg:items-start lg:px-(--gutter) lg:pb-[max(4rem,10vh)] lg:text-left 3xl:max-w-[1840px]">
         <div className="rise mb-6 text-white lg:mb-8" style={{ animationDelay: "200ms" }}>
           <Logo size="lg" title={null} />
           <p className="mt-3 pl-[0.42em] font-wordmark text-[11px] tracking-[0.42em] text-white/85 uppercase lg:mt-4 lg:pl-0 lg:text-[12px]">A legacy of elegance.</p>
