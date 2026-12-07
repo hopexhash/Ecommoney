@@ -31,7 +31,7 @@ export function Hero() {
         <img {...rest} className="hero-drift absolute inset-0 h-full w-full object-cover object-[50%_12%] md:object-[60%_30%] lg:object-[60%_0%] lg:origin-top" fetchPriority="high" />
       </picture>
       <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(25,25,25,0.08)_0%,rgba(25,25,25,0)_40%,rgba(25,25,25,0.45)_100%)]" />
-      <div className="absolute inset-0 bg-[rgba(25,25,25,0.22)]" />
+      <div className="absolute inset-0 bg-[rgba(20,17,14,0.6)]" />
       </div>
 
       {/* Centred campaign copy: white BB monogram, season, rounded call to action. */}
