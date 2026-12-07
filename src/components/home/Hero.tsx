@@ -30,14 +30,14 @@ export function Hero() {
         <source media="(min-width: 768px)" srcSet={desktop} />
         <source media="(max-width: 767px)" srcSet={mobile} />
         {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text */}
-        <img {...rest} className="hero-drift absolute inset-0 h-full w-full object-cover object-[50%_12%] md:object-[60%_30%] lg:object-[60%_0%] lg:origin-top" fetchPriority="high" />
+        <img {...rest} className="hero-drift absolute inset-0 h-full w-full object-cover object-[50%_40%] md:object-[60%_30%] lg:object-[60%_0%] lg:origin-top" fetchPriority="high" />
       </picture>
       <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(25,25,25,0.08)_0%,rgba(25,25,25,0)_40%,rgba(25,25,25,0.45)_100%)]" />
       <div className="absolute inset-0 bg-[rgba(20,17,14,0.6)]" />
       </div>
 
       {/* Centred campaign copy: white BB monogram, season, rounded call to action. */}
-      <div className="relative flex h-full flex-col items-center justify-center px-6 pb-6 text-center">
+      <div className="relative flex h-full flex-col items-center justify-end px-6 pb-20 text-center md:justify-center md:pb-6">
         <div className="rise mb-7 text-white md:mb-9" style={{ "--d": "200ms", "--di": "450ms" } as React.CSSProperties}>
           <Logo mark="monogram" size="lg" title="BAGDATLI" className="mx-auto" />
         </div>

@@ -25,7 +25,7 @@ const R = " (3D render)";
 
 const SLOTS: Record<CampaignSlot, Slot> = {
   heroDesktop: { file: "hero-desktop.webp", alt: `Model in ecru wide-leg jeans and a cream knit polo walking through a sunlit limestone colonnade${AI}`, w: 1536, h: 864, fallback: { file: "about-hero.webp", alt: `BAGDATLI still life${R}`, w: 2400, h: 1350 } },
-  heroMobile: { file: "hero-mobile.webp", alt: `Model in ecru wide-leg jeans and a cream knit polo under a stone archway${AI}`, w: 1024, h: 1536, fallback: { file: "story-niche.webp", alt: `BAGDATLI still life${R}`, w: 1600, h: 2000 } },
+  heroMobile: { file: "hero-mobile.webp", alt: `Model in ecru wide-leg jeans and a cream knit polo on a sunlit limestone loggia above the sea${AI}`, w: 1024, h: 1536, fallback: { file: "story-niche.webp", alt: `BAGDATLI still life${R}`, w: 1600, h: 2000 } },
   tileDenim: { file: "tile-denim.webp", alt: `Model in dark indigo straight-leg jeans and a white shirt against a sunlit limestone wall${AI}`, w: 960, h: 1280, fallback: { file: "editorial-denim.webp", alt: `Folded BAGDATLI denim${R}`, w: 1600, h: 2000 } },
   tileSets: { file: "tile-sets.webp", alt: `Model in a matching taupe knit polo and trouser set on a sunlit terrace${AI}`, w: 960, h: 1280, fallback: { file: "story-niche.webp", alt: `BAGDATLI set in an arched niche${R}`, w: 1600, h: 2000 } },
   editorial: { file: "editorial-denim-monogram.webp", alt: "Close-up of dark indigo BAGDATLI jeans with the silver B monogram below the coin pocket, worn with a cream knit sweater", w: 1199, h: 1312, fallback: { file: "../products/minimalist-cotton-set/ivory/still-life.webp", alt: `Model in the ivory cotton set seated on a sunlit Mediterranean terrace${AI}`, w: 1024, h: 1280 } },
