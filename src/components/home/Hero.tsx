@@ -12,7 +12,7 @@ import { SplitWords } from "@/components/ui/SplitWords";
 export function Hero() {
   const d = campaignImage("heroDesktop");
   const m = campaignImage("heroMobile");
-  const common = { alt: d.alt, sizes: "100vw", loading: "eager" as const, quality: 75 };
+  const common = { alt: d.alt, sizes: "100vw", loading: "eager" as const, quality: 90 };
   const { props: { srcSet: desktop } } = getImageProps({ ...common, src: d.src, width: d.width, height: d.height });
   const { props: { srcSet: mobile, ...rest } } = getImageProps({ ...common, src: m.src, width: m.width, height: m.height });
 
