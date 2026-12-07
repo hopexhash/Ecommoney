@@ -5,7 +5,7 @@ import { SITE } from "@/lib/config";
 
 export const metadata: Metadata = {
   title: "Terms & Conditions",
-  description: "The terms and conditions that apply to purchases from MASAL.",
+  description: "The terms and conditions that apply to purchases from BAGDATLI.",
   alternates: { canonical: "/terms" },
 };
 
@@ -25,7 +25,8 @@ export default function TermsPage() {
               <p>
                 This online store is operated by {SITE.legalName}
                 {address ? `, ${address}` : ""}.{kvk ? ` Chamber of Commerce: ${kvk}.` : ""}
-                {vat ? ` VAT: ${vat}.` : ""} Contact: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
+                {vat ? ` VAT: ${vat}.` : ""} Contact:{" "}
+                {SITE.email ? <a href={`mailto:${SITE.email}`}>{SITE.email}</a> : <Link href="/contact">contact form</Link>}.
               </p>
             ),
           },

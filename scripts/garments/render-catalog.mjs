@@ -32,7 +32,9 @@ const jobs = [];
 for (const p of products) p.colors.forEach((c, i) => jobs.push({ p, c, i }));
 
 const root = path.resolve(new URL("../..", import.meta.url).pathname);
-const imgRoot = path.join(root, "public/images/products");
+// IMG_OUT renders the images elsewhere (e.g. to merge only the renders that
+// are not replaced by AI imagery listed in src/data/generated-images.json).
+const imgRoot = process.env.IMG_OUT ? path.resolve(process.env.IMG_OUT) : path.join(root, "public/images/products");
 const modelRoot = path.join(root, "public/models");
 
 async function worker(id) {
@@ -44,14 +46,14 @@ async function worker(id) {
       if (skipExisting && existsSync(path.join(dir, "still-life.webp"))) continue;
       mkdirSync(dir, { recursive: true });
       const t = Date.now();
-      const shots = await page.evaluate((req) => window.MASAL_STUDIO.renderProduct(req), {
+      const shots = await page.evaluate((req) => window.BRAND_STUDIO.renderProduct(req), {
         spec: p.garment, colorway: c.colorway, font, width: W, height: H,
       });
       for (const [k, v] of Object.entries(shots)) {
         await sharp(dataUrlToBuffer(v)).webp({ quality: k === "detail" ? 76 : 84, effort: 5 }).toFile(path.join(dir, `${k}.webp`));
       }
       // 3D model + viewer textures
-      const model = await page.evaluate((req) => window.MASAL_STUDIO.exportModel(req), { spec: p.garment, colorway: c.colorway, font });
+      const model = await page.evaluate((req) => window.BRAND_STUDIO.exportModel(req), { spec: p.garment, colorway: c.colorway, font });
       const texDir = path.join(modelRoot, p.handle, c.slug);
       mkdirSync(texDir, { recursive: true });
       for (const [k, v] of Object.entries(model.albedo)) {

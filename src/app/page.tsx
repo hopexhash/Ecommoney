@@ -11,9 +11,9 @@ import { Reveal } from "@/components/ui/Reveal";
 import { NewsletterForm } from "@/components/layout/NewsletterForm";
 
 export const metadata: Metadata = {
-  title: { absolute: "MASAL — Premium Menswear | Timeless Denim & Matching Sets" },
+  title: { absolute: "BAGDATLI — A Legacy of Elegance | Luxury Menswear, Denim & Matching Sets" },
   description:
-    "MASAL is premium European menswear for quiet luxury: timeless men's jeans and matching sets with old-money elegance. A step into the fairytale. The new standard of everyday elegance.",
+    "BAGDATLI is a European fashion house of understated luxury. Timeless men's jeans and matching sets with refined silhouettes and enduring sophistication. A legacy of elegance.",
   alternates: { canonical: "/" },
 };
 
@@ -115,13 +115,13 @@ export default async function HomePage() {
       </section>
       )}
 
-      {/* 7 — The MASAL world */}
-      <section className="bg-mist py-24 md:py-32" aria-labelledby="masal-world">
+      {/* 7 — The BAGDATLI world */}
+      <section className="bg-mist py-24 md:py-32" aria-labelledby="brand-world">
         <div className="container-luxe">
           <div className="mb-12 text-center md:mb-16">
             <p className="eyebrow mb-3 text-bronze">Journal</p>
-            <h2 id="masal-world" className="heading text-[clamp(1.35rem,calc(1.6vw+0.5rem),2.4rem)]">
-              The MASAL World
+            <h2 id="brand-world" className="heading text-[clamp(1.35rem,calc(1.6vw+0.5rem),2.4rem)]">
+              The BAGDATLI World
             </h2>
           </div>
           <ul className="no-scrollbar -mx-(--gutter) flex snap-x snap-mandatory gap-4 overflow-x-auto px-(--gutter) md:mx-0 md:grid md:grid-cols-4 md:gap-5 md:overflow-visible md:px-0">
@@ -150,13 +150,14 @@ export default async function HomePage() {
         </div>
         <div className="flex items-center bg-mist px-(--gutter) py-20 md:px-[8%] md:py-24">
           <Reveal className="max-w-lg">
-            <p className="eyebrow mb-5 text-muted">Our story</p>
+            <p className="eyebrow mb-5 text-muted">Our philosophy</p>
             <h2 id="brand-story" className="heading text-[clamp(1.5rem,2.6vw,2.3rem)]">
-              A timeless approach to modern dressing.
+              True elegance is defined by what endures.
             </h2>
             <p className="mt-7 text-[14.5px] leading-[1.9] text-muted">
-              MASAL represents a considered approach to everyday style. Clean silhouettes, understated details and versatile essentials come together in a wardrobe designed to transcend seasons.
+              At BAGDATLI, we believe in timeless design, considered details and the quiet confidence of exceptional style. Every piece is selected with an appreciation for simplicity, quality and enduring sophistication.
             </p>
+            <p className="mt-4 text-[14.5px] leading-[1.9] text-muted">A style that transcends seasons. An identity that transcends trends.</p>
             <Link href="/about" className="btn btn-outline mt-10">
               Discover our story
             </Link>
@@ -168,9 +169,9 @@ export default async function HomePage() {
       <section className="bg-white py-24 md:py-32" aria-labelledby="newsletter">
         <div className="container-luxe mx-auto max-w-xl text-center lg:max-w-3xl">
           <h2 id="newsletter" className="heading text-[clamp(1.35rem,calc(1.6vw+0.5rem),2.4rem)] lg:whitespace-nowrap">
-            Enter the world of MASAL.
+            Enter the world of BAGDATLI.
           </h2>
-          <p className="mx-auto mt-5 max-w-md text-[14px] leading-relaxed text-muted">Discover new collections, exclusive releases and stories from MASAL.</p>
+          <p className="mx-auto mt-5 max-w-md text-[14px] leading-relaxed text-muted">Discover new collections, exclusive releases and stories from BAGDATLI.</p>
           <div className="mx-auto mt-10 max-w-md text-left">
             <NewsletterForm tone="dark" id="home" />
           </div>
@@ -183,15 +184,15 @@ export default async function HomePage() {
 function EditorialCopy({ light = false }: { light?: boolean }) {
   return (
     <>
-      <p className={`eyebrow mb-5 ${light ? "text-white/75" : "text-muted"}`}>The MASAL campaign</p>
+      <p className={`eyebrow mb-5 ${light ? "text-white/75" : "text-muted"}`}>The BAGDATLI campaign</p>
       <h2 id="editorial" className="heading text-[clamp(1.6rem,3vw,2.6rem)]">
         The art of everyday elegance.
       </h2>
       <p className={`mt-6 text-[14.5px] leading-[1.85] ${light ? "text-white/85" : "text-muted"}`}>
-        Designed around timeless silhouettes and considered details, MASAL brings refined simplicity to everyday dressing.
+        Designed around timeless silhouettes and considered details, BAGDATLI brings refined simplicity to everyday dressing.
       </p>
       <Link href="/collections/all" className={`btn mt-9 ${light ? "btn-ghost-light" : "btn-outline"}`}>
-        Discover the MASAL collection
+        Discover the collection
       </Link>
     </>
   );

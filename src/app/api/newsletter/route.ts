@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { EMAIL_RE, forward } from "@/lib/server/forms";
+import { SITE } from "@/lib/config";
 
 export async function POST(req: NextRequest) {
   const body = (await req.json().catch(() => ({}))) as { email?: unknown; company?: unknown; consent?: unknown };
@@ -12,7 +13,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Newsletter sign-up is not available yet. Please check back soon." }, { status: 501 });
   }
   try {
-    await forward(url, { type: "newsletter", email, consent: true, source: "masalglobal.com" });
+    await forward(url, { type: "newsletter", email, consent: true, source: new URL(SITE.url).host });
     return NextResponse.json({ ok: true });
   } catch (e) {
     console.error("[newsletter]", (e as Error).message);

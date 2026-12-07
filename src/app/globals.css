@@ -1,22 +1,24 @@
 @import "tailwindcss";
 
 /* ─────────────────────────────────────────────────────────────
-   MASAL design system
-   Quiet luxury: warm neutrals, editorial serif, precise sans.
+   BAGDATLI design system
+   A legacy of elegance: warm ivory and espresso, a Bodoni brand serif,
+   light Poppins titles and DM Sans text.
    ───────────────────────────────────────────────────────────── */
 
 @theme {
-  /* MASAL palette */
+  /* BAGDATLI palette */
   --color-ivory: #f5f1e9; /* warm cream — surfaces */
   --color-cream: #ebe5d9; /* ivory — header band, footer, panels */
-  --color-sand: #d8ccbb;
-  --color-taupe: #a99b89;
+  --color-sand: #d8ccb9; /* warm beige */
+  --color-taupe: #a99b88; /* muted taupe */
   --color-bronze: #6c5f4f; /* taupe tone for small text on light surfaces (AA) */
   --color-stone: #8a7d6d;
   --color-muted: #6a5f53; /* body copy on light surfaces (AA) */
   --color-espresso: #302820; /* dark brown — primary text & actions */
   --color-charcoal: #2a2a2a;
-  --color-ink: #191919;
+  --color-ink: #171717; /* classic black */
+  --color-navy: #202b3a; /* dark navy — secondary accent */
   --color-white: #ffffff;
   --color-tile: #eeedea; /* product image tile — matches the packshot backdrop */
   --color-mist: #eeedea; /* light neutral grey — service strip */
@@ -28,7 +30,8 @@
   /* Titles use Poppins (light) — clean, airy uppercase. */
   --font-serif: var(--font-poppins), "Poppins", "Helvetica Neue", Arial, sans-serif;
   --font-sans: var(--font-dmsans), "DM Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --font-wordmark: var(--font-poppins), "Poppins", "Helvetica Neue", Arial, sans-serif;
+  /* Brand serif for the motto and brand lines (the logo itself is an image). */
+  --font-wordmark: var(--font-bodoni), "Bodoni Moda", Didot, "Bodoni 72", Georgia, serif;
   --font-menu: var(--font-poppins), "Poppins", "Helvetica Neue", Arial, sans-serif;
 
   --ease-luxe: cubic-bezier(0.22, 0.61, 0.36, 1);

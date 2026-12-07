@@ -11,7 +11,7 @@
  *  - Product type "Denim" or "Sets" (or membership of collections `denim` / `sets`).
  *  - Image alt text may contain `#<color-slug>` (e.g. "#indigo-rinse") to assign
  *    images to a colour, and `#model`, `#back`, `#detail`, `#lifestyle` for roles.
- *  - Metafields in namespace `masal`: subtitle, composition, fit, care,
+ *  - Metafields in namespace `bagdatli`: subtitle, composition, fit, care,
  *    highlights (multi-line), complete_the_look (comma separated handles),
  *    color_swatches (JSON: {"Indigo Rinse":"#283247"}), new (boolean).
  */
@@ -60,11 +60,11 @@ const PRODUCT_FIELDS = /* GraphQL */ `
       }
     }
     metafields(identifiers: [
-      { namespace: "masal", key: "subtitle" }, { namespace: "masal", key: "composition" },
-      { namespace: "masal", key: "fit" }, { namespace: "masal", key: "care" },
-      { namespace: "masal", key: "highlights" }, { namespace: "masal", key: "complete_the_look" },
-      { namespace: "masal", key: "color_swatches" }, { namespace: "masal", key: "new" },
-      { namespace: "masal", key: "model_3d" }, { namespace: "masal", key: "featured_rank" }
+      { namespace: "bagdatli", key: "subtitle" }, { namespace: "bagdatli", key: "composition" },
+      { namespace: "bagdatli", key: "fit" }, { namespace: "bagdatli", key: "care" },
+      { namespace: "bagdatli", key: "highlights" }, { namespace: "bagdatli", key: "complete_the_look" },
+      { namespace: "bagdatli", key: "color_swatches" }, { namespace: "bagdatli", key: "new" },
+      { namespace: "bagdatli", key: "model_3d" }, { namespace: "bagdatli", key: "featured_rank" }
     ]) { key value }
   }
 `;

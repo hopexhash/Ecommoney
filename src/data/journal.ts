@@ -1,5 +1,5 @@
 /**
- * The MASAL Journal — editorial content for customers and organic search.
+ * The BAGDATLI Journal — editorial content for customers and organic search.
  * Each article is structured content (no HTML injection). Add new entries to
  * publish; they appear in /journal, the sitemap and article structured data.
  */
@@ -30,13 +30,13 @@ export const ARTICLES: Article[] = [
     category: "Fit",
     date: "2026-11-24",
     readingTime: 6,
-    image: { src: "/images/campaign/journal-fit.webp", alt: "Folded MASAL jeans in several washes on a travertine plinth, 3D render" },
+    image: { src: "/images/campaign/journal-fit.webp", alt: "Folded BAGDATLI jeans in several washes on a travertine plinth, 3D render" },
     seo: {
       title: "How to Choose the Right Jean Fit — A Men's Guide",
-      description: "Straight, slim, relaxed, wide leg or tailored? How to choose the right men's jean fit for your build, shoes and style — from the MASAL journal.",
+      description: "Straight, slim, relaxed, wide leg or tailored? How to choose the right men's jean fit for your build, shoes and style — from the BAGDATLI journal.",
     },
     body: [
-      { type: "p", text: "The right pair of jeans is less about trend and more about proportion. A good fit traces your frame without gripping it, sits cleanly at the waist and falls to the shoe in an unbroken line. Here is how we think about each MASAL cut." },
+      { type: "p", text: "The right pair of jeans is less about trend and more about proportion. A good fit traces your frame without gripping it, sits cleanly at the waist and falls to the shoe in an unbroken line. Here is how we think about each BAGDATLI cut." },
       { type: "h2", text: "Start with the rise" },
       { type: "p", text: "Rise is the distance from the crotch seam to the top of the waistband. A mid rise sits just below the navel and is the most versatile. A higher rise lengthens the leg visually and pairs naturally with tucked-in knitwear and shorter jackets — which is why our wide leg is cut high." },
       { type: "h2", text: "Then choose the leg" },
@@ -62,10 +62,10 @@ export const ARTICLES: Article[] = [
     category: "Care",
     date: "2026-11-10",
     readingTime: 4,
-    image: { src: "/images/campaign/journal-care.webp", alt: "Close-up of MASAL denim twill, stitching and a brass rivet, 3D render" },
+    image: { src: "/images/campaign/journal-care.webp", alt: "Close-up of BAGDATLI denim twill, stitching and a brass rivet, 3D render" },
     seo: {
       title: "How to Care for Premium Denim — Washing & Storage Guide",
-      description: "How to wash, dry and store premium jeans so the colour and shape last. Practical denim care advice from MASAL.",
+      description: "How to wash, dry and store premium jeans so the colour and shape last. Practical denim care advice from BAGDATLI.",
     },
     body: [
       { type: "p", text: "Good denim rewards patience. The less you interfere, the better it ages: colour fades where you move, the fabric softens and the jeans become unmistakably yours." },
@@ -90,7 +90,7 @@ export const ARTICLES: Article[] = [
     category: "Perspective",
     date: "2026-10-28",
     readingTime: 5,
-    image: { src: "/images/campaign/journal-wardrobe.webp", alt: "A MASAL set hanging on a wooden hanger in an arched plaster niche, 3D render" },
+    image: { src: "/images/campaign/journal-wardrobe.webp", alt: "A BAGDATLI set hanging on a wooden hanger in an arched plaster niche, 3D render" },
     seo: {
       title: "The Quiet Luxury Wardrobe for Men — Seven Principles",
       description: "What quiet luxury and old money style really mean, and seven principles for building a timeless men's wardrobe.",
@@ -107,7 +107,7 @@ export const ARTICLES: Article[] = [
         "Care for what you own. Washing less and storing well extend a garment's life considerably.",
         "Let details be discovered, not announced.",
       ] },
-      { type: "quote", text: "A step into the fairytale." },
+      { type: "quote", text: "A legacy of elegance." },
       { type: "products", handles: ["heritage-knit-set", "essential-straight-denim"] },
     ],
   },
@@ -118,7 +118,7 @@ export const ARTICLES: Article[] = [
     category: "Style",
     date: "2026-10-12",
     readingTime: 4,
-    image: { src: "/images/campaign/journal-sets.webp", alt: "Folded MASAL matching set on a travertine plinth in natural light, 3D render" },
+    image: { src: "/images/campaign/journal-sets.webp", alt: "Folded BAGDATLI matching set on a travertine plinth in natural light, 3D render" },
     seo: {
       title: "How to Wear a Men's Matching Set (and Style It Separately)",
       description: "Styling advice for men's matching sets and tracksuits: how to wear them together with polish, and how to pair each piece with denim and knitwear.",

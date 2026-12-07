@@ -13,7 +13,7 @@ export function LogoLink({ href, children }: { href: string; children: ReactNode
   return (
     <Link
       href={href}
-      aria-label="MASAL — home"
+      aria-label="BAGDATLI — home"
       className="inline-flex items-center"
       onClick={(e) => {
         if (pathname === href && !e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) {

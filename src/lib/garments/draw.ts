@@ -224,7 +224,7 @@ export function button(s: Surface, x: number, y: number, r: number, hw: Colorway
     ] as const) {
       ctx.save();
       ctx.fillStyle = col;
-      ctx.font = `600 ${r * 0.42}px "MasalSerif", Georgia, serif`;
+      ctx.font = `600 ${r * 0.42}px "BrandSerif", Georgia, serif`;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       ctx.fillText(text, x, y + r * 0.02);
@@ -477,7 +477,7 @@ export function bartack(s: Surface, x: number, y: number, len: number, angle: nu
   }
 }
 
-/** Tonal embroidered or debossed text (used for the small MASAL wordmarks). */
+/** Tonal embroidered or debossed text (used for the small BAGDATLI wordmarks). */
 export function embossText(
   s: Surface,
   text: string,
@@ -486,7 +486,7 @@ export function embossText(
   size: number,
   o: { color?: string; deboss?: boolean; spacing?: number; weight?: number; font?: string } = {},
 ) {
-  const font = `${o.weight ?? 500} ${size}px ${o.font ?? '"MasalSerif", Georgia, serif'}`;
+  const font = `${o.weight ?? 500} ${size}px ${o.font ?? '"BrandSerif", Georgia, serif'}`;
   const spacing = o.spacing ?? size * 0.32;
   const draw = (ctx: CanvasRenderingContext2D, style: string, dx = 0, dy = 0) => {
     ctx.save();
@@ -537,7 +537,7 @@ export function wovenLabel(s: Surface, x: number, y: number, w: number, h: numbe
     s.a.stroke();
   }
   s.a.restore();
-  embossText(s, "MASAL", x, y + h * 0.04, h * 0.42, { color: ink, spacing: h * 0.2 });
+  embossText(s, "BAGDATLI", x, y + h * 0.04, h * 0.34, { color: ink, spacing: h * 0.1 });
   s.h.fillStyle = "rgba(255,255,255,0.25)";
   s.h.fill(p);
 }

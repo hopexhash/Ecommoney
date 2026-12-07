@@ -6,9 +6,9 @@ import { campaignImage } from "@/lib/campaign";
 
 export const metadata: Metadata = {
   title: "Our Story",
-  description: "MASAL is a menswear house for quiet luxury — timeless denim and matching sets designed to be worn beyond seasons.",
+  description: "BAGDATLI — a legacy of elegance. Our philosophy: timeless design, considered details and the quiet confidence of exceptional style.",
   alternates: { canonical: "/about" },
-  openGraph: { images: [{ url: "/images/campaign/about-hero.webp", width: 2400, height: 1350, alt: "MASAL still life, 3D render" }] },
+  openGraph: { images: [{ url: "/images/campaign/about-hero.webp", width: 2400, height: 1350, alt: "BAGDATLI still life, 3D render" }] },
 };
 
 const PRINCIPLES = [
@@ -39,13 +39,13 @@ export default function AboutPage() {
 
       <section className="container-luxe grid gap-12 py-24 md:grid-cols-12 md:py-40">
         <Reveal className="md:col-span-5">
-          <p className="eyebrow text-muted">The name</p>
-          <p className="font-display mt-6 text-[clamp(1.9rem,3vw,2.8rem)] leading-[1.15]">In Turkish, masal means fairytale. Our motto is an invitation: a step into the fairytale.</p>
+          <p className="eyebrow text-muted">Our philosophy</p>
+          <p className="font-display mt-6 text-[clamp(1.9rem,3vw,2.8rem)] leading-[1.15]">True elegance is never defined by the moment. It is defined by what endures.</p>
         </Reveal>
         <Reveal className="space-y-6 text-[15.5px] leading-[1.9] text-muted md:col-span-6 md:col-start-7">
-          <p>MASAL began with a simple conviction: that the clothes a man reaches for most are rarely the loudest. They are the ones that fit well, feel right and look as considered in ten years as they do today.</p>
-          <p>We make a focused wardrobe of premium denim and matching sets in a restrained palette of ivory, cream, taupe, espresso and charcoal — pieces that combine with one another effortlessly and carry an understated, old-money sensibility.</p>
-          <p>A step into the fairytale. It is not a slogan so much as a promise we return to with every piece: clothes that make an ordinary day feel a little more considered.</p>
+          <p>At BAGDATLI, we believe in timeless design, considered details and the quiet confidence of exceptional style.</p>
+          <p>Every piece is selected with an appreciation for simplicity, quality and enduring sophistication — a focused wardrobe of denim and matching sets in a restrained palette of ivory, cream, taupe, espresso and charcoal, made to combine effortlessly.</p>
+          <p>A style that transcends seasons. An identity that transcends trends. A legacy of elegance.</p>
         </Reveal>
       </section>
 

@@ -1,6 +1,8 @@
-# MASAL — masalamsterdam.com
+# BAGDATLI
 
-Storefront for **MASAL**, a quiet-luxury menswear label. *Timeless by nature. Refined by design.*
+Storefront for **BAGDATLI**, a European fashion house of understated luxury. *A legacy of elegance.*
+
+**Brand assets** (`public/brand/`): the BAGDATLI wordmark and the wordmark + motto lockup, set in Bodoni Moda, and the "B" monogram traced from `brand-source/bagdatli-monogram-original.png`. Each comes as `-mask` (used as a CSS mask so it takes the text colour), `-dark` (espresso) and `-light` (white) PNGs. Rebuild with `node scripts/brand/build-brand.mjs`, then `npm run render:icons` for the favicon, app icons and Open Graph image.
 
 Built with Next.js 16 (App Router, Cache Components, Turbopack), React 19, Tailwind CSS v4 and three.js.
 
@@ -59,7 +61,7 @@ Campaign/editorial slots are defined in `src/lib/campaign.ts`. Each slot falls b
 
 **Replacing with photography:** with Shopify, upload images to the product and tag the alt text with colour and role, e.g. `Essential Straight in Ecru #ecru #model` (roles: `#model #back #detail #lifestyle #angle`). Locally, replace files under `public/images/products/<handle>/<colour>/` (4:5) and remove them from `generated-images.json` so they are shown without an AI label.
 
-**Announcement bar:** edit it in Shopify Admin → Settings → Custom data → Shop metafields, namespace `masal`, key `announcement` (single line text, Storefront access enabled). Without Shopify, set `ANNOUNCEMENT_TEXT`.
+**Announcement bar:** edit it in Shopify Admin → Settings → Custom data → Shop metafields, namespace `bagdatli`, key `announcement` (single line text, Storefront access enabled). Without Shopify, set `ANNOUNCEMENT_TEXT`.
 
 ## Architecture
 
@@ -81,7 +83,7 @@ src/
 scripts/                    render pipeline, Shopify seed, QA
 ```
 
-- **Cart** persists in `localStorage` (`masal:store:v1`). The country is mirrored to the `masal_country` cookie. Checkout re-prices every line on the server.
+- **Cart** persists in `localStorage` (`bagdatli:store:v1`). The country is mirrored to the `bagdatli_country` cookie. Checkout re-prices every line on the server.
 - **International:** EUR by default; the country selector switches display currency and shipping zone. Locale dictionaries for NL/DE/FR can be enabled in `src/lib/i18n/config.ts`.
 - **SEO:** per-page metadata and canonicals, Open Graph, `sitemap.xml`, `robots.txt`, structured data, clean URLs with redirects (`/shop`, `/jeans`, `/sets`, `/new-arrivals`, `/our-story`).
 - **Accessibility:** skip link, focus-trapped dialogs, keyboard-operable gallery and lightbox, visible focus, labelled controls, `prefers-reduced-motion` respected (no auto-rotate in 3D, no reveal animations).
@@ -95,4 +97,4 @@ While the `SITE_PASSWORD` environment variable is set, every page shows the laun
 
 ## Deployment
 
-Deploy to Vercel (or any Node host): set the environment variables, then run `npm run build`. The production domain is `masalamsterdam.com` (apex) with `www` redirecting to it; `NEXT_PUBLIC_SITE_URL` is set to `https://masalamsterdam.com`.
+Deploy to Vercel (or any Node host): set the environment variables, then run `npm run build`. `NEXT_PUBLIC_SITE_URL` must be set to the production URL (it drives canonical URLs, the sitemap and Open Graph tags). The site is currently served on the domain bought for the previous brand name; point a BAGDATLI domain at the Vercel project and update `NEXT_PUBLIC_SITE_URL` when one is available.

@@ -1,9 +1,9 @@
-// One-off: creates/updates the MASAL catalogue in Shopify via the Admin API
+// One-off: creates/updates the BAGDATLI catalogue in Shopify via the Admin API
 // (productSet), including colour/size variants, prices, metafields and images.
 //
-//   SHOPIFY_STORE_DOMAIN=masal.myshopify.com \
+//   SHOPIFY_STORE_DOMAIN=your-store.myshopify.com \
 //   SHOPIFY_ADMIN_ACCESS_TOKEN=shpat_... \
-//   ASSET_BASE_URL=https://masalglobal.com \
+//   ASSET_BASE_URL=https://your-domain.com \
 //   node scripts/shopify/seed.mjs [--dry-run]
 //
 // Requires a custom app with write_products (+ write_inventory, write_publications).
@@ -50,7 +50,7 @@ for (const p of products) {
     title: p.title,
     descriptionHtml: `<p>${p.description}</p>`,
     productType: p.garment.type === "jeans" ? "Jeans" : "Set",
-    vendor: "MASAL",
+    vendor: "BAGDATLI",
     status: "DRAFT", // review in Shopify Admin, then set Active
     tags: [p.garment.type === "jeans" ? "denim" : "sets", ...(p.isNew ? ["new"] : [])],
     seo: p.seo,
@@ -69,7 +69,7 @@ for (const p of products) {
       ["new", "boolean", String(!!p.isNew)],
       ["featured_rank", "number_integer", String(p.featuredRank)],
       ["model_3d", "single_line_text_field", `/models/${p.handle}.glb`],
-    ].map(([key, type, value]) => ({ namespace: "masal", key, type, value })),
+    ].map(([key, type, value]) => ({ namespace: "bagdatli", key, type, value })),
     files,
     variants: p.colors.flatMap((c) =>
       sizes.map((s) => ({

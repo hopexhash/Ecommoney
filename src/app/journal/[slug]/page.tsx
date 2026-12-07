@@ -51,8 +51,8 @@ async function Article({ params }: { params: PageProps<"/journal/[slug]">["param
     dateModified: a.date,
     image: absUrl(a.image.src),
     mainEntityOfPage: absUrl(`/journal/${a.slug}`),
-    author: { "@type": "Organization", name: "MASAL" },
-    publisher: { "@type": "Organization", name: "MASAL", logo: { "@type": "ImageObject", url: absUrl("/brand/masal-logo-dark.png") } },
+    author: { "@type": "Organization", name: "BAGDATLI" },
+    publisher: { "@type": "Organization", name: "BAGDATLI", logo: { "@type": "ImageObject", url: absUrl("/brand/bagdatli-lockup-dark.png") } },
   };
 
   return (

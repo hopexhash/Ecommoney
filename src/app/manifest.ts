@@ -2,9 +2,9 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "MASAL",
-    short_name: "MASAL",
-    description: "A step into the fairytale.",
+    name: "BAGDATLI",
+    short_name: "BAGDATLI",
+    description: "A legacy of elegance.",
     start_url: "/",
     display: "standalone",
     background_color: "#F5F2EB",

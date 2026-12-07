@@ -47,7 +47,7 @@ export function SearchOverlay({ products }: { products: ProductSummary[] }) {
             }}
           >
             <SearchIcon size={22} />
-            <label htmlFor="site-search" className="sr-only">Search MASAL</label>
+            <label htmlFor="site-search" className="sr-only">Search BAGDATLI</label>
             <input
               ref={input}
               id="site-search"
@@ -82,7 +82,7 @@ export function SearchOverlay({ products }: { products: ProductSummary[] }) {
                         <div className="img-zoom relative aspect-[4/5] bg-mist">
                           <Image src={p.colors[0].image} alt="" fill sizes="(min-width:1024px) 15vw, 45vw" className="object-cover" />
                         </div>
-                        <p className="mt-3 text-[13px] leading-snug">{p.title.replace("MASAL ", "")}</p>
+                        <p className="mt-3 text-[13px] leading-snug">{p.title.replace("BAGDATLI ", "")}</p>
                         <Price amount={p.price} className="text-[13px] text-muted" />
                       </Link>
                     </li>

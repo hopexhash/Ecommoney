@@ -5,7 +5,7 @@ import { SHIPPING, formatMoney } from "@/lib/i18n/markets";
 
 export const metadata: Metadata = {
   title: "Shipping",
-  description: "MASAL ships across the Netherlands, Europe and internationally. Delivery times, rates and complimentary shipping thresholds.",
+  description: "BAGDATLI ships across the Netherlands, Europe and internationally. Delivery times, rates and complimentary shipping thresholds.",
   alternates: { canonical: "/shipping" },
 };
 

@@ -46,7 +46,7 @@ export function BagLines({ compact = false }: { compact?: boolean }) {
           <div className="flex min-w-0 flex-1 flex-col">
             <div className="flex items-start justify-between gap-3">
               <Link href={`/products/${l.handle}?color=${l.color}`} onClick={closeBag} className="text-[13.5px] leading-snug">
-                {l.title.replace("MASAL ", "")}
+                {l.title.replace("BAGDATLI ", "")}
               </Link>
               <Price amount={l.price * l.quantity} className="shrink-0 text-[13.5px]" />
             </div>

@@ -5,7 +5,7 @@ import { SITE } from "@/lib/config";
 
 export const metadata: Metadata = {
   title: "Returns & Exchanges",
-  description: "Return or exchange unworn MASAL pieces within 30 days of delivery. How returns, exchanges and refunds work.",
+  description: "Return or exchange unworn BAGDATLI pieces within 30 days of delivery. How returns, exchanges and refunds work.",
   alternates: { canonical: "/returns" },
 };
 
@@ -32,7 +32,8 @@ export default function ReturnsPage() {
             body: (
               <ol className="list-decimal space-y-2 pl-5">
                 <li>
-                  Contact us via the <Link href="/contact">contact form</Link> or at <a href={`mailto:${SITE.email}`}>{SITE.email}</a> with your order number.
+                  Contact us via the <Link href="/contact">contact form</Link>
+                  {SITE.email ? <> or at <a href={`mailto:${SITE.email}`}>{SITE.email}</a></> : null} with your order number.
                 </li>
                 <li>You will receive return instructions and a shipping label.</li>
                 <li>Pack the items securely, preferably in the original packaging, and hand the parcel to the carrier.</li>

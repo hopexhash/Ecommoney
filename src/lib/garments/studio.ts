@@ -1,5 +1,5 @@
 /**
- * MASAL 3D studio — browser entry used by `scripts/garments/render.mjs`.
+ * BAGDATLI 3D studio — browser entry used by `scripts/garments/render.mjs`.
  *
  * Renders product photography (front, 3/4, back, detail, still-life) and
  * exports GLB models + viewer textures from the procedural garments.
@@ -37,8 +37,8 @@ function getRenderer(w: number, h: number) {
 
 async function loadFont(dataUrl?: string) {
   if (!dataUrl) return;
-  if ([...document.fonts].some((f) => f.family === "MasalSerif")) return;
-  const face = new FontFace("MasalSerif", `url(${dataUrl})`);
+  if ([...document.fonts].some((f) => f.family === "BrandSerif")) return;
+  const face = new FontFace("BrandSerif", `url(${dataUrl})`);
   await face.load();
   document.fonts.add(face);
 }
@@ -602,7 +602,7 @@ export async function exportModel(req: { spec: GarmentSpec; colorway: Colorway; 
   await loadFont(req.font);
   const outfit = buildOutfit(req.spec, req.colorway, { ppm: req.ppm ?? 1.25, step: 7 });
   const root = new THREE.Group();
-  root.name = "MASAL";
+  root.name = "BAGDATLI";
   root.scale.setScalar(0.001);
   root.add(outfit.group);
   // downscale normal maps for the web
@@ -638,7 +638,7 @@ export async function paintOnly(req: ShotRequest) {
 
 declare global {
   interface Window {
-    MASAL_STUDIO: Record<string, unknown>;
+    BRAND_STUDIO: Record<string, unknown>;
   }
 }
-window.MASAL_STUDIO = { renderShot, renderProduct, renderHero, exportModel, paintOnly };
+window.BRAND_STUDIO = { renderShot, renderProduct, renderHero, exportModel, paintOnly };

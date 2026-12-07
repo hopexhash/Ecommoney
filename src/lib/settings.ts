@@ -2,7 +2,7 @@
  * Editable storefront settings.
  *
  * The announcement bar is managed in Shopify Admin → Settings → Custom data →
- * Shop metafields: namespace "masal", key "announcement" (single line text,
+ * Shop metafields: namespace "bagdatli", key "announcement" (single line text,
  * exposed to the Storefront API). Without Shopify, set ANNOUNCEMENT_TEXT.
  * Shopify webhooks (or the "settings" cache tag) refresh it.
  */
@@ -23,7 +23,7 @@ export async function getSiteSettings(): Promise<SiteSettings> {
   if (commerceProvider() === "shopify") {
     try {
       const data = await shopifyFetch<{ shop: { announcement: { value: string } | null } }>(
-        `query { shop { announcement: metafield(namespace: "masal", key: "announcement") { value } } }`,
+        `query { shop { announcement: metafield(namespace: "bagdatli", key: "announcement") { value } } }`,
       );
       const value = data.shop.announcement?.value?.trim();
       if (value) return { announcement: value };

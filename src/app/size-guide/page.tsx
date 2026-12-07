@@ -6,7 +6,7 @@ import { ALPHA_GUIDE, HOW_TO_MEASURE, WAIST_GUIDE } from "@/data/size-guide";
 
 export const metadata: Metadata = {
   title: "Size Guide",
-  description: "Find your MASAL size: waist sizes for jeans and XS–XXL for sets, with guidance on how to measure.",
+  description: "Find your BAGDATLI size: waist sizes for jeans and XS–XXL for sets, with guidance on how to measure.",
   alternates: { canonical: "/size-guide" },
 };
 

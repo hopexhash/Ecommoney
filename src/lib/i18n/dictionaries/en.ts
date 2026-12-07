@@ -46,7 +46,7 @@ const en = {
     renderNotice: "Images are 3D visualisations of the garment.",
   },
   footer: {
-    newsletterTitle: "Join the MASAL World.",
+    newsletterTitle: "Join the world of BAGDATLI.",
     newsletterBody: "Early access to new collections, private releases and notes from the journal. No noise.",
     subscribe: "Subscribe",
     emailPlaceholder: "Email address",

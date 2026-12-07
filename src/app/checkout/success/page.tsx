@@ -63,7 +63,7 @@ async function Confirmation({ searchParams }: { searchParams: PageProps<"/checko
       <p className="eyebrow mb-4 text-muted">Thank you</p>
       <h1 className="heading text-[clamp(1.5rem,2.8vw,2.3rem)]">Your order is confirmed</h1>
       <p className="mt-6 text-[14.5px] leading-relaxed text-muted">
-        {session.customer_details?.name ? `${session.customer_details.name.split(" ")[0]}, thank you` : "Thank you"} for choosing MASAL.
+        {session.customer_details?.name ? `${session.customer_details.name.split(" ")[0]}, thank you` : "Thank you"} for choosing BAGDATLI.
         {session.customer_details?.email ? ` A confirmation has been sent to ${session.customer_details.email}.` : ""}
       </p>
       {session.amount_total !== null && session.currency && (

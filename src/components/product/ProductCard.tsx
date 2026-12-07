@@ -15,7 +15,7 @@ export function ProductCard({ product, priority = false, sizes = "(min-width:128
   const [colorSlug, setColorSlug] = useState(initialColor ?? product.colors[0]?.slug);
   const color = product.colors.find((c) => c.slug === colorSlug) ?? product.colors[0];
   const href = `/products/${product.handle}${colorSlug !== product.colors[0]?.slug ? `?color=${colorSlug}` : ""}`;
-  const name = product.title.replace(/^MASAL\s+/, "");
+  const name = product.title.replace(/^BAGDATLI\s+/, "");
   const variantsForColor = product.variants.filter((v) => v.color === color.slug);
   const soldOut = variantsForColor.every((v) => !v.available);
   const onSale = product.compareAt && product.compareAt > product.price;

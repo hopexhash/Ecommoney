@@ -18,13 +18,13 @@ export async function POST(req: NextRequest) {
   }
   const url = process.env.CONTACT_WEBHOOK_URL;
   if (!url) {
-    return NextResponse.json({ error: `Our contact form is not connected yet. Please email us at ${SITE.email}.` }, { status: 501 });
+    return NextResponse.json({ error: SITE.email ? `Our contact form is not connected yet. Please email us at ${SITE.email}.` : "Our contact form is not connected yet. Please try again later." }, { status: 501 });
   }
   try {
     await forward(url, { type: "contact", name, email, topic, order, message });
     return NextResponse.json({ ok: true });
   } catch (e) {
     console.error("[contact]", (e as Error).message);
-    return NextResponse.json({ error: `Your message could not be sent. Please email us at ${SITE.email}.` }, { status: 502 });
+    return NextResponse.json({ error: SITE.email ? `Your message could not be sent. Please email us at ${SITE.email}.` : "Your message could not be sent. Please try again later." }, { status: 502 });
   }
 }

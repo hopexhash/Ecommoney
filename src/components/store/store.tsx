@@ -28,7 +28,7 @@ interface State {
   currency?: string;
 }
 
-const KEY = "masal:store:v1";
+const KEY = "bagdatli:store:v1";
 let state: State = { lines: [], country: "NL" };
 let hydrated = false;
 const listeners = new Set<() => void>();
@@ -42,7 +42,7 @@ function load() {
       const parsed = JSON.parse(raw) as Partial<State>;
       state = { lines: Array.isArray(parsed.lines) ? parsed.lines : [], country: parsed.country ?? "NL", currency: typeof parsed.currency === "string" ? parsed.currency : undefined };
     } else {
-      const cookie = document.cookie.match(/(?:^|; )masal_country=([A-Z]{2})/)?.[1];
+      const cookie = document.cookie.match(/(?:^|; )bagdatli_country=([A-Z]{2})/)?.[1];
       if (cookie) state = { ...state, country: cookie };
     }
   } catch {}
@@ -52,7 +52,7 @@ function set(next: State) {
   state = next;
   try {
     localStorage.setItem(KEY, JSON.stringify(state));
-    document.cookie = `masal_country=${state.country}; path=/; max-age=31536000; samesite=lax`;
+    document.cookie = `bagdatli_country=${state.country}; path=/; max-age=31536000; samesite=lax`;
   } catch {}
   listeners.forEach((l) => l());
 }
@@ -108,8 +108,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       setLastAdded((e as CustomEvent<BagLine>).detail);
       setBagOpen(true);
     };
-    window.addEventListener("masal:added", onAdd);
-    return () => window.removeEventListener("masal:added", onAdd);
+    window.addEventListener("bagdatli:added", onAdd);
+    return () => window.removeEventListener("bagdatli:added", onAdd);
   }, []);
   const value = useMemo<UI>(
     () => ({ bagOpen, openBag: () => setBagOpen(true), closeBag: () => setBagOpen(false), searchOpen, setSearchOpen, lastAdded }),
@@ -133,7 +133,7 @@ export function useBag() {
       ? state.lines.map((l) => (l.variantId === line.variantId ? { ...l, quantity: Math.min(l.maxQuantity, l.quantity + quantity) } : l))
       : [...state.lines, { ...line, quantity: Math.min(line.maxQuantity, quantity) }];
     set({ ...state, lines });
-    if (open) window.dispatchEvent(new CustomEvent("masal:added", { detail: { ...line, quantity } }));
+    if (open) window.dispatchEvent(new CustomEvent("bagdatli:added", { detail: { ...line, quantity } }));
   }, []);
   const update = useCallback((variantId: string, quantity: number) => {
     load();

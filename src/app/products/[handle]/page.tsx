@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: PageProps<"/products/[handle]
     alternates: { canonical: `/products/${p.handle}` },
     openGraph: {
       type: "website",
-      title: `${p.title} | MASAL`,
+      title: `${p.title} | BAGDATLI`,
       description: p.seo.description,
       images: img ? [{ url: img.src, width: img.width, height: img.height, alt: img.alt }] : undefined,
     },
@@ -64,7 +64,7 @@ async function ProductContent({ params }: { params: PageProps<"/products/[handle
           items={[
             { name: "Home", path: "/" },
             { name: collectionName, path: collectionPath },
-            { name: product.title, path: `/products/${product.handle}` },
+            { name: product.title.replace(/^BAGDATLI\s+/, ""), path: `/products/${product.handle}` },
           ]}
         />
         <Suspense fallback={<ProductExperience product={client} initialColor={client.colors[0].slug} details={details} />}>
@@ -83,7 +83,7 @@ async function ProductContent({ params }: { params: PageProps<"/products/[handle
             ))}
             <li className="col-span-2 flex flex-col justify-center bg-mist p-8 md:col-span-1 md:p-10">
               <p className="heading text-[1.15rem]">One wardrobe, many occasions.</p>
-              <p className="mt-3 text-[13.5px] leading-relaxed text-muted">Every MASAL piece is designed in the same restrained palette, so it pairs with the rest of the collection.</p>
+              <p className="mt-3 text-[13.5px] leading-relaxed text-muted">Every BAGDATLI piece is designed in the same restrained palette, so it pairs with the rest of the collection.</p>
               <Link href="/collections/all" className="link-underline mt-5 self-start text-[12px] font-medium uppercase tracking-[0.14em]">
                 Shop all
               </Link>
@@ -138,7 +138,7 @@ function LookRows({ look }: { look: Product[] }) {
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="block text-[9.5px] font-medium uppercase tracking-[0.2em] text-bronze">{p.subtitle.split("·")[0].trim()}</span>
-                  <span className="mt-1 block truncate text-[11.5px] font-medium uppercase tracking-[0.14em]">{p.title.replace(/^MASAL\s+/, "")}</span>
+                  <span className="mt-1 block truncate text-[11.5px] font-medium uppercase tracking-[0.14em]">{p.title.replace(/^BAGDATLI\s+/, "")}</span>
                   <span className="mt-0.5 block text-[12px] text-muted">{formatMoney(p.price.amount)}</span>
                 </span>
                 <span className="text-[10.5px] font-medium uppercase tracking-[0.18em] text-espresso underline-offset-4 group-hover:underline">View</span>

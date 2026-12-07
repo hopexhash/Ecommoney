@@ -1,5 +1,5 @@
 /**
- * MASAL launch catalogue (local source of truth).
+ * BAGDATLI launch catalogue (local source of truth).
  *
  * Used when no commerce backend is configured, and as seed data for
  * `npm run shopify:seed`, which creates these products in Shopify so they can
@@ -76,12 +76,12 @@ export const RAW_PRODUCTS: RawProduct[] = [
   // ───────────────────────────── DENIM ─────────────────────────────
   {
     handle: "essential-straight-denim",
-    title: "MASAL Essential Straight Denim",
+    title: "BAGDATLI Essential Straight Denim",
     subtitle: "Straight leg · Mid rise",
     collection: "denim",
     price: 159,
     description:
-      "The foundation of the MASAL wardrobe. A clean straight leg with a mid rise and an unhurried line from hip to hem — cut to sit cleanly over loafers and leather sneakers alike. Finished with tonal tobacco stitching, aged brass hardware and a debossed leather patch.",
+      "The foundation of the BAGDATLI wardrobe. A clean straight leg with a mid rise and an unhurried line from hip to hem — cut to sit cleanly over loafers and leather sneakers alike. Finished with tonal tobacco stitching, aged brass hardware and a debossed leather patch.",
     highlights: [
       "Straight leg from hip to hem",
       "Mid rise with five-pocket construction",
@@ -124,13 +124,13 @@ export const RAW_PRODUCTS: RawProduct[] = [
     seo: {
       title: "Essential Straight Denim — Premium Men's Straight Jeans",
       description:
-        "Premium men's straight leg jeans in rigid cotton denim with brass hardware and a leather patch. Timeless quiet-luxury denim by MASAL.",
+        "Premium men's straight leg jeans in rigid cotton denim with brass hardware and a leather patch. Timeless quiet-luxury denim by BAGDATLI.",
     },
     garment: { type: "jeans", fabric: "denim", leg: "straight" },
   },
   {
     handle: "signature-relaxed-denim",
-    title: "MASAL Signature Relaxed Denim",
+    title: "BAGDATLI Signature Relaxed Denim",
     subtitle: "Relaxed fit · Gentle taper",
     collection: "denim",
     price: 169,
@@ -178,7 +178,7 @@ export const RAW_PRODUCTS: RawProduct[] = [
   },
   {
     handle: "classic-slim-denim",
-    title: "MASAL Classic Slim Denim",
+    title: "BAGDATLI Classic Slim Denim",
     subtitle: "Slim fit · Narrow leg",
     collection: "denim",
     price: 149,
@@ -224,7 +224,7 @@ export const RAW_PRODUCTS: RawProduct[] = [
   },
   {
     handle: "vintage-wash-denim",
-    title: "MASAL Vintage Wash Denim",
+    title: "BAGDATLI Vintage Wash Denim",
     subtitle: "Straight leg · Lived-in wash",
     collection: "denim",
     price: 179,
@@ -265,13 +265,13 @@ export const RAW_PRODUCTS: RawProduct[] = [
     seo: {
       title: "Vintage Wash Denim — Faded Straight Jeans for Men",
       description:
-        "Vintage wash straight leg men's jeans with a soft, lived-in fade. Timeless premium denim from MASAL.",
+        "Vintage wash straight leg men's jeans with a soft, lived-in fade. Timeless premium denim from BAGDATLI.",
     },
     garment: { type: "jeans", fabric: "denim", leg: "straight" },
   },
   {
     handle: "premium-wide-leg-denim",
-    title: "MASAL Premium Wide Leg Denim",
+    title: "BAGDATLI Premium Wide Leg Denim",
     subtitle: "Wide leg · High rise",
     collection: "denim",
     price: 189,
@@ -318,7 +318,7 @@ export const RAW_PRODUCTS: RawProduct[] = [
   },
   {
     handle: "tailored-denim",
-    title: "MASAL Tailored Denim",
+    title: "BAGDATLI Tailored Denim",
     subtitle: "Trouser cut · Pressed crease",
     collection: "denim",
     price: 195,
@@ -366,7 +366,7 @@ export const RAW_PRODUCTS: RawProduct[] = [
   // ───────────────────────────── SETS ─────────────────────────────
   {
     handle: "signature-essential-set",
-    title: "MASAL Signature Essential Set",
+    title: "BAGDATLI Signature Essential Set",
     subtitle: "Zip hoodie & jogger",
     collection: "sets",
     price: 249,
@@ -414,13 +414,13 @@ export const RAW_PRODUCTS: RawProduct[] = [
     seo: {
       title: "Signature Essential Set — Men's Zip Hoodie & Jogger Set",
       description:
-        "Premium men's matching set: heavyweight zip hoodie and jogger in brushed cotton fleece. Quiet luxury loungewear by MASAL.",
+        "Premium men's matching set: heavyweight zip hoodie and jogger in brushed cotton fleece. Quiet luxury loungewear by BAGDATLI.",
     },
     garment: { type: "set", top: { kind: "zip-hoodie", fabric: "fleece" }, bottom: { kind: "jogger", fabric: "fleece" } },
   },
   {
     handle: "heritage-knit-set",
-    title: "MASAL Heritage Knit Set",
+    title: "BAGDATLI Heritage Knit Set",
     subtitle: "Knit polo & knit trouser",
     collection: "sets",
     price: 289,
@@ -466,7 +466,7 @@ export const RAW_PRODUCTS: RawProduct[] = [
   },
   {
     handle: "relaxed-luxury-set",
-    title: "MASAL Relaxed Luxury Set",
+    title: "BAGDATLI Relaxed Luxury Set",
     subtitle: "Crewneck & wide sweatpant",
     collection: "sets",
     price: 239,
@@ -511,7 +511,7 @@ export const RAW_PRODUCTS: RawProduct[] = [
   },
   {
     handle: "everyday-premium-set",
-    title: "MASAL Everyday Premium Set",
+    title: "BAGDATLI Everyday Premium Set",
     subtitle: "Hoodie & jogger",
     collection: "sets",
     price: 229,
@@ -547,13 +547,13 @@ export const RAW_PRODUCTS: RawProduct[] = [
     seo: {
       title: "Everyday Premium Set — Men's Hoodie & Jogger Set",
       description:
-        "Premium men's hoodie and jogger set in soft loopback cotton. Elevated everyday essentials by MASAL.",
+        "Premium men's hoodie and jogger set in soft loopback cotton. Elevated everyday essentials by BAGDATLI.",
     },
     garment: { type: "set", top: { kind: "hoodie", fabric: "fleece" }, bottom: { kind: "jogger", fabric: "fleece" } },
   },
   {
     handle: "minimalist-cotton-set",
-    title: "MASAL Minimalist Cotton Set",
+    title: "BAGDATLI Minimalist Cotton Set",
     subtitle: "Camp-collar shirt & drawstring trouser",
     collection: "sets",
     price: 199,
@@ -603,7 +603,7 @@ export const RAW_PRODUCTS: RawProduct[] = [
   },
   {
     handle: "signature-track-set",
-    title: "MASAL Signature Track Set",
+    title: "BAGDATLI Signature Track Set",
     subtitle: "Track jacket & track pant",
     collection: "sets",
     price: 269,

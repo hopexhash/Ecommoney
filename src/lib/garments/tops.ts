@@ -405,7 +405,7 @@ function paintTopFront(s: Surface, g: TopGeom, kind: TopKind, fabric: FabricKind
 
   if (brand) {
     const col = isLight(cw.base) ? shade(cw.base, -0.25) : shade(cw.base, 0.22);
-    embossText(s, "MASAL", C * 0.5, kind === "track-jacket" ? 175 : 205, 9, { color: col, spacing: 3.2, weight: 600 });
+    embossText(s, "BAGDATLI", C * 0.5, kind === "track-jacket" ? 175 : 205, 8, { color: col, spacing: 1.8, weight: 600 });
   }
 }
 

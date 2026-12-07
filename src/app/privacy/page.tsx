@@ -5,7 +5,7 @@ import { SITE } from "@/lib/config";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
-  description: "How MASAL collects, uses and protects your personal data in accordance with the GDPR.",
+  description: "How BAGDATLI collects, uses and protects your personal data in accordance with the GDPR.",
   alternates: { canonical: "/privacy" },
 };
 

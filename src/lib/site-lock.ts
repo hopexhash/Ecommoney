@@ -6,7 +6,7 @@
  * HMAC-SHA256 signature derived from the password — not the password itself —
  * so changing SITE_PASSWORD signs everyone out. Remove SITE_PASSWORD to launch.
  */
-export const ACCESS_COOKIE = "masal_access";
+export const ACCESS_COOKIE = "bagdatli_access";
 export const ACCESS_MAX_AGE = 60 * 60 * 24 * 30; // 30 days
 
 export function siteLocked() {
@@ -16,7 +16,7 @@ export function siteLocked() {
 export async function accessToken(password = process.env.SITE_PASSWORD ?? ""): Promise<string> {
   const enc = new TextEncoder();
   const key = await crypto.subtle.importKey("raw", enc.encode(password), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
-  const sig = await crypto.subtle.sign("HMAC", key, enc.encode("masal-launch-access-v1"));
+  const sig = await crypto.subtle.sign("HMAC", key, enc.encode("bagdatli-launch-access-v1"));
   return Array.from(new Uint8Array(sig), (b) => b.toString(16).padStart(2, "0")).join("");
 }
 

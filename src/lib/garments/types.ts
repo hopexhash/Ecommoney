@@ -1,5 +1,5 @@
 /**
- * Garment specification used by the MASAL procedural 3D garment studio.
+ * Garment specification used by the BAGDATLI procedural 3D garment studio.
  *
  * These specs describe *how a product is constructed* (cut, trims, wash) so the
  * studio can build a real 3D mesh, paint physically-based textures and render

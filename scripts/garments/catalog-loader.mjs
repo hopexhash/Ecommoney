@@ -17,7 +17,7 @@ export async function loadCatalog() {
     alias: { "@": path.join(root, "src") },
     logLevel: "warning",
   });
-  const dir = mkdtempSync(path.join(os.tmpdir(), "masal-cat-"));
+  const dir = mkdtempSync(path.join(os.tmpdir(), "bagdatli-cat-"));
   const file = path.join(dir, "catalog.mjs");
   writeFileSync(file, res.outputFiles[0].text);
   const mod = await import(pathToFileURL(file).href);

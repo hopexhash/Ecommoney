@@ -6,7 +6,7 @@ import { SITE } from "@/lib/config";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Contact MASAL client service for questions about orders, sizing, returns, press or wholesale.",
+  description: "Contact BAGDATLI client service for questions about orders, sizing, returns, press or wholesale.",
   alternates: { canonical: "/contact" },
 };
 
@@ -19,10 +19,12 @@ export default function ContactPage() {
           <ContactForm />
         </div>
         <aside className="space-y-10 text-[14px] md:col-span-4 md:col-start-9">
-          <div>
-            <h2 className="label mb-3">Email</h2>
-            <a href={`mailto:${SITE.email}`} className="link-underline text-espresso">{SITE.email}</a>
-          </div>
+          {SITE.email && (
+            <div>
+              <h2 className="label mb-3">Email</h2>
+              <a href={`mailto:${SITE.email}`} className="link-underline text-espresso">{SITE.email}</a>
+            </div>
+          )}
           <div>
             <h2 className="label mb-3">Hours</h2>
             <p className="text-muted">Monday to Friday, 9:00–17:00 CET</p>

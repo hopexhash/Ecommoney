@@ -3,17 +3,22 @@
  * value used in the browser must be prefixed with NEXT_PUBLIC_.
  */
 export const SITE = {
-  name: "MASAL",
-  legalName: process.env.NEXT_PUBLIC_LEGAL_NAME ?? "MASAL",
-  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://masalamsterdam.com").replace(/\/$/, ""),
-  tagline: "A step into the fairytale.",
+  name: "BAGDATLI",
+  legalName: process.env.NEXT_PUBLIC_LEGAL_NAME ?? "BAGDATLI",
+  url: (
+    process.env.NEXT_PUBLIC_SITE_URL ??
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000")
+  ).replace(/\/$/, ""),
+  tagline: "A legacy of elegance.",
   description:
-    "MASAL is a European menswear house for quiet luxury: premium denim and matching sets with timeless silhouettes, restrained details and an old-money sensibility.",
-  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "care@masalglobal.com",
+    "BAGDATLI is a European fashion house of understated luxury: timeless denim and matching sets with refined silhouettes, considered details and enduring sophistication.",
+  /** Client-service address. Set NEXT_PUBLIC_CONTACT_EMAIL; without it the site points to the contact form. */
+  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "",
+  /** Social profiles. Only the ones that are configured are shown. */
   social: {
-    instagram: process.env.NEXT_PUBLIC_INSTAGRAM_URL ?? "https://www.instagram.com/masalglobal",
-    tiktok: process.env.NEXT_PUBLIC_TIKTOK_URL ?? "https://www.tiktok.com/@masalglobal",
-    pinterest: process.env.NEXT_PUBLIC_PINTEREST_URL ?? "https://www.pinterest.com/masalglobal",
+    instagram: process.env.NEXT_PUBLIC_INSTAGRAM_URL ?? "",
+    tiktok: process.env.NEXT_PUBLIC_TIKTOK_URL ?? "",
+    pinterest: process.env.NEXT_PUBLIC_PINTEREST_URL ?? "",
   },
   defaultCurrency: "EUR",
   defaultCountry: "NL",

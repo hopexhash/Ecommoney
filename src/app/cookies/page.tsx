@@ -3,7 +3,7 @@ import { PageIntro, PolicyBody } from "@/components/content/PageIntro";
 
 export const metadata: Metadata = {
   title: "Cookie Policy",
-  description: "Which cookies and local storage MASAL uses and why.",
+  description: "Which cookies and local storage BAGDATLI uses and why.",
   alternates: { canonical: "/cookies" },
 };
 
@@ -29,13 +29,13 @@ export default function CookiesPage() {
                   </thead>
                   <tbody className="text-muted">
                     <tr className="border-b border-line">
-                      <td className="py-3 pr-4 text-espresso">masal_country</td>
+                      <td className="py-3 pr-4 text-espresso">bagdatli_country</td>
                       <td className="py-3 pr-4">Cookie</td>
                       <td className="py-3 pr-4">Remembers your shipping country and currency</td>
                       <td className="py-3">1 year</td>
                     </tr>
                     <tr className="border-b border-line">
-                      <td className="py-3 pr-4 text-espresso">masal:store:v1</td>
+                      <td className="py-3 pr-4 text-espresso">bagdatli:store:v1</td>
                       <td className="py-3 pr-4">Local storage</td>
                       <td className="py-3 pr-4">Keeps the contents of your bag between visits</td>
                       <td className="py-3">Until cleared</td>

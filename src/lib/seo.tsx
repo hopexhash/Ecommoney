@@ -20,13 +20,13 @@ export function organizationLd() {
     "@context": "https://schema.org",
     "@type": "Organization",
     "@id": `${SITE.url}/#organization`,
-    name: "MASAL",
+    name: "BAGDATLI",
     url: SITE.url,
-    logo: absUrl("/brand/masal-logo-dark.png"),
+    logo: absUrl("/brand/bagdatli-lockup-dark.png"),
     slogan: SITE.tagline,
     description: SITE.description,
-    email: SITE.email,
-    sameAs: Object.values(SITE.social),
+    ...(SITE.email ? { email: SITE.email } : {}),
+    sameAs: Object.values(SITE.social).filter(Boolean),
   };
 }
 
@@ -35,7 +35,7 @@ export function websiteLd() {
     "@context": "https://schema.org",
     "@type": "WebSite",
     "@id": `${SITE.url}/#website`,
-    name: "MASAL",
+    name: "BAGDATLI",
     url: SITE.url,
     publisher: { "@id": `${SITE.url}/#organization` },
     potentialAction: {
@@ -63,7 +63,7 @@ export function productLd(p: Product) {
     name: p.title,
     description: p.description,
     url,
-    brand: { "@type": "Brand", name: "MASAL" },
+    brand: { "@type": "Brand", name: "BAGDATLI" },
     productGroupID: p.handle,
     variesBy: ["https://schema.org/color", "https://schema.org/size"],
     material: p.composition || undefined,

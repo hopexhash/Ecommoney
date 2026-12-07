@@ -6,7 +6,7 @@ import { toCard } from "@/lib/commerce/card";
 import { searchProducts } from "@/lib/search";
 import { ProductCard } from "@/components/product/ProductCard";
 
-export const metadata: Metadata = { title: "Search", description: "Search the MASAL collection.", alternates: { canonical: "/search" }, robots: { index: false, follow: true } };
+export const metadata: Metadata = { title: "Search", description: "Search the BAGDATLI collection.", alternates: { canonical: "/search" }, robots: { index: false, follow: true } };
 
 export default function SearchPage({ searchParams }: PageProps<"/search">) {
   return (

@@ -6,7 +6,7 @@ import { PageIntro } from "@/components/content/PageIntro";
 
 export const metadata: Metadata = {
   title: "Journal",
-  description: "The MASAL Journal: notes on fit, denim care, matching sets and building a quiet-luxury wardrobe.",
+  description: "The BAGDATLI Journal: notes on fit, denim care, matching sets and building a quiet-luxury wardrobe.",
   alternates: { canonical: "/journal" },
 };
 

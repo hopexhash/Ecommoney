@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PageIntro } from "@/components/content/PageIntro";
 
-export const metadata: Metadata = { title: "Account", description: "Sign in to view your MASAL orders and details.", alternates: { canonical: "/account" }, robots: { index: false } };
+export const metadata: Metadata = { title: "Account", description: "Sign in to view your BAGDATLI orders and details.", alternates: { canonical: "/account" }, robots: { index: false } };
 
 /**
  * Accounts are handled by Shopify Customer Accounts (passwordless, secure,

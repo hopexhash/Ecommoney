@@ -22,6 +22,16 @@ const poppins = localFont({
   fallback: ["Helvetica Neue", "Arial", "sans-serif"],
 });
 
+// Brand serif (Bodoni Moda): the BAGDATLI wordmark and motto. Not preloaded —
+// the logo itself is an image, the serif only sets small motto lines.
+const bodoni = localFont({
+  src: [{ path: "../fonts/bodoni-moda-latin-wght-normal.woff2", weight: "400 900", style: "normal" }],
+  variable: "--font-bodoni",
+  display: "swap",
+  preload: false,
+  fallback: ["Didot", "Georgia", "serif"],
+});
+
 const dmSans = localFont({
   src: [{ path: "../fonts/dm-sans-latin-wght-normal.woff2", weight: "100 1000", style: "normal" }],
   variable: "--font-dmsans",
@@ -32,11 +42,11 @@ const dmSans = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
-    default: "MASAL — Premium Menswear | Quiet Luxury Denim & Matching Sets",
-    template: "%s | MASAL",
+    default: "BAGDATLI — A Legacy of Elegance | Timeless Denim & Matching Sets",
+    template: "%s | BAGDATLI",
   },
   description: SITE.description,
-  applicationName: "MASAL",
+  applicationName: "BAGDATLI",
   keywords: [
     "premium men's jeans",
     "old money clothing men",
@@ -49,12 +59,12 @@ export const metadata: Metadata = {
   ],
   openGraph: {
     type: "website",
-    siteName: "MASAL",
+    siteName: "BAGDATLI",
     locale: "en_GB",
     url: SITE.url,
-    title: "MASAL — A step into the fairytale",
+    title: "BAGDATLI — A legacy of elegance",
     description: SITE.description,
-    images: [{ url: "/images/campaign/og.jpg", width: 1200, height: 630, alt: "MASAL — premium menswear" }],
+    images: [{ url: "/images/campaign/og.jpg", width: 1200, height: 630, alt: "BAGDATLI — A legacy of elegance" }],
   },
   twitter: { card: "summary_large_image" },
   alternates: { canonical: "/" },
@@ -73,7 +83,7 @@ const HERO_LOCK = `(function(){var d=document.documentElement,w=innerWidth;funct
 export default async function RootLayout({ children }: LayoutProps<"/">) {
   const [products, settings] = await Promise.all([getProducts(), getSiteSettings()]);
   return (
-    <html lang="en" className={`${dmSans.variable} ${poppins.variable}`}>
+    <html lang="en" className={`${dmSans.variable} ${poppins.variable} ${bodoni.variable}`}>
       <head>
         <script
           // mark JS availability before paint so reveal animations never hide content without JS

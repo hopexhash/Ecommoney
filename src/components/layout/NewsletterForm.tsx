@@ -20,7 +20,7 @@ export function NewsletterForm({ tone = "light", id = tone }: { tone?: "light" |
           const data = (await res.json()) as { message?: string; error?: string };
           if (res.ok) {
             setStatus("done");
-            setMessage(data.message ?? "Thank you. Welcome to the MASAL World.");
+            setMessage(data.message ?? "Thank you. Welcome to the BAGDATLI World.");
             form.reset();
           } else {
             setStatus("error");
@@ -48,7 +48,7 @@ export function NewsletterForm({ tone = "light", id = tone }: { tone?: "light" |
         </button>
       </div>
       <p className={`mt-3 text-[11.5px] leading-relaxed ${light ? "text-ivory/55" : "text-muted"}`}>
-        By subscribing you agree to receive emails from MASAL and accept our{" "}
+        By subscribing you agree to receive emails from BAGDATLI and accept our{" "}
         <a href="/privacy" className="underline underline-offset-2">Privacy Policy</a>. Unsubscribe at any time.
       </p>
       {message && (

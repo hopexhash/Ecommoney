@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: PageProps<"/collections/[hand
     alternates: { canonical: `/collections/${c.handle}` },
     openGraph: (() => {
       const img = campaignImage(COLLECTION_BANNER[c.handle] ?? "heroMobile");
-      return { title: `${c.title} | MASAL`, description: c.seo.description, images: [{ url: img.src, width: img.width, height: img.height, alt: img.alt }] };
+      return { title: `${c.title} | BAGDATLI`, description: c.seo.description, images: [{ url: img.src, width: img.width, height: img.height, alt: img.alt }] };
     })(),
   };
 }

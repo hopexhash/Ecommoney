@@ -5,8 +5,8 @@ import { Logo } from "@/components/brand/Wordmark";
 import { LaunchForm } from "./LaunchForm";
 
 export const metadata: Metadata = {
-  title: { absolute: "MASAL — Opening soon" },
-  description: "MASAL, premium European menswear from Amsterdam. Opening soon.",
+  title: { absolute: "BAGDATLI — Opening soon" },
+  description: "BAGDATLI, premium European menswear from Amsterdam. Opening soon.",
   robots: { index: false, follow: false },
 };
 
@@ -25,13 +25,13 @@ export default function LaunchPage() {
             Amsterdam · Opening soon
           </p>
           <h1 id="launch-title" className="heading rise text-[clamp(1.5rem,3vw,2.4rem)]" style={{ animationDelay: "250ms" }}>
-            A step into the fairytale.
+            A legacy of elegance.
           </h1>
           <div className="rise mt-10" style={{ animationDelay: "400ms" }}>
             <LaunchForm />
           </div>
         </div>
-        <p className="text-[11px] tracking-[0.14em] text-white/60">© MASAL · masalamsterdam.com</p>
+        <p className="text-[11px] tracking-[0.14em] text-white/60">© BAGDATLI</p>
       </div>
     </section>
   );

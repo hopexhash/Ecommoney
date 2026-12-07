@@ -400,7 +400,7 @@ function paintJeansFront(s: Surface, g: PantGeom, spec: JeansSpec, cw: Colorway)
       beltLoop(s, side * (W - 12), wb, cw);
     }
   }
-  button(s, 0, wb / 2 + 4, 8.5, cw.hardware, "MASAL");
+  button(s, 0, wb / 2 + 4, 8.5, cw.hardware, "B");
   hemFinish(s, g, cw.thread);
 }
 
@@ -437,7 +437,7 @@ function leatherPatch(s: Surface, x: number, y: number, w: number, h: number, cw
   const inner = new Path2D();
   inner.roundRect(x - w / 2 + 3, y - h / 2 + 3, w - 6, h - 6, 1.5);
   stitch(s, inner, shade(cw.thread, -0.1), { len: 2.2, gap: 1.1 });
-  embossText(s, "MASAL", x, y + 0.5, h * 0.3, { deboss: true, color: rgba(shade(leather, -0.55), 0.85), spacing: h * 0.12, weight: 600 });
+  embossText(s, "BAGDATLI", x, y + 0.5, h * 0.19, { deboss: true, color: rgba(shade(leather, -0.55), 0.85), spacing: h * 0.035, weight: 600 });
 }
 
 function paintJeansBack(s: Surface, g: PantGeom, spec: JeansSpec, cw: Colorway) {
@@ -532,7 +532,7 @@ function paintJeansBack(s: Surface, g: PantGeom, spec: JeansSpec, cw: Colorway) 
     panel(s, tab, { lift: 0.2, shadow: 0.3 });
     s.a.fillStyle = shade(cw.base, 0.08);
     s.a.fill(tab);
-    embossText(s, "MASAL", W - 69, wb / 2, 6.5, { color: shade(cw.base, 0.45), spacing: 1.6 });
+    embossText(s, "BAGDATLI", W - 69, wb / 2, 5.4, { color: shade(cw.base, 0.45), spacing: 0.9 });
   }
   hemFinish(s, g, cw.thread);
 }
@@ -690,7 +690,7 @@ function paintSetBottom(side: "front" | "back", s: Surface, g: PantGeom, kind: B
     panel(s, tab, { lift: 0.2, shadow: 0.25 });
     s.a.fillStyle = shade(cw.base, isLight(cw.base) ? -0.15 : 0.18);
     s.a.fill(tab);
-    embossText(s, "MASAL", -W + 65, wb + 9.5, 4, { color: shade(cw.base, isLight(cw.base) ? -0.5 : 0.55), spacing: 0.8 });
+    embossText(s, "BAGDATLI", -W + 65, wb + 9.5, 3.4, { color: shade(cw.base, isLight(cw.base) ? -0.5 : 0.55), spacing: 0.45 });
   }
 
   // hems / cuffs

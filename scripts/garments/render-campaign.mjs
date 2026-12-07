@@ -47,7 +47,7 @@ for (const s of list) {
   const t = Date.now();
   const k = preview ? 3 : 1;
   const w = Math.round(s.w / k), h = Math.round(s.h / k);
-  const url = await page.evaluate((req) => window.MASAL_STUDIO.renderHero(req), { width: w, height: h, font, hanging: s.hanging, stack: s.stack, extra: s.extra, variant: s.variant, camera: s.camera });
+  const url = await page.evaluate((req) => window.BRAND_STUDIO.renderHero(req), { width: w, height: h, font, hanging: s.hanging, stack: s.stack, extra: s.extra, variant: s.variant, camera: s.camera });
   const buf = dataUrlToBuffer(url);
   const img = sharp(buf);
   if (s.jpeg) await img.jpeg({ quality: 84, mozjpeg: true }).toFile(path.join(OUT, `${s.name}.jpg`));

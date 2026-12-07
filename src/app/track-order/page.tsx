@@ -4,7 +4,7 @@ import { PageIntro } from "@/components/content/PageIntro";
 
 export const metadata: Metadata = {
   title: "Track Your Order",
-  description: "Follow the status and delivery of your MASAL order.",
+  description: "Follow the status and delivery of your BAGDATLI order.",
   alternates: { canonical: "/track-order" },
 };
 

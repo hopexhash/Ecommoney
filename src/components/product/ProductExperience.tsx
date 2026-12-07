@@ -39,7 +39,7 @@ export function ProductExperience({ product, initialColor, details }: { product:
   const variant = size ? colorVariants.find((v) => v.size === size) : undefined;
   const soldOut = colorVariants.every((v) => !v.available);
   const maxQty = variant ? Math.max(1, Math.min(10, variant.quantityAvailable)) : 10;
-  const name = product.title.replace(/^MASAL\s+/, "");
+  const name = product.title.replace(/^BAGDATLI\s+/, "");
 
   function selectColor(slug: string) {
     setColorSlug(slug);
@@ -145,7 +145,7 @@ export function ProductExperience({ product, initialColor, details }: { product:
               {product.subtitle}
               {product.isNew ? " · New" : ""}
             </p>
-            <h1 className="heading text-[clamp(1.35rem,2vw,1.75rem)]">{product.title.replace(/^MASAL\s+/, "")}</h1>
+            <h1 className="heading text-[clamp(1.35rem,2vw,1.75rem)]">{product.title.replace(/^BAGDATLI\s+/, "")}</h1>
           </div>
         </div>
         <p className="mt-4 text-[15px] tracking-[0.06em] text-espresso">

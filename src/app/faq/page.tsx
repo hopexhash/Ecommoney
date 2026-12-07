@@ -7,7 +7,7 @@ import { SITE } from "@/lib/config";
 
 export const metadata: Metadata = {
   title: "FAQ",
-  description: "Answers to common questions about MASAL orders, shipping, returns, sizing, payment and care.",
+  description: "Answers to common questions about BAGDATLI orders, shipping, returns, sizing, payment and care.",
   alternates: { canonical: "/faq" },
 };
 
@@ -17,7 +17,7 @@ const FAQ: { group: string; items: { q: string; a: string; extra?: ReactNode }[]
     items: [
       { q: "Which payment methods do you accept?", a: "iDEAL, Visa, Mastercard, Apple Pay, Google Pay and PayPal. Available methods depend on your country and device and are shown at checkout." },
       { q: "Is checkout secure?", a: "Yes. Payments are processed on a secure, PCI-compliant hosted checkout. We never see or store your full card details." },
-      { q: "Can I change or cancel my order?", a: `Contact us as soon as possible at ${SITE.email}. If your order has not yet been dispatched, we will do our best to adjust it.` },
+      { q: "Can I change or cancel my order?", a: `Contact us as soon as possible ${SITE.email ? `at ${SITE.email}` : "via the contact form"}. If your order has not yet been dispatched, we will do our best to adjust it.` },
     ],
   },
   {

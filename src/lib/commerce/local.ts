@@ -24,7 +24,7 @@ const GENERATED = new Set<string>(generatedImages);
  */
 function images(p: RawProduct, colorSlug: string, colorName: string): ProductImage[] {
   const base = `/images/products/${p.handle}/${colorSlug}`;
-  const name = p.title.replace(/^MASAL\s+/, "");
+  const name = p.title.replace(/^BAGDATLI\s+/, "");
   const make = (file: string, role: ProductImage["role"], what: string): ProductImage => {
     const src = `${base}/${file}.webp`;
     const ai = GENERATED.has(src);

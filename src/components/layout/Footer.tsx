@@ -46,6 +46,14 @@ const SERVICES = [
   { title: "Client service", text: "Personal advice on fit and sizing", href: "/contact" },
 ];
 
+
+/** Only configured profiles are shown (NEXT_PUBLIC_*_URL). */
+const SOCIAL = [
+  { href: SITE.social.instagram, label: "Instagram", Icon: InstagramIcon },
+  { href: SITE.social.tiktok, label: "TikTok", Icon: TikTokIcon },
+  { href: SITE.social.pinterest, label: "Pinterest", Icon: PinterestIcon },
+].filter((s) => s.href);
+
 export function Footer() {
   return (
     <footer aria-labelledby="footer-heading">
@@ -92,24 +100,18 @@ export function Footer() {
           </div>
 
           <div className="flex flex-col items-center gap-6 border-t border-line py-10">
-            <Wordmark size="lg" className="text-espresso" />
-            <ul className="flex items-center gap-5" aria-label="Social media">
-              <li>
-                <a href={SITE.social.instagram} target="_blank" rel="noopener noreferrer" aria-label="MASAL on Instagram" className="transition-opacity hover:opacity-60">
-                  <InstagramIcon size={18} />
-                </a>
-              </li>
-              <li>
-                <a href={SITE.social.tiktok} target="_blank" rel="noopener noreferrer" aria-label="MASAL on TikTok" className="transition-opacity hover:opacity-60">
-                  <TikTokIcon size={18} />
-                </a>
-              </li>
-              <li>
-                <a href={SITE.social.pinterest} target="_blank" rel="noopener noreferrer" aria-label="MASAL on Pinterest" className="transition-opacity hover:opacity-60">
-                  <PinterestIcon size={18} />
-                </a>
-              </li>
-            </ul>
+            <Wordmark mark="lockup" size="lg" className="text-espresso" />
+            {SOCIAL.length > 0 && (
+              <ul className="flex items-center gap-5" aria-label="Social media">
+                {SOCIAL.map(({ href, label, Icon }) => (
+                  <li key={label}>
+                    <a href={href} target="_blank" rel="noopener noreferrer" aria-label={`BAGDATLI on ${label}`} className="transition-opacity hover:opacity-60">
+                      <Icon size={18} />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
 
           <div className="flex flex-col gap-6 border-t border-line py-8 text-[12px] text-muted lg:flex-row lg:items-center lg:justify-between">
@@ -120,7 +122,7 @@ export function Footer() {
             <PaymentIcons />
             <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
               <span>
-                © <Year /> MASAL
+                © <Year /> BAGDATLI
               </span>
               <Link href="/privacy" className="hover:text-espresso">
                 Privacy
