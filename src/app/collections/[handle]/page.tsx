@@ -48,7 +48,7 @@ async function CollectionContent({ params }: { params: PageProps<"/collections/[
 
   return (
     <>
-      <section className="mt-[calc(var(--announce-h)+var(--header-h))] grid bg-cream md:min-h-[min(72svh,720px)] md:grid-cols-2 lg:min-h-[clamp(360px,46vh,540px)]" aria-labelledby="collection-title">
+      <section className="mt-[calc(var(--announce-h)+var(--header-h))] grid bg-mist md:min-h-[min(72svh,720px)] md:grid-cols-2 lg:min-h-[clamp(360px,46vh,540px)]" aria-labelledby="collection-title">
         <div className="relative aspect-[4/5] overflow-hidden md:order-2 md:aspect-auto">
           <Image src={banner.src} alt={banner.alt} fill preload sizes="(min-width:768px) 50vw, 100vw" className="hero-drift object-cover object-[50%_10%] lg:object-[50%_14%]" />
         </div>
@@ -82,8 +82,8 @@ function GridSkeleton() {
     <ul className="grid grid-cols-2 gap-x-4 gap-y-12 md:grid-cols-3 md:gap-x-6" aria-hidden="true">
       {Array.from({ length: 6 }).map((_, i) => (
         <li key={i}>
-          <div className="aspect-[4/5] animate-pulse bg-cream" />
-          <div className="mt-4 h-3 w-2/3 bg-cream" />
+          <div className="aspect-[4/5] animate-pulse bg-mist" />
+          <div className="mt-4 h-3 w-2/3 bg-mist" />
         </li>
       ))}
     </ul>
@@ -93,7 +93,7 @@ function GridSkeleton() {
 function CollectionSkeleton() {
   return (
     <>
-      <div className="mt-[calc(var(--announce-h)+var(--header-h))] h-[62svh] min-h-[440px] bg-cream" />
+      <div className="mt-[calc(var(--announce-h)+var(--header-h))] h-[62svh] min-h-[440px] bg-mist" />
       <div className="container-luxe py-16">
         <GridSkeleton />
       </div>

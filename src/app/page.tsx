@@ -103,7 +103,7 @@ export default async function HomePage() {
       </section>
 
       {/* 7 — The MASAL world */}
-      <section className="border-t border-line bg-ivory py-24 md:py-32" aria-labelledby="masal-world">
+      <section className="bg-mist py-24 md:py-32" aria-labelledby="masal-world">
         <div className="container-luxe">
           <div className="mb-12 text-center md:mb-16">
             <p className="eyebrow mb-3 text-bronze">Journal</p>
@@ -135,7 +135,7 @@ export default async function HomePage() {
         <div className="relative aspect-[4/5] md:order-2 md:aspect-auto md:min-h-[680px] lg:h-[clamp(640px,88vh,980px)] lg:min-h-0">
           <Image src={story.src} alt={story.alt} fill sizes="(min-width:768px) 50vw, 100vw" className="object-cover object-[50%_35%] lg:object-[50%_22%]" />
         </div>
-        <div className="flex items-center bg-cream px-(--gutter) py-20 md:px-[8%] md:py-24">
+        <div className="flex items-center bg-mist px-(--gutter) py-20 md:px-[8%] md:py-24">
           <Reveal className="max-w-lg">
             <p className="eyebrow mb-5 text-muted">Our story</p>
             <h2 id="brand-story" className="heading text-[clamp(1.5rem,2.6vw,2.3rem)]">

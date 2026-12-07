@@ -40,7 +40,7 @@ export function BagLines({ compact = false }: { compact?: boolean }) {
     <ul className="divide-y divide-line">
       {lines.map((l) => (
         <li key={l.variantId} className="flex gap-4 py-5">
-          <Link href={`/products/${l.handle}?color=${l.color}`} onClick={closeBag} className={`relative shrink-0 bg-cream ${compact ? "h-[120px] w-[96px]" : "h-[150px] w-[120px]"}`}>
+          <Link href={`/products/${l.handle}?color=${l.color}`} onClick={closeBag} className={`relative shrink-0 bg-mist ${compact ? "h-[120px] w-[96px]" : "h-[150px] w-[120px]"}`}>
             <Image src={l.image} alt={`${l.title} in ${l.colorName}`} fill sizes="120px" className="object-cover" />
           </Link>
           <div className="flex min-w-0 flex-1 flex-col">

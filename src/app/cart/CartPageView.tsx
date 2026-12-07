@@ -27,7 +27,7 @@ export function CartPageView() {
         </div>
       </div>
       <aside className="md:sticky md:top-[calc(var(--header-h)+2rem)] md:self-start" aria-label="Order summary">
-        <div className="bg-cream p-7">
+        <div className="bg-mist p-7">
           <h2 className="label mb-6">Order summary</h2>
           <div className="mb-6"><CountrySelector /></div>
           <BagFooter />

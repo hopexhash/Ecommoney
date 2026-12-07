@@ -79,7 +79,7 @@ export function SearchOverlay({ products }: { products: ProductSummary[] }) {
                   {results.map((p) => (
                     <li key={p.handle}>
                       <Link href={`/products/${p.handle}`} onClick={() => setSearchOpen(false)} className="group block">
-                        <div className="img-zoom relative aspect-[4/5] bg-cream">
+                        <div className="img-zoom relative aspect-[4/5] bg-mist">
                           <Image src={p.colors[0].image} alt="" fill sizes="(min-width:1024px) 15vw, 45vw" className="object-cover" />
                         </div>
                         <p className="mt-3 text-[13px] leading-snug">{p.title.replace("MASAL ", "")}</p>

@@ -49,7 +49,7 @@ export default function AboutPage() {
         </Reveal>
       </section>
 
-      <section className="bg-cream py-24 md:py-36" aria-labelledby="principles">
+      <section className="bg-mist py-24 md:py-36" aria-labelledby="principles">
         <div className="container-luxe">
           <h2 id="principles" className="heading mb-16 text-[clamp(1.4rem,2.4vw,2rem)]">What we stand for</h2>
           <ul className="grid gap-12 sm:grid-cols-2 lg:grid-cols-4">

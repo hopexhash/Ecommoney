@@ -65,7 +65,7 @@ async function Article({ params }: { params: PageProps<"/journal/[slug]">["param
         <p className="mt-6 text-[12px] text-muted"><time dateTime={a.date}>{fmt(a.date)}</time></p>
       </header>
       <div className="container-luxe mt-14 md:mt-20">
-        <div className="relative aspect-[16/9] bg-cream">
+        <div className="relative aspect-[16/9] bg-mist">
           <Image src={a.image.src} alt={a.image.alt} fill preload sizes="100vw" className="object-cover lg:object-[50%_30%]" />
         </div>
       </div>
@@ -100,7 +100,7 @@ async function Article({ params }: { params: PageProps<"/journal/[slug]">["param
             {more.map((m) => (
               <li key={m.slug}>
                 <Link href={`/journal/${m.slug}`} className="group grid grid-cols-[140px_1fr] items-center gap-6">
-                  <div className="relative aspect-square bg-cream"><Image src={m.image.src} alt="" fill sizes="140px" className="object-cover" /></div>
+                  <div className="relative aspect-square bg-mist"><Image src={m.image.src} alt="" fill sizes="140px" className="object-cover" /></div>
                   <div>
                     <p className="eyebrow text-muted">{m.category}</p>
                     <p className="font-display mt-2 text-[1.5rem] leading-tight group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4">{m.title}</p>

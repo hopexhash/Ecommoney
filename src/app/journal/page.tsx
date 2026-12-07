@@ -19,7 +19,7 @@ export default function JournalPage() {
       <PageIntro eyebrow="The Journal" title="Notes on dressing well" crumb="Journal" path="/journal" />
       <div className="container-luxe pb-28 md:pb-40">
         <Link href={`/journal/${lead.slug}`} className="group grid items-center gap-8 md:grid-cols-12 md:gap-12">
-          <div className="img-zoom relative aspect-[16/11] bg-cream md:col-span-7">
+          <div className="img-zoom relative aspect-[16/11] bg-mist md:col-span-7">
             <Image src={lead.image.src} alt={lead.image.alt} fill preload sizes="(min-width:768px) 58vw, 100vw" className="object-cover" />
           </div>
           <div className="md:col-span-5">
@@ -33,7 +33,7 @@ export default function JournalPage() {
           {rest.map((a) => (
             <li key={a.slug}>
               <Link href={`/journal/${a.slug}`} className="group block">
-                <div className="img-zoom relative aspect-[4/3] bg-cream">
+                <div className="img-zoom relative aspect-[4/3] bg-mist">
                   <Image src={a.image.src} alt={a.image.alt} fill sizes="(min-width:768px) 33vw, 100vw" className="object-cover" />
                 </div>
                 <p className="eyebrow mt-6 text-muted">{a.category} · {a.readingTime} min read</p>

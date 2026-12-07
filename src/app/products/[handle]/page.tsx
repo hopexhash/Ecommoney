@@ -81,7 +81,7 @@ async function ProductContent({ params }: { params: PageProps<"/products/[handle
                 <ProductCard product={toCard(p)} />
               </li>
             ))}
-            <li className="col-span-2 flex flex-col justify-center bg-ivory p-8 md:col-span-1 md:p-10">
+            <li className="col-span-2 flex flex-col justify-center bg-mist p-8 md:col-span-1 md:p-10">
               <p className="heading text-[1.15rem]">One wardrobe, many occasions.</p>
               <p className="mt-3 text-[13.5px] leading-relaxed text-muted">Every MASAL piece is designed in the same restrained palette, so it pairs with the rest of the collection.</p>
               <Link href="/collections/all" className="link-underline mt-5 self-start text-[12px] font-medium uppercase tracking-[0.14em]">
