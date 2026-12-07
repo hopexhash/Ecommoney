@@ -47,8 +47,9 @@ async function CollectionContent({ params }: { params: PageProps<"/collections/[
 
   return (
     <>
-      {/* Compact title block: the page opens on the collection itself, not a banner image. */}
-      <section className="container-luxe pt-page pb-2 text-center md:pb-4" aria-labelledby="collection-title">
+      {/* Compact title block (desktop). On phones the page opens straight on Filter | Sort by;
+          the title stays available to screen readers and search engines. */}
+      <section className="container-luxe pt-page pb-2 text-center max-lg:sr-only md:pb-4" aria-labelledby="collection-title">
         <Breadcrumbs className="mb-8 flex justify-center md:mb-10" items={[{ name: "Home", path: "/" }, { name: collection.title, path: `/collections/${collection.handle}` }]} />
         <p className="eyebrow rise mb-4 text-bronze">{collection.eyebrow}</p>
         <h1 id="collection-title" className="heading words-in mx-auto max-w-[22ch] text-[clamp(1.5rem,2.6vw,2.2rem)]" style={{ "--words-delay": "120ms" } as React.CSSProperties}>
@@ -59,7 +60,7 @@ async function CollectionContent({ params }: { params: PageProps<"/collections/[
         </p>
       </section>
 
-      <section className="container-luxe pb-24 pt-8 md:pb-32 md:pt-12">
+      <section className="container-luxe pb-24 max-lg:pt-[calc(var(--announce-h)+var(--header-h))] md:pb-32 lg:pt-12">
         <Suspense fallback={<CollectionView products={cards} media={COLLECTION_MEDIA[collection.handle]} />}>
           <CollectionViewFromParams products={cards} media={COLLECTION_MEDIA[collection.handle]} />
         </Suspense>

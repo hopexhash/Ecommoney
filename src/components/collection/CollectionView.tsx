@@ -7,7 +7,7 @@ import { COLOR_FAMILIES, applyFilters, familyOf, parseFilters, preferredColor, s
 import { ProductCard } from "@/components/product/ProductCard";
 import type { CollectionMedia } from "@/data/collection-media";
 import { MediaTile } from "./MediaTile";
-import { ChevronDown, CloseIcon, FilterIcon } from "@/components/ui/Icons";
+import { ChevronDown, CloseIcon } from "@/components/ui/Icons";
 
 const SORTS: { key: SortKey; label: string }[] = [
   { key: "featured", label: "Featured" },
@@ -94,17 +94,31 @@ export function CollectionView({ products, media = [], query = "" }: { products:
       </aside>
 
       <div>
-        {/* toolbar */}
-        <div className="sticky top-[var(--header-h)] z-20 -mx-(--gutter) mb-8 border-b border-line bg-white/95 px-(--gutter) backdrop-blur-md lg:static lg:mx-0 lg:bg-transparent lg:px-0 lg:backdrop-blur-none">
+        {/* Phones and tablets: a two-part Filter | Sort by bar attached under the header. */}
+        <div className="sticky top-[var(--header-h)] z-20 -mx-(--gutter) mb-8 grid grid-cols-2 border-b border-line bg-white lg:hidden">
+          <button type="button" onClick={() => setOpen(true)} className="label flex h-14 items-center justify-center gap-2 border-r border-line text-muted" aria-haspopup="dialog">
+            Filter {activeCount > 0 && <span>({activeCount})</span>}
+          </button>
+          <label className="label relative flex h-14 items-center justify-center gap-2 text-muted">
+            Sort by <ChevronDown size={12} />
+            <select value={filters.sort} onChange={(e) => update({ sort: e.target.value as SortKey })} className="absolute inset-0 cursor-pointer opacity-0" aria-label="Sort products">
+              {SORTS.map((s) => (
+                <option key={s.key} value={s.key}>
+                  {s.label}
+                </option>
+              ))}
+            </select>
+          </label>
+        </div>
+
+        {/* Desktop toolbar */}
+        <div className="mb-8 hidden border-b border-line lg:block">
           <div className="flex h-14 items-center justify-between gap-4">
-            <button type="button" onClick={() => setOpen(true)} className="label flex items-center gap-2.5 md:text-[10.5px] lg:hidden" aria-haspopup="dialog">
-              <FilterIcon size={17} /> Filter {activeCount > 0 && <span className="text-muted">({activeCount})</span>}
-            </button>
-            <p className="hidden text-[12px] tracking-[0.06em] text-muted lg:block" aria-live="polite">
+            <p className="text-[12px] tracking-[0.06em] text-muted" aria-live="polite">
               {results.length} {results.length === 1 ? "piece" : "pieces"}
             </p>
             <label className="flex items-center gap-2">
-              <span className="label hidden md:text-[10.5px] sm:inline">Sort by</span>
+              <span className="label md:text-[10.5px]">Sort by</span>
               <select value={filters.sort} onChange={(e) => update({ sort: e.target.value as SortKey })} className="cursor-pointer bg-transparent text-[12.5px] focus:outline-none" aria-label="Sort products">
                 {SORTS.map((s) => (
                   <option key={s.key} value={s.key}>
