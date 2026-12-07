@@ -1,0 +1,38 @@
+{
+  "name": "masal",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test:e2e": "node scripts/qa/e2e.mjs",
+    "render:catalog": "node scripts/garments/render-catalog.mjs",
+    "render:campaign": "node scripts/garments/render-campaign.mjs",
+    "render:icons": "node scripts/dev/make-icons.mjs",
+    "shopify:seed": "node scripts/shopify/seed.mjs"
+  },
+  "dependencies": {
+    "next": "16.5.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "server-only": "^0.0.1",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@fontsource-variable/manrope": "^5.3.2",
+    "@fontsource/bodoni-moda": "^5.3.1",
+    "@fontsource/cormorant-garamond": "^5.3.1",
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/three": "^0.187.0",
+    "esbuild": "^0.28.2",
+    "lighthouse": "^12.8.2",
+    "sharp": "^0.35.6",
+    "tailwindcss": "4.3.3",
+    "typescript": "^5"
+  }
+}
