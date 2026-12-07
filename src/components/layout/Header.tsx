@@ -179,7 +179,7 @@ export function Header({ products, announcement }: { products: ProductSummary[];
             </div>
 
             {/* centre */}
-            <div className="justify-self-center" onMouseEnter={close} data-intro style={{ "--di": "60ms" } as React.CSSProperties}>
+            <div className="flex items-center justify-self-center" onMouseEnter={close} data-intro style={{ "--di": "60ms" } as React.CSSProperties}>
               <HeaderWordmark className="text-ivory" />
             </div>
 
