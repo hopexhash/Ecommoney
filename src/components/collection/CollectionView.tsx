@@ -134,14 +134,14 @@ export function CollectionView({ products, query = "" }: { products: CardProduct
         {results.length ? (
           <>
             <h2 className="sr-only">Products</h2>
-            <ul className="grid grid-cols-2 gap-x-3 gap-y-12 md:grid-cols-3 md:gap-x-5 md:gap-y-16">
+            <ul className="grid grid-cols-2 gap-x-3 gap-y-12 md:grid-cols-3 md:gap-x-5 md:gap-y-16 lg:gap-x-2 lg:gap-y-12 xl:grid-cols-4">
               {results.map((p, i) => (
                 <li key={p.handle}>
                   <ProductCard
                     product={p}
                     priority={i < 3}
                     initialColor={preferredColor(p, filters)}
-                    sizes="(min-width:1024px) 26vw, (min-width:768px) 33vw, 50vw"
+                    sizes="(min-width:1280px) 20vw, (min-width:1024px) 26vw, (min-width:768px) 33vw, 50vw"
                     key={`${p.handle}-${preferredColor(p, filters) ?? ""}`}
                   />
                 </li>

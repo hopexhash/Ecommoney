@@ -48,20 +48,20 @@ async function CollectionContent({ params }: { params: PageProps<"/collections/[
 
   return (
     <>
-      <section className="mt-[calc(var(--announce-h)+var(--header-h))] grid bg-cream md:min-h-[min(72svh,720px)] md:grid-cols-2 lg:min-h-[clamp(440px,58vh,660px)]" aria-labelledby="collection-title">
+      <section className="mt-[calc(var(--announce-h)+var(--header-h))] grid bg-cream md:min-h-[min(72svh,720px)] md:grid-cols-2 lg:min-h-[clamp(360px,46vh,540px)]" aria-labelledby="collection-title">
         <div className="relative aspect-[4/5] overflow-hidden md:order-2 md:aspect-auto">
           <Image src={banner.src} alt={banner.alt} fill preload sizes="(min-width:768px) 50vw, 100vw" className="hero-drift object-cover object-[50%_10%] lg:object-[50%_14%]" />
         </div>
         <div className="flex flex-col items-center justify-center px-(--gutter) py-14 text-center md:px-[8%] md:py-20 lg:py-14">
           <Breadcrumbs className="mb-10 flex justify-center" items={[{ name: "Home", path: "/" }, { name: collection.title, path: `/collections/${collection.handle}` }]} />
           <p className="eyebrow rise mb-5 text-bronze">{collection.eyebrow}</p>
-          <h1 id="collection-title" className="heading rise max-w-[18ch] text-[clamp(1.7rem,3.2vw,2.8rem)]" style={{ animationDelay: "120ms" }}>
+          <h1 id="collection-title" className="heading rise max-w-[18ch] text-[clamp(1.7rem,3.2vw,2.8rem)] lg:text-[clamp(1.5rem,2.2vw,2.4rem)]" style={{ animationDelay: "120ms" }}>
             {collection.title}
           </h1>
           <p className="rise mt-6 max-w-md text-[14.5px] leading-relaxed text-muted" style={{ animationDelay: "240ms" }}>
             {collection.description}
           </p>
-          <Reveal className="mt-8 hidden max-w-md xl:block">
+          <Reveal className="mt-8 hidden max-w-md 2xl:block">
             <p className="text-[13px] leading-[1.85] text-muted">{collection.longDescription}</p>
           </Reveal>
         </div>

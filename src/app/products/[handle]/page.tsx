@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense, type ReactNode } from "react";
@@ -53,7 +54,7 @@ async function ProductContent({ params }: { params: PageProps<"/products/[handle
   const client = toClientProduct(product);
   const collectionPath = `/collections/${product.collection}`;
   const collectionName = product.collection === "denim" ? "Jeans" : "Sets";
-  const details = <ProductDetails product={product} />;
+  const details = <ProductDetails product={product} look={look} />;
 
   return (
     <>
@@ -72,7 +73,7 @@ async function ProductContent({ params }: { params: PageProps<"/products/[handle
       </div>
 
       {look.length > 0 && (
-        <section className="container-luxe mt-24 md:mt-32" aria-labelledby="complete-the-look">
+        <section className="container-luxe mt-24 md:mt-32 lg:hidden" aria-labelledby="complete-the-look">
           <SectionHeading id="complete-the-look" eyebrow="Styled with" title="Complete the look" />
           <ul className="grid grid-cols-2 gap-x-3 gap-y-10 md:grid-cols-4 md:gap-x-5">
             {[product, ...look].slice(0, 3).map((p, i) => (
@@ -118,9 +119,42 @@ function Acc({ title, children, open = false }: { title: string; children: React
   );
 }
 
-function ProductDetails({ product }: { product: Product }) {
+function LookRows({ look }: { look: Product[] }) {
+  if (!look.length) return null;
+  return (
+    <div className="mt-8 hidden lg:block" aria-labelledby="complete-the-look-inline">
+      <p id="complete-the-look-inline" className="label mb-4 text-[10.5px]">
+        Complete the look
+      </p>
+      <ul className="space-y-3">
+        {look.map((p) => {
+          const c = p.colors[0];
+          const img = c?.images[0];
+          return (
+            <li key={p.handle}>
+              <Link href={`/products/${p.handle}`} className="group flex items-center gap-5 border border-line p-2.5 pr-5 transition-colors hover:border-line-strong">
+                <span className="relative block h-[88px] w-[70px] shrink-0 overflow-hidden bg-tile">
+                  {img && <Image src={img.src} alt={img.alt} fill sizes="70px" className="object-cover" />}
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block text-[9.5px] font-medium uppercase tracking-[0.2em] text-bronze">{p.subtitle.split("·")[0].trim()}</span>
+                  <span className="mt-1 block truncate text-[11.5px] font-medium uppercase tracking-[0.14em]">{p.title.replace(/^MASAL\s+/, "")}</span>
+                  <span className="mt-0.5 block text-[12px] text-muted">{formatMoney(p.price.amount)}</span>
+                </span>
+                <span className="text-[10.5px] font-medium uppercase tracking-[0.18em] text-espresso underline-offset-4 group-hover:underline">View</span>
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
+}
+
+function ProductDetails({ product, look }: { product: Product; look: Product[] }) {
   return (
     <div className="mt-4">
+      <LookRows look={look} />
       <Acc title="Description" open>
         <p>{product.description}</p>
         {product.highlights.length > 0 && (

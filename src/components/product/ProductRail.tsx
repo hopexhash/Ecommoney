@@ -68,16 +68,16 @@ export function ProductRail({
   return (
     <div>
       {title && (
-        <div className="mb-10 flex items-end justify-between gap-6 md:mb-12">
+        <div className="relative mb-10 flex items-end justify-between gap-6 md:mb-12 lg:mb-9 lg:justify-center lg:text-center">
           <div>
-            {eyebrow && <p className="eyebrow mb-3 text-bronze">{eyebrow}</p>}
-            <h2 id={id} className="heading text-[clamp(1.35rem,calc(1.6vw+0.5rem),2.4rem)]">
+            {eyebrow && <p className="eyebrow mb-3 text-bronze lg:mb-2.5">{eyebrow}</p>}
+            <h2 id={id} className="heading text-[clamp(1.35rem,calc(1.6vw+0.5rem),2.4rem)] lg:text-[clamp(1.05rem,calc(0.6vw+0.55rem),1.45rem)] lg:tracking-[0.16em]">
               {title}
             </h2>
           </div>
-          <div className="flex items-center gap-8">
+          <div className="flex items-center gap-8 lg:absolute lg:bottom-0 lg:right-0">
             {href && (
-              <Link href={href} className="link-underline hidden text-[11px] font-medium uppercase tracking-[0.2em] sm:inline">
+              <Link href={href} className="link-underline hidden text-[11px] font-medium uppercase tracking-[0.2em] sm:inline lg:hidden">
                 {cta}
               </Link>
             )}
@@ -89,24 +89,24 @@ export function ProductRail({
         <ul
           ref={ref}
           onScroll={measure}
-          className="no-scrollbar -mx-(--gutter) flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain scroll-px-(--gutter) px-(--gutter) md:gap-5 lg:mx-0 lg:scroll-px-0 lg:px-0"
+          className="no-scrollbar -mx-(--gutter) flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain scroll-px-(--gutter) px-(--gutter) md:gap-5 lg:mx-0 lg:gap-2 lg:scroll-px-0 lg:px-0"
           aria-label={label}
         >
           {products.map((p) => (
-            <li key={p.handle} className="w-[62%] shrink-0 snap-start sm:w-[42%] md:w-[calc((100%-3*1.25rem)/4)]">
-              <ProductCard product={p} sizes="(min-width:768px) 25vw, 62vw" />
+            <li key={p.handle} className="w-[62%] shrink-0 snap-start sm:w-[42%] md:w-[calc((100%-3*1.25rem)/4)] lg:w-[calc((100%-3*0.5rem)/4)] 2xl:w-[calc((100%-4*0.5rem)/5)]">
+              <ProductCard product={p} sizes="(min-width:1536px) 20vw, (min-width:768px) 25vw, 62vw" />
             </li>
           ))}
         </ul>
         {!title && <div className="mt-6 flex justify-end">{arrows}</div>}
       </div>
       {state.ratio < 1 && (
-        <div className="mt-10 h-px w-full bg-line" aria-hidden="true">
+        <div className="mt-10 h-px w-full bg-line lg:hidden" aria-hidden="true">
           <div className="h-px bg-espresso transition-[margin] duration-300" style={{ width: `${Math.max(12, state.ratio * 100)}%`, marginLeft: `${state.progress * (100 - Math.max(12, state.ratio * 100))}%` }} />
         </div>
       )}
       {href && (
-        <div className="mt-8 text-center sm:hidden">
+        <div className="mt-8 text-center sm:hidden lg:mt-12 lg:block">
           <Link href={href} className="btn btn-outline btn-sm">
             {cta}
           </Link>
