@@ -49,7 +49,7 @@ export function CartDrawer() {
         role="dialog"
         aria-modal="true"
         aria-labelledby="bag-title"
-        className={`absolute inset-y-0 right-0 flex w-full max-w-[460px] flex-col bg-white transition-[transform,box-shadow] duration-700 ease-[var(--ease-drawer)] ${
+        className={`absolute inset-y-0 right-0 flex w-full max-w-[460px] flex-col bg-white transition-[transform,translate,box-shadow] duration-700 ease-[var(--ease-drawer)] ${
           bagOpen ? "translate-x-0 shadow-[0_0_80px_rgba(21,21,21,0.18)]" : "translate-x-full shadow-none"
         }`}
       >

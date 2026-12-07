@@ -24,6 +24,16 @@ const bodoni = localFont({
   fallback: ["Didot", "Times New Roman", "serif"],
 });
 
+const poppins = localFont({
+  src: [
+    { path: "../fonts/poppins-latin-400-normal.woff2", weight: "400", style: "normal" },
+    { path: "../fonts/poppins-latin-500-normal.woff2", weight: "500", style: "normal" },
+  ],
+  variable: "--font-poppins",
+  display: "swap",
+  fallback: ["Helvetica Neue", "Arial", "sans-serif"],
+});
+
 const dmSans = localFont({
   src: [{ path: "../fonts/dm-sans-latin-wght-normal.woff2", weight: "100 1000", style: "normal" }],
   variable: "--font-dmsans",
@@ -54,7 +64,7 @@ export const metadata: Metadata = {
     siteName: "MASAL",
     locale: "en_GB",
     url: SITE.url,
-    title: "MASAL — The new standard of everyday elegance",
+    title: "MASAL — A step into the fairytale",
     description: SITE.description,
     images: [{ url: "/images/campaign/og.jpg", width: 1200, height: 630, alt: "MASAL — premium menswear" }],
   },
@@ -73,7 +83,7 @@ export const viewport: Viewport = {
 export default async function RootLayout({ children }: LayoutProps<"/">) {
   const [products, settings] = await Promise.all([getProducts(), getSiteSettings()]);
   return (
-    <html lang="en" className={`${bodoni.variable} ${dmSans.variable}`}>
+    <html lang="en" className={`${bodoni.variable} ${dmSans.variable} ${poppins.variable}`}>
       <head>
         <script
           // mark JS availability before paint so reveal animations never hide content without JS

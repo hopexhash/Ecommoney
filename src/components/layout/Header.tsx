@@ -78,7 +78,7 @@ export function Header({ products, announcement }: { products: ProductSummary[];
     timer.current = setTimeout(() => setPanel(null), 180);
   };
 
-  const navItem = "label relative flex h-full items-center text-[11px] tracking-[0.2em] text-espresso transition-opacity hover:opacity-60";
+  const navItem = "label relative flex h-full items-center text-[11px] tracking-[0.2em] text-espresso transition-opacity hover:opacity-60 3xl:text-[12.5px]";
 
   return (
     <>
@@ -105,7 +105,7 @@ export function Header({ products, announcement }: { products: ProductSummary[];
                   <SearchIcon />
                 </button>
               </div>
-              <nav aria-label="Primary" className="hidden h-full items-center gap-10 lg:flex">
+              <nav aria-label="Primary" className="hidden h-full items-center gap-10 font-menu lg:flex">
                 <div className="h-full" onMouseEnter={() => open("men")}>
                   <button
                     type="button"
@@ -161,7 +161,7 @@ export function Header({ products, announcement }: { products: ProductSummary[];
 
         {/* Mega menus (desktop) */}
         {panel === "men" && (
-          <div id="panel-men" className="absolute inset-x-0 top-full hidden border-b border-line bg-white animate-[panel-in_0.45s_var(--ease-luxe)] lg:block" onMouseEnter={() => open("men")} onMouseLeave={close}>
+          <div id="panel-men" className="absolute inset-x-0 top-full hidden border-b border-line bg-white font-menu animate-[panel-in_0.45s_var(--ease-luxe)] lg:block" onMouseEnter={() => open("men")} onMouseLeave={close}>
             <div className="container-luxe grid grid-cols-[1fr_1fr_2.2fr] gap-12 py-12">
               <div>
                 <p className="eyebrow mb-6 text-bronze">Clothing</p>
@@ -204,7 +204,7 @@ export function Header({ products, announcement }: { products: ProductSummary[];
           </div>
         )}
         {panel === "collections" && (
-          <div id="panel-collections" className="absolute inset-x-0 top-full hidden border-b border-line bg-white animate-[panel-in_0.45s_var(--ease-luxe)] lg:block" onMouseEnter={() => open("collections")} onMouseLeave={close}>
+          <div id="panel-collections" className="absolute inset-x-0 top-full hidden border-b border-line bg-white font-menu animate-[panel-in_0.45s_var(--ease-luxe)] lg:block" onMouseEnter={() => open("collections")} onMouseLeave={close}>
             <div className="container-luxe grid grid-cols-3 gap-5 py-12">
               {COLLECTIONS.map((c) => (
                 <Link key={c.href} href={c.href} className="group block">
@@ -259,7 +259,7 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
             <CloseIcon />
           </button>
         </div>
-        <nav aria-label="Mobile" className="flex-1 overflow-y-auto px-5 pb-10">
+        <nav aria-label="Mobile" className="flex-1 overflow-y-auto px-5 pb-10 font-menu">
           <button type="button" className={row} aria-expanded={section === "clothing"} onClick={() => setSection(section === "clothing" ? null : "clothing")}>
             Men {section === "clothing" ? <MinusIcon size={14} /> : <PlusIcon size={14} />}
           </button>

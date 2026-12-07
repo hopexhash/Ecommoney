@@ -12,7 +12,7 @@ import { NewsletterForm } from "@/components/layout/NewsletterForm";
 export const metadata: Metadata = {
   title: { absolute: "MASAL — Premium Menswear | Timeless Denim & Matching Sets" },
   description:
-    "MASAL is premium European menswear for quiet luxury: timeless men's jeans and matching sets with old-money elegance. The new standard of everyday elegance.",
+    "MASAL is premium European menswear for quiet luxury: timeless men's jeans and matching sets with old-money elegance. A step into the fairytale. The new standard of everyday elegance.",
   alternates: { canonical: "/" },
 };
 
@@ -81,8 +81,8 @@ export default async function HomePage() {
         </section>
       ) : (
         <section className="grid bg-white md:grid-cols-2" aria-labelledby="editorial">
-          <div className="relative aspect-[4/5] overflow-hidden md:aspect-auto md:min-h-[720px]">
-            <Image src={editorial.src} alt={editorial.alt} fill sizes="(min-width:768px) 50vw, 100vw" className="object-cover object-[50%_35%]" />
+          <div className="relative aspect-[4/5] overflow-hidden md:aspect-auto md:min-h-[720px] lg:h-[clamp(640px,88vh,980px)] lg:min-h-0">
+            <Image src={editorial.src} alt={editorial.alt} fill sizes="(min-width:768px) 50vw, 100vw" className="object-cover object-[50%_35%] lg:object-[50%_24%]" />
           </div>
           <div className="flex items-center bg-espresso px-(--gutter) py-20 text-white md:px-[8%] md:py-24">
             <Reveal className="max-w-md">
@@ -107,7 +107,7 @@ export default async function HomePage() {
         <div className="container-luxe">
           <div className="mb-12 text-center md:mb-16">
             <p className="eyebrow mb-3 text-bronze">Journal</p>
-            <h2 id="masal-world" className="heading text-[clamp(1.35rem,2.2vw,1.9rem)]">
+            <h2 id="masal-world" className="heading text-[clamp(1.35rem,calc(1.6vw+0.5rem),2.4rem)]">
               The MASAL World
             </h2>
           </div>
@@ -118,7 +118,7 @@ export default async function HomePage() {
                 <Reveal as="li" key={w.title} delay={i * 90} className="w-[72%] shrink-0 snap-start md:w-auto">
                   <Link href={w.href} className="group block">
                     <div className="img-zoom relative aspect-[4/5] bg-tile">
-                      <Image src={img.src} alt={img.alt} fill sizes="(min-width:768px) 25vw, 72vw" className="object-cover" />
+                      <Image src={img.src} alt={img.alt} fill sizes="(min-width:768px) 25vw, 72vw" className="object-cover lg:object-[50%_22%]" />
                     </div>
                     <p className="heading mt-5 text-[14px] tracking-[0.14em]">{w.title}</p>
                     <span className="mt-2 inline-block text-[11px] uppercase tracking-[0.18em] text-muted transition-colors group-hover:text-espresso">Discover</span>
@@ -132,8 +132,8 @@ export default async function HomePage() {
 
       {/* 8 — Brand story */}
       <section className="grid bg-white md:grid-cols-2" aria-labelledby="brand-story">
-        <div className="relative aspect-[4/5] md:order-2 md:aspect-auto md:min-h-[680px]">
-          <Image src={story.src} alt={story.alt} fill sizes="(min-width:768px) 50vw, 100vw" className="object-cover object-[50%_35%]" />
+        <div className="relative aspect-[4/5] md:order-2 md:aspect-auto md:min-h-[680px] lg:h-[clamp(640px,88vh,980px)] lg:min-h-0">
+          <Image src={story.src} alt={story.alt} fill sizes="(min-width:768px) 50vw, 100vw" className="object-cover object-[50%_35%] lg:object-[50%_22%]" />
         </div>
         <div className="flex items-center bg-cream px-(--gutter) py-20 md:px-[8%] md:py-24">
           <Reveal className="max-w-lg">
@@ -153,8 +153,8 @@ export default async function HomePage() {
 
       {/* 9 — Newsletter */}
       <section className="bg-white py-24 md:py-32" aria-labelledby="newsletter">
-        <div className="container-luxe mx-auto max-w-xl text-center">
-          <h2 id="newsletter" className="heading text-[clamp(1.35rem,2.2vw,1.9rem)]">
+        <div className="container-luxe mx-auto max-w-xl text-center lg:max-w-3xl">
+          <h2 id="newsletter" className="heading text-[clamp(1.35rem,calc(1.6vw+0.5rem),2.4rem)] lg:whitespace-nowrap">
             Enter the world of MASAL.
           </h2>
           <p className="mx-auto mt-5 max-w-md text-[14px] leading-relaxed text-muted">Discover new collections, exclusive releases and stories from MASAL.</p>

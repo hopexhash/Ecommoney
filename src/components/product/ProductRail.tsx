@@ -71,7 +71,7 @@ export function ProductRail({
         <div className="mb-10 flex items-end justify-between gap-6 md:mb-12">
           <div>
             {eyebrow && <p className="eyebrow mb-3 text-bronze">{eyebrow}</p>}
-            <h2 id={id} className="heading text-[clamp(1.35rem,2.2vw,1.9rem)]">
+            <h2 id={id} className="heading text-[clamp(1.35rem,calc(1.6vw+0.5rem),2.4rem)]">
               {title}
             </h2>
           </div>
@@ -89,7 +89,7 @@ export function ProductRail({
         <ul
           ref={ref}
           onScroll={measure}
-          className="no-scrollbar -mx-(--gutter) flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain scroll-px-(--gutter) px-(--gutter) md:gap-5"
+          className="no-scrollbar -mx-(--gutter) flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain scroll-px-(--gutter) px-(--gutter) md:gap-5 lg:mx-0 lg:scroll-px-0 lg:px-0"
           aria-label={label}
         >
           {products.map((p) => (

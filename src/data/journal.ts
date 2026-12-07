@@ -107,7 +107,7 @@ export const ARTICLES: Article[] = [
         "Care for what you own. Washing less and storing well extend a garment's life considerably.",
         "Let details be discovered, not announced.",
       ] },
-      { type: "quote", text: "Timeless by nature. Refined by design." },
+      { type: "quote", text: "A step into the fairytale." },
       { type: "products", handles: ["heritage-knit-set", "essential-straight-denim"] },
     ],
   },

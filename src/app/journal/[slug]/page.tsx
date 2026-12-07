@@ -66,7 +66,7 @@ async function Article({ params }: { params: PageProps<"/journal/[slug]">["param
       </header>
       <div className="container-luxe mt-14 md:mt-20">
         <div className="relative aspect-[16/9] bg-cream">
-          <Image src={a.image.src} alt={a.image.alt} fill preload sizes="100vw" className="object-cover" />
+          <Image src={a.image.src} alt={a.image.alt} fill preload sizes="100vw" className="object-cover lg:object-[50%_30%]" />
         </div>
       </div>
       <div className="container-luxe mt-14 md:mt-20">

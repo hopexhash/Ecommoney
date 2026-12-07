@@ -45,7 +45,7 @@ export function ProductCard({ product, priority = false, sizes = "(min-width:128
             fill
             sizes={sizes}
             loading={priority ? "eager" : "lazy"}
-            className={`object-cover transition-[opacity,transform] duration-[1100ms] ease-[var(--ease-luxe)] ${color.hover ? "md:group-hover/card:opacity-0" : "group-hover/card:scale-[1.03]"}`}
+            className={`object-cover transition-[opacity,transform,scale] duration-[1100ms] ease-[var(--ease-luxe)] ${color.hover ? "md:group-hover/card:opacity-0" : "group-hover/card:scale-[1.03]"}`}
           />
           {color.hover && (
             <Image
@@ -54,7 +54,7 @@ export function ProductCard({ product, priority = false, sizes = "(min-width:128
               aria-hidden="true"
               fill
               sizes={sizes}
-              className="hidden scale-[1.04] object-cover opacity-0 transition-[opacity,transform] duration-[1100ms] ease-[var(--ease-luxe)] md:block md:group-hover/card:scale-100 md:group-hover/card:opacity-100"
+              className="hidden scale-[1.04] object-cover opacity-0 transition-[opacity,transform,scale] duration-[1100ms] ease-[var(--ease-luxe)] md:block md:group-hover/card:scale-100 md:group-hover/card:opacity-100"
             />
           )}
         </Link>
@@ -78,7 +78,7 @@ export function ProductCard({ product, priority = false, sizes = "(min-width:128
               {quick ? <CloseIcon size={15} /> : <PlusIcon size={16} />}
             </button>
             <div
-              className={`absolute inset-x-0 bottom-0 bg-white/95 backdrop-blur-sm transition-[transform,opacity] duration-500 ease-[var(--ease-luxe)] md:translate-y-full md:opacity-0 md:group-hover/card:translate-y-0 md:group-hover/card:opacity-100 md:focus-within:translate-y-0 md:focus-within:opacity-100 ${
+              className={`absolute inset-x-0 bottom-0 bg-white/95 backdrop-blur-sm transition-[transform,translate,opacity] duration-500 ease-[var(--ease-luxe)] md:translate-y-full md:opacity-0 md:group-hover/card:translate-y-0 md:group-hover/card:opacity-100 md:focus-within:translate-y-0 md:focus-within:opacity-100 ${
                 quick ? "max-md:translate-y-0 max-md:opacity-100" : "max-md:pointer-events-none max-md:translate-y-full max-md:opacity-0"
               }`}
               role="group"
@@ -111,13 +111,13 @@ export function ProductCard({ product, priority = false, sizes = "(min-width:128
       </div>
 
       <div className="mt-4 text-center">
-        <p className="hidden text-[9.5px] font-medium uppercase tracking-[0.2em] text-bronze md:block">{product.subtitle.split("·")[0].trim()}</p>
-        <h3 className="text-[12px] font-medium uppercase leading-snug tracking-[0.12em] md:mt-1.5 md:text-[11.5px] md:tracking-[0.14em]">
+        <p className="hidden text-[9.5px] font-medium uppercase tracking-[0.2em] text-bronze md:block 3xl:text-[10.5px]">{product.subtitle.split("·")[0].trim()}</p>
+        <h3 className="text-[12px] font-medium uppercase leading-snug tracking-[0.12em] md:mt-1.5 md:text-[11.5px] md:tracking-[0.14em] 3xl:text-[13px]">
           <Link href={href} className="hover:opacity-60">
             {name}
           </Link>
         </h3>
-        <Price amount={product.price} compareAt={product.compareAt} className="mt-1 block text-[12.5px] tracking-[0.06em] text-muted md:text-[12px]" />
+        <Price amount={product.price} compareAt={product.compareAt} className="mt-1 block text-[12.5px] tracking-[0.06em] text-muted md:text-[12px] 3xl:text-[13.5px]" />
       </div>
       {product.colors.length > 1 && (
         <ul className="mt-2.5 flex items-center justify-center gap-1.5" aria-label="Available colours">

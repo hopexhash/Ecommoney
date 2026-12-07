@@ -25,7 +25,7 @@ export default function LaunchPage() {
             Amsterdam · Opening soon
           </p>
           <h1 id="launch-title" className="heading rise text-[clamp(1.5rem,3vw,2.4rem)]" style={{ animationDelay: "250ms" }}>
-            The new standard of everyday elegance.
+            A step into the fairytale.
           </h1>
           <div className="rise mt-10" style={{ animationDelay: "400ms" }}>
             <LaunchForm />

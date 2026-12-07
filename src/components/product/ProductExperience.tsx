@@ -133,12 +133,12 @@ export function ProductExperience({ product, initialColor, details }: { product:
   const textureBase = color.textures?.main ?? color.textures?.top;
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] gap-10 md:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] md:gap-12 lg:gap-20 xl:gap-28">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-10 md:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] md:gap-12 lg:grid-cols-[auto_minmax(340px,440px)] lg:justify-center lg:gap-16 xl:gap-24 3xl:grid-cols-[auto_minmax(380px,480px)]">
       <div>
         <Gallery images={color.images} title={`${name}, ${color.name}`} model={product.model3d ? { src: product.model3d.src, textureBase } : undefined} />
       </div>
 
-      <div className="md:sticky md:top-[calc(var(--header-h)+1.5rem)] md:self-start md:pt-2 lg:max-w-[460px]">
+      <div className="md:sticky md:top-[calc(var(--header-h)+1.5rem)] md:self-start md:pt-2">
         <div className="flex items-start justify-between gap-4">
           <div>
             <p className="eyebrow mb-3 text-bronze">

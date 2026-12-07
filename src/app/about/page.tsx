@@ -24,25 +24,28 @@ export default function AboutPage() {
   return (
     <>
       <section className="relative mt-[calc(var(--announce-h)+var(--header-h))] flex h-[calc(88svh-var(--header-h))] min-h-[520px] items-end overflow-hidden bg-espresso text-ivory" aria-labelledby="about-title">
-        <Image src={hero.src} alt={hero.alt} fill preload sizes="100vw" className="hero-drift object-cover" />
+        <Image src={hero.src} alt={hero.alt} fill preload sizes="100vw" className="hero-drift object-cover lg:object-[50%_14%]" />
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(21,21,21,0.35)_0%,rgba(21,21,21,0)_40%,rgba(21,21,21,0.6)_100%)]" />
-        <div className="container-luxe relative pb-16 md:pb-24">
+        <div className="absolute inset-0 hidden bg-[linear-gradient(270deg,rgba(21,21,21,0.55)_0%,rgba(21,21,21,0.2)_40%,rgba(21,21,21,0)_60%)] lg:block" />
+        <div className="container-luxe relative pb-16 md:pb-24 lg:flex lg:justify-end">
+          <div className="lg:max-w-[42%] lg:text-right">
           <p className="eyebrow rise mb-5 text-ivory/80">Our story</p>
-          <h1 id="about-title" className="heading rise max-w-4xl text-[clamp(2rem,4.6vw,4.4rem)]" style={{ animationDelay: "120ms" }}>
+          <h1 id="about-title" className="heading rise max-w-4xl text-[clamp(2rem,4.6vw,4.4rem)] lg:text-[clamp(2.2rem,3.4vw,4rem)]" style={{ animationDelay: "120ms" }}>
             More than clothing. A way of life.
           </h1>
+          </div>
         </div>
       </section>
 
       <section className="container-luxe grid gap-12 py-24 md:grid-cols-12 md:py-40">
         <Reveal className="md:col-span-5">
           <p className="eyebrow text-muted">The name</p>
-          <p className="font-display mt-6 text-[clamp(1.9rem,3vw,2.8rem)] leading-[1.15]">In Turkish, masal means a tale — a story told and retold until it becomes timeless.</p>
+          <p className="font-display mt-6 text-[clamp(1.9rem,3vw,2.8rem)] leading-[1.15]">In Turkish, masal means fairytale. Our motto is an invitation: a step into the fairytale.</p>
         </Reveal>
         <Reveal className="space-y-6 text-[15.5px] leading-[1.9] text-muted md:col-span-6 md:col-start-7">
           <p>MASAL began with a simple conviction: that the clothes a man reaches for most are rarely the loudest. They are the ones that fit well, feel right and look as considered in ten years as they do today.</p>
           <p>We make a focused wardrobe of premium denim and matching sets in a restrained palette of ivory, cream, taupe, espresso and charcoal — pieces that combine with one another effortlessly and carry an understated, old-money sensibility.</p>
-          <p>Timeless by nature. Refined by design. It is not a slogan so much as a brief we return to with every piece.</p>
+          <p>A step into the fairytale. It is not a slogan so much as a promise we return to with every piece: clothes that make an ordinary day feel a little more considered.</p>
         </Reveal>
       </section>
 

@@ -4,7 +4,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "MASAL",
     short_name: "MASAL",
-    description: "Timeless by nature. Refined by design.",
+    description: "A step into the fairytale.",
     start_url: "/",
     display: "standalone",
     background_color: "#F5F2EB",

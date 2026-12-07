@@ -116,7 +116,7 @@ export function Gallery({ images, title, model }: { images: ProductImage[]; titl
       </div>
 
       {/* Stacked editorial gallery (desktop) */}
-      <div className="relative hidden flex-1 md:block">
+      <div className="relative hidden flex-1 md:block lg:w-[min(calc((100svh-var(--header-h)-6rem)*0.8),calc(100vw-var(--gutter)*2-38rem))] lg:flex-none">
         {show3d && model && isDesktop && (
           <div className="relative mb-2.5 aspect-[4/5] overflow-hidden bg-tile">
             <Viewer3D src={model.src} textureBase={model.textureBase} title={title} />

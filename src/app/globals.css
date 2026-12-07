@@ -27,6 +27,7 @@
   --font-serif: var(--font-bodoni), "Bodoni Moda", Didot, "Times New Roman", serif;
   --font-sans: var(--font-dmsans), "DM Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-wordmark: var(--font-bodoni), "Bodoni Moda", Didot, serif;
+  --font-menu: var(--font-poppins), "Poppins", "Helvetica Neue", Arial, sans-serif;
 
   --ease-luxe: cubic-bezier(0.22, 0.61, 0.36, 1);
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
@@ -130,6 +131,9 @@ img {
   max-width: 1680px;
   margin-inline: auto;
   padding-inline: var(--gutter);
+  @media (min-width: 1920px) {
+    max-width: 1840px;
+  }
 }
 
 @utility prose-luxe {
@@ -464,5 +468,34 @@ html:not(.js) .reveal-image {
   padding-top: calc(var(--announce-h) + var(--header-h) + 2.25rem);
   @media (min-width: 768px) {
     padding-top: calc(var(--announce-h) + var(--header-h) + 3rem);
+  }
+}
+
+/* Menus (header nav, mega menus, mobile menu) are set in Poppins. */
+.font-menu .label,
+.font-menu .eyebrow,
+.font-menu .heading {
+  font-family: var(--font-menu);
+}
+
+/* ── Large desktop (≥1920px): slightly larger type & header so ultra-wide
+   screens stay balanced. Mobile and standard desktop are unaffected. ── */
+@media (min-width: 1920px) {
+  :root {
+    --header-h: 84px;
+    --announce-h: 36px;
+  }
+  body {
+    font-size: 15.5px;
+  }
+  .eyebrow {
+    font-size: 11.5px;
+  }
+  .label {
+    font-size: 12px;
+  }
+  .btn {
+    font-size: 12px;
+    min-height: 52px;
   }
 }
