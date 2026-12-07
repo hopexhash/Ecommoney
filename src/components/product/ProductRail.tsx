@@ -18,6 +18,7 @@ export function ProductRail({
   href,
   cta = "View all",
   id,
+  fiveUp = false,
 }: {
   products: CardProduct[];
   label: string;
@@ -26,6 +27,8 @@ export function ProductRail({
   href?: string;
   cta?: string;
   id?: string;
+  /** Show five cards per row from 1280px (four from 1024px). */
+  fiveUp?: boolean;
 }) {
   const ref = useRef<HTMLUListElement>(null);
   const [state, setState] = useState({ start: true, end: false, progress: 0, ratio: 1 });
@@ -93,7 +96,7 @@ export function ProductRail({
           aria-label={label}
         >
           {products.map((p) => (
-            <li key={p.handle} className="w-[62%] shrink-0 snap-start sm:w-[42%] md:w-[calc((100%-3*1.25rem)/4)] lg:w-[calc((100%-3*0.5rem)/4)] 2xl:w-[calc((100%-4*0.5rem)/5)]">
+            <li key={p.handle} className={`w-[62%] shrink-0 snap-start sm:w-[42%] md:w-[calc((100%-3*1.25rem)/4)] lg:w-[calc((100%-3*0.5rem)/4)] ${fiveUp ? "xl:w-[calc((100%-4*0.5rem)/5)]" : "2xl:w-[calc((100%-4*0.5rem)/5)]"}`}>
               <ProductCard product={p} sizes="(min-width:1536px) 20vw, (min-width:768px) 25vw, 62vw" />
             </li>
           ))}

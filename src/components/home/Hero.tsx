@@ -42,7 +42,7 @@ export function Hero() {
           </Link>
         </div>
       </div>
-      <ScrollCue target="collections-nav" />
+      <ScrollCue target="featured" />
     </section>
   );
 }

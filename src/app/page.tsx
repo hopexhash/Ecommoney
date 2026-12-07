@@ -6,6 +6,7 @@ import { toCard } from "@/lib/commerce/card";
 import { campaignImage } from "@/lib/campaign";
 import { Hero } from "@/components/home/Hero";
 import { ProductRail } from "@/components/product/ProductRail";
+import { ProductTabs } from "@/components/home/ProductTabs";
 import { Reveal } from "@/components/ui/Reveal";
 import { NewsletterForm } from "@/components/layout/NewsletterForm";
 
@@ -29,6 +30,8 @@ export default async function HomePage() {
   const newArrivals = [...cards].sort((a, b) => Number(b.isNew) - Number(a.isNew) || b.createdAt.localeCompare(a.createdAt)).slice(0, 8);
   const denim = cards.filter((p) => p.collection === "denim").sort((a, b) => a.featuredRank - b.featuredRank);
   const sets = cards.filter((p) => p.collection === "sets").sort((a, b) => a.featuredRank - b.featuredRank);
+  // Curated ranking (featuredRank) until real sales data is available from the store.
+  const bestsellers = [...cards].sort((a, b) => a.featuredRank - b.featuredRank || (a.collection < b.collection ? -1 : 1)).slice(0, 10);
   const tileDenim = campaignImage("tileDenim");
   const tileSets = campaignImage("tileSets");
   const editorial = campaignImage("editorial");
@@ -39,34 +42,17 @@ export default async function HomePage() {
       {/* 1 — Campaign */}
       <Hero />
 
-      {/* 2 — Collection navigation */}
-      <section id="collections-nav" className="container-luxe pt-5 md:pt-6" aria-label="Collections">
-        <div className="grid gap-5 md:grid-cols-2 md:gap-6">
-          {[
-            { img: tileDenim, eyebrow: "Denim collection", title: "Timeless silhouettes", cta: "Discover denim", href: "/collections/denim" },
-            { img: tileSets, eyebrow: "The set collection", title: "Effortless dressing", cta: "Discover sets", href: "/collections/sets" },
-          ].map((b, i) => (
-            <Reveal key={b.href} variant="image" delay={i * 120}>
-              <Link href={b.href} className="group relative block aspect-[4/5] overflow-hidden bg-tile md:aspect-[5/6]">
-                <Image src={b.img.src} alt={b.img.alt} fill sizes="(min-width:768px) 50vw, 100vw" className="object-cover object-[50%_30%] transition-transform duration-[1800ms] ease-[var(--ease-luxe)] group-hover:scale-[1.035]" />
-                <span className="absolute inset-0 bg-[linear-gradient(180deg,rgba(25,25,25,0)_55%,rgba(25,25,25,0.45)_100%)] transition-opacity duration-700 group-hover:opacity-80" />
-                <span className="absolute inset-x-0 bottom-0 flex flex-col items-center p-8 text-center text-white md:p-12">
-                  <span className="eyebrow mb-3 text-white/85">{b.eyebrow}</span>
-                  <span className="heading text-[clamp(1.3rem,2.2vw,1.9rem)]">{b.title}</span>
-                  <span className="btn btn-ghost-light btn-sm mt-6">{b.cta}</span>
-                </span>
-              </Link>
-            </Reveal>
-          ))}
-        </div>
+      {/* 2 — Bestsellers | New arrivals */}
+      <section id="featured" className="container-luxe scroll-mt-[calc(var(--header-h)+1rem)] py-14 md:py-28" aria-label="Bestsellers and new arrivals">
+        <ProductTabs
+          tabs={[
+            { id: "bestsellers", label: "Bestsellers", products: bestsellers, href: "/collections/all", cta: "View all" },
+            { id: "new-arrivals", label: "New Arrivals", products: newArrivals, href: "/collections/new-arrivals", cta: "View all" },
+          ]}
+        />
       </section>
 
-      {/* 3 — New arrivals */}
-      <section className="container-luxe py-24 md:py-32" aria-labelledby="new-arrivals">
-        <ProductRail id="new-arrivals" eyebrow="Just in" title="New Arrivals" label="New arrivals" products={newArrivals} href="/collections/new-arrivals" cta="View all" />
-      </section>
-
-      {/* 4 — Editorial campaign (cinematic when the wide campaign image exists, split otherwise) */}
+      {/* 3 — Editorial campaign (cinematic when the wide campaign image exists, split otherwise) */}
       {editorial.width > editorial.height ? (
         <section className="relative overflow-hidden bg-espresso text-white" aria-labelledby="editorial">
           <div className="relative aspect-[4/5] md:aspect-[16/8]">
@@ -92,14 +78,36 @@ export default async function HomePage() {
         </section>
       )}
 
-      {/* 5 — Signature denim */}
+      {/* 4 — Signature denim */}
       <section className="container-luxe pt-24 md:pt-32" aria-labelledby="signature-denim">
         <ProductRail id="signature-denim" eyebrow="Jeans" title="Signature Denim" label="Signature denim" products={denim} href="/collections/denim" cta="Shop all jeans" />
       </section>
 
-      {/* 6 — Signature sets */}
+      {/* 5 — Signature sets */}
       <section className="container-luxe py-24 md:py-32" aria-labelledby="signature-sets">
         <ProductRail id="signature-sets" eyebrow="Matching sets" title="Signature Sets" label="Signature sets" products={sets} href="/collections/sets" cta="Shop all sets" />
+      </section>
+
+      {/* 6 — Collection navigation */}
+      <section id="collections-nav" className="container-luxe pb-24 md:pb-32" aria-label="Collections">
+        <div className="grid gap-5 md:grid-cols-2 md:gap-6">
+          {[
+            { img: tileDenim, eyebrow: "Denim collection", title: "Timeless silhouettes", cta: "Discover denim", href: "/collections/denim" },
+            { img: tileSets, eyebrow: "The set collection", title: "Effortless dressing", cta: "Discover sets", href: "/collections/sets" },
+          ].map((b, i) => (
+            <Reveal key={b.href} variant="image" delay={i * 120}>
+              <Link href={b.href} className="group relative block aspect-[4/5] overflow-hidden bg-tile md:aspect-[5/6]">
+                <Image src={b.img.src} alt={b.img.alt} fill sizes="(min-width:768px) 50vw, 100vw" className="object-cover object-[50%_30%] transition-transform duration-[1800ms] ease-[var(--ease-luxe)] group-hover:scale-[1.035]" />
+                <span className="absolute inset-0 bg-[linear-gradient(180deg,rgba(25,25,25,0)_55%,rgba(25,25,25,0.45)_100%)] transition-opacity duration-700 group-hover:opacity-80" />
+                <span className="absolute inset-x-0 bottom-0 flex flex-col items-center p-8 text-center text-white md:p-12">
+                  <span className="eyebrow mb-3 text-white/85">{b.eyebrow}</span>
+                  <span className="heading text-[clamp(1.3rem,2.2vw,1.9rem)]">{b.title}</span>
+                  <span className="btn btn-ghost-light btn-sm mt-6">{b.cta}</span>
+                </span>
+              </Link>
+            </Reveal>
+          ))}
+        </div>
       </section>
 
       {/* 7 — The MASAL world */}

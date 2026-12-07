@@ -6,7 +6,7 @@ export function ScrollCue({ target }: { target: string }) {
     <a
       href={`#${target}`}
       className="absolute bottom-6 left-1/2 hidden h-11 w-11 -translate-x-1/2 items-center justify-center rounded-full border border-white/60 text-white transition-colors hover:bg-white hover:text-espresso md:flex"
-      aria-label="Scroll to collections"
+      aria-label="Scroll to products"
       onClick={(e) => {
         const el = document.getElementById(target);
         if (!el) return;
