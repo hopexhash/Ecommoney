@@ -9,6 +9,7 @@ import { HeaderWordmark } from "@/components/brand/Wordmark";
 import { BagIcon, CloseIcon, MenuIcon, SearchIcon, UserIcon, ChevronDown, PlusIcon, MinusIcon } from "@/components/ui/Icons";
 import { useBag, useUI } from "@/components/store/store";
 import { SearchOverlay } from "./SearchOverlay";
+import { AnnouncementRotator } from "./AnnouncementRotator";
 import { CountrySelector } from "./CountrySelector";
 
 type Panel = "men" | "collections" | null;
@@ -133,10 +134,7 @@ export function Header({ products, announcement }: { products: ProductSummary[];
         onMouseLeave={close}
       >
         <div className="flex h-[var(--announce-h)] items-center justify-center bg-espresso px-4 text-center text-[9.5px] font-medium uppercase tracking-[0.16em] text-ivory md:text-[10.5px] md:tracking-[0.22em]">
-          <p className="truncate">
-            <span className="md:hidden">{announcement.split(" · ")[0]}</span>
-            <span className="hidden md:inline">{announcement}</span>
-          </p>
+          <AnnouncementRotator text={announcement} />
         </div>
 
         <div className={`border-b bg-cream transition-[border-color,box-shadow] duration-500 ${scrolled || panel ? "border-line shadow-[0_1px_0_rgba(48,40,32,0.04)]" : "border-transparent"}`}>

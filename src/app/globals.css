@@ -644,6 +644,26 @@ html.intro .words-in {
   --rise: 10px;
 }
 
+/* Announcement bar: each message rises in from below as the last one leaves. */
+@keyframes ann-in {
+  from {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+}
+@keyframes ann-out {
+  to {
+    opacity: 0;
+    transform: translateY(-100%);
+  }
+}
+.ann-in {
+  animation: ann-in 0.7s var(--ease-expo) both;
+}
+.ann-out {
+  animation: ann-out 0.7s var(--ease-expo) both;
+}
+
 /* Small number changes (bag quantity, count) tick in. */
 .tick {
   animation: fade-up 0.35s var(--ease-expo) both;
