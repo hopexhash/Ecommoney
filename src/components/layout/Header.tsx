@@ -25,6 +25,51 @@ const COLLECTIONS = [
   { href: "/collections/everyday-luxury", label: "Everyday Luxury", image: "/images/campaign/hero-mobile.webp", alt: "Model in ecru jeans and a cream knit polo under a stone archway (AI-generated image)" },
 ];
 
+// Desktop mega menus: quiet text columns and small captioned images.
+const MEN_COLUMNS = [
+  { title: "New Arrivals", links: [{ href: "/collections/new-arrivals", label: "This Season" }, { href: "/collections/all", label: "All Clothing" }] },
+  { title: "Clothing", links: [{ href: "/collections/denim", label: "Jeans" }, { href: "/collections/sets", label: "Matching Sets" }, { href: "/collections/all", label: "View All" }] },
+  { title: "Collections", links: COLLECTIONS.map(({ href, label }) => ({ href, label })) },
+];
+const MEN_FEATURE = { href: "/collections/new-arrivals", image: "/images/campaign/hero-mobile.webp", alt: COLLECTIONS[2].alt, title: "New Collection", caption: "Discover" };
+const COLLECTION_COLUMNS = [
+  { title: "Collections", links: [...COLLECTIONS.map(({ href, label }) => ({ href, label })), { href: "/collections/all", label: "View All" }] },
+  { title: "Discover", links: [{ href: "/about", label: "Our Story" }, { href: "/journal", label: "Journal" }] },
+];
+const COLLECTION_FEATURES = [
+  { href: "/collections/denim", image: COLLECTIONS[0].image, alt: COLLECTIONS[0].alt, title: "The Denim Collection", caption: "Discover" },
+  { href: "/collections/sets", image: COLLECTIONS[1].image, alt: COLLECTIONS[1].alt, title: "The Set Collection", caption: "Discover" },
+];
+
+function MenuColumn({ title, links }: { title: string; links: { href: string; label: string }[] }) {
+  return (
+    <div className="min-w-[120px]">
+      <p className="eyebrow mb-6 text-espresso">{title}</p>
+      <ul className="space-y-3.5">
+        {links.map((l) => (
+          <li key={l.href + l.label}>
+            <Link href={l.href} className="text-[13px] tracking-[0.03em] text-muted transition-colors duration-300 hover:text-espresso">
+              {l.label}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+function MenuImage({ href, image, alt, title, caption, className, aspect }: { href: string; image: string; alt: string; title: string; caption: string; className: string; aspect: string }) {
+  return (
+    <Link href={href} className={`group block shrink-0 text-center ${className}`}>
+      <div className={`img-zoom relative bg-tile ${aspect}`}>
+        <Image src={image} alt={alt} fill sizes="300px" className="object-cover object-[50%_15%]" />
+      </div>
+      <p className="eyebrow mt-4 text-espresso">{title}</p>
+      <p className="mt-1.5 text-[11px] uppercase tracking-[0.18em] text-muted transition-colors group-hover:text-espresso">{caption}</p>
+    </Link>
+  );
+}
+
 export function Header({ products, announcement }: { products: ProductSummary[]; announcement: string }) {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
@@ -163,61 +208,25 @@ export function Header({ products, announcement }: { products: ProductSummary[];
         {/* Mega menus (desktop) */}
         {panel === "men" && (
           <div id="panel-men" className="absolute inset-x-0 top-full hidden border-b border-line bg-white font-menu animate-[panel-in_0.45s_var(--ease-luxe)] lg:block" onMouseEnter={() => open("men")} onMouseLeave={close}>
-            <div className="panel-stagger container-luxe grid grid-cols-[1fr_1fr_2.2fr] gap-12 py-12">
-              <div>
-                <p className="eyebrow mb-6 text-bronze">Clothing</p>
-                <ul className="space-y-3.5">
-                  {CLOTHING.map((l) => (
-                    <li key={l.href}>
-                      <Link href={l.href} className="link-underline text-[13px] tracking-[0.04em] text-espresso">
-                        {l.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div>
-                <p className="eyebrow mb-6 text-bronze">Collections</p>
-                <ul className="space-y-3.5">
-                  {COLLECTIONS.map((l) => (
-                    <li key={l.href}>
-                      <Link href={l.href} className="link-underline text-[13px] tracking-[0.04em] text-espresso">
-                        {l.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div className="grid grid-cols-2 gap-5">
-                {[
-                  { href: "/collections/denim", label: "The Denim Collection", image: COLLECTIONS[0].image, alt: COLLECTIONS[0].alt },
-                  { href: "/collections/sets", label: "The Set Collection", image: COLLECTIONS[1].image, alt: COLLECTIONS[1].alt },
-                ].map((t) => (
-                  <Link key={t.href} href={t.href} className="group block">
-                    <div className="img-zoom relative aspect-[4/3] bg-tile">
-                      <Image src={t.image} alt={t.alt} fill sizes="25vw" className="object-cover object-[50%_12%]" />
-                    </div>
-                    <p className="label mt-3 md:text-[10.5px]">{t.label}</p>
-                  </Link>
-                ))}
-              </div>
+            <div className="panel-stagger container-luxe flex justify-center gap-16 py-12 xl:gap-24">
+              {MEN_COLUMNS.map((c) => (
+                <MenuColumn key={c.title} {...c} />
+              ))}
+              <MenuImage {...MEN_FEATURE} className="w-[230px] xl:w-[250px]" aspect="aspect-[3/4]" />
             </div>
           </div>
         )}
         {panel === "collections" && (
           <div id="panel-collections" className="absolute inset-x-0 top-full hidden border-b border-line bg-white font-menu animate-[panel-in_0.45s_var(--ease-luxe)] lg:block" onMouseEnter={() => open("collections")} onMouseLeave={close}>
-            <div className="panel-stagger container-luxe grid grid-cols-3 gap-5 py-12">
-              {COLLECTIONS.map((c) => (
-                <Link key={c.href} href={c.href} className="group block">
-                  <div className="img-zoom relative aspect-[16/10] bg-tile">
-                    <Image src={c.image} alt={c.alt} fill sizes="33vw" className="object-cover object-[50%_15%]" />
-                  </div>
-                  <div className="mt-4 flex items-center justify-between">
-                    <p className="label md:text-[10.5px]">{c.label}</p>
-                    <span className="text-[11px] tracking-[0.12em] text-muted transition-colors group-hover:text-espresso">DISCOVER</span>
-                  </div>
-                </Link>
+            <div className="panel-stagger container-luxe flex justify-center gap-16 py-12 xl:gap-24">
+              {COLLECTION_COLUMNS.map((c) => (
+                <MenuColumn key={c.title} {...c} />
               ))}
+              <div className="flex gap-6">
+                {COLLECTION_FEATURES.map((f) => (
+                  <MenuImage key={f.href} {...f} className="w-[250px] xl:w-[290px]" aspect="aspect-[4/3]" />
+                ))}
+              </div>
             </div>
           </div>
         )}
