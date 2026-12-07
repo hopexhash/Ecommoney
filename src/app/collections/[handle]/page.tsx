@@ -8,6 +8,7 @@ import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { JsonLd, itemListLd } from "@/lib/seo";
 import { SplitWords } from "@/components/ui/SplitWords";
 import { COLLECTION_BANNER, campaignImage } from "@/lib/campaign";
+import { COLLECTION_MEDIA } from "@/data/collection-media";
 
 export async function generateStaticParams() {
   const cols = await getCollections();
@@ -59,8 +60,8 @@ async function CollectionContent({ params }: { params: PageProps<"/collections/[
       </section>
 
       <section className="container-luxe pb-24 pt-8 md:pb-32 md:pt-12">
-        <Suspense fallback={<CollectionView products={cards} />}>
-          <CollectionViewFromParams products={cards} />
+        <Suspense fallback={<CollectionView products={cards} media={COLLECTION_MEDIA[collection.handle]} />}>
+          <CollectionViewFromParams products={cards} media={COLLECTION_MEDIA[collection.handle]} />
         </Suspense>
       </section>
       <JsonLd data={itemListLd(products, `/collections/${collection.handle}`)} />

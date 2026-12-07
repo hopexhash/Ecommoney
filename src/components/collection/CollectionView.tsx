@@ -5,6 +5,8 @@ import { useEffect, useMemo, useState, useTransition } from "react";
 import type { CardProduct } from "@/lib/commerce/card";
 import { COLOR_FAMILIES, applyFilters, familyOf, parseFilters, preferredColor, serializeFilters, type FilterState, type SortKey } from "@/lib/commerce/filters";
 import { ProductCard } from "@/components/product/ProductCard";
+import type { CollectionMedia } from "@/data/collection-media";
+import { MediaTile } from "./MediaTile";
 import { ChevronDown, CloseIcon, FilterIcon } from "@/components/ui/Icons";
 
 const SORTS: { key: SortKey; label: string }[] = [
@@ -15,13 +17,13 @@ const SORTS: { key: SortKey; label: string }[] = [
 ];
 
 /** Reads filters from the URL. Wrap in <Suspense> with <CollectionView> as fallback. */
-export function CollectionViewFromParams({ products }: { products: CardProduct[] }) {
+export function CollectionViewFromParams({ products, media }: { products: CardProduct[]; media?: CollectionMedia[] }) {
   const sp = useSearchParams();
-  return <CollectionView products={products} query={sp.toString()} />;
+  return <CollectionView products={products} media={media} query={sp.toString()} />;
 }
 
 /** Without `query` it renders the default (unfiltered) view — used for prerendering. */
-export function CollectionView({ products, query = "" }: { products: CardProduct[]; query?: string }) {
+export function CollectionView({ products, media = [], query = "" }: { products: CardProduct[]; media?: CollectionMedia[]; query?: string }) {
   const router = useRouter();
   const pathname = usePathname();
   const [, startTransition] = useTransition();
@@ -29,6 +31,7 @@ export function CollectionView({ products, query = "" }: { products: CardProduct
   const [open, setOpen] = useState(false);
 
   const results = useMemo(() => applyFilters(products, filters), [products, filters]);
+  // Editorial tiles only in the default view; while filtering, show products alone.
   const allSizes = useMemo(() => {
     const set = new Set(products.flatMap((p) => p.sizes));
     const order = ["XS", "S", "M", "L", "XL", "XXL"];
@@ -50,6 +53,7 @@ export function CollectionView({ products, query = "" }: { products: CardProduct
     update({ [key]: cur.includes(v) ? cur.filter((x) => x !== v) : [...cur, v] } as Partial<FilterState>);
   };
   const activeCount = filters.sizes.length + filters.colors.length + (filters.inStock ? 1 : 0) + (filters.min !== undefined || filters.max !== undefined ? 1 : 0);
+  const showMedia = activeCount === 0 && filters.sort === "featured";
 
   useEffect(() => {
     document.documentElement.style.overflow = open ? "hidden" : "";
@@ -135,7 +139,12 @@ export function CollectionView({ products, query = "" }: { products: CardProduct
           <>
             <h2 className="sr-only">Products</h2>
             <ul className="stagger-in grid grid-cols-2 gap-x-3 gap-y-12 md:grid-cols-3 md:gap-x-5 md:gap-y-16 lg:gap-x-2 lg:gap-y-12 xl:grid-cols-4">
-              {results.map((p, i) => (
+              {results.map((p, i) => [
+                ...(showMedia ? media.filter((m) => m.after === i && i > 0) : []).map((m) => (
+                  <li key={m.src} className="col-span-2">
+                    <MediaTile media={m} />
+                  </li>
+                )),
                 <li key={p.handle}>
                   <ProductCard
                     product={p}
@@ -144,8 +153,8 @@ export function CollectionView({ products, query = "" }: { products: CardProduct
                     sizes="(min-width:1280px) 20vw, (min-width:1024px) 26vw, (min-width:768px) 33vw, 50vw"
                     key={`${p.handle}-${preferredColor(p, filters) ?? ""}`}
                   />
-                </li>
-              ))}
+                </li>,
+              ])}
             </ul>
           </>
         ) : (

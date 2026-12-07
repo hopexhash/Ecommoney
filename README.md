@@ -61,6 +61,8 @@ Campaign/editorial slots are defined in `src/lib/campaign.ts`. Each slot falls b
 
 **Replacing with photography:** with Shopify, upload images to the product and tag the alt text with colour and role, e.g. `Essential Straight in Ecru #ecru #model` (roles: `#model #back #detail #lifestyle #angle`). Locally, replace files under `public/images/products/<handle>/<colour>/` (4:5) and remove them from `generated-images.json` so they are shown without an AI label.
 
+**Videos and photos in collection grids:** add an entry to `src/data/collection-media.ts` (file in `public/videos` or `public/images/campaign`, plus a poster for videos). Tiles span two columns, play muted on screen only, and are hidden while filtering.
+
 **Announcement bar:** edit it in Shopify Admin → Settings → Custom data → Shop metafields, namespace `bagdatli`, key `announcement` (single line text, Storefront access enabled). Without Shopify, set `ANNOUNCEMENT_TEXT`.
 
 ## Architecture
