@@ -10,7 +10,8 @@ import { PlusIcon, CloseIcon } from "@/components/ui/Icons";
 
 /**
  * Editorial product card: the image dominates; text is small and quiet.
- * Hover crossfades to the on-model image and reveals quick add.
+ * Desktop hover steps through the product photos (on-model first) as the
+ * pointer moves across the image, and reveals quick add.
  */
 export function ProductCard({ product, priority = false, sizes = "(min-width:1280px) 25vw, (min-width:768px) 33vw, 50vw", initialColor }: { product: CardProduct; priority?: boolean; sizes?: string; initialColor?: string }) {
   const [colorSlug, setColorSlug] = useState(initialColor ?? product.colors[0]?.slug);
@@ -23,6 +24,18 @@ export function ProductCard({ product, priority = false, sizes = "(min-width:128
   const variantsForColor = product.variants.filter((v) => v.color === color.slug);
   const soldOut = variantsForColor.every((v) => !v.available);
   const onSale = product.compareAt && product.compareAt > product.price;
+  const gallery = color.gallery?.length ? color.gallery : [color.front, ...(color.hover ? [color.hover] : [])];
+  const [shown, setShown] = useState<number | null>(null);
+  const [armed, setArmed] = useState(false);
+
+  /** Maps the pointer's horizontal position to one of the hover photos (index ≥ 1). */
+  function scrub(e: React.PointerEvent<HTMLElement>) {
+    const n = gallery.length - 1;
+    if (n < 1) return;
+    const r = e.currentTarget.getBoundingClientRect();
+    const x = Math.min(0.999, Math.max(0, (e.clientX - r.left) / r.width));
+    setShown(1 + Math.floor(x * n));
+  }
 
   function quickAdd(size: string) {
     const v = variantsForColor.find((x) => x.size === size);
@@ -38,29 +51,53 @@ export function ProductCard({ product, priority = false, sizes = "(min-width:128
   return (
     <article className="group/card relative" onMouseLeave={() => setQuick(false)}>
       <div className="relative aspect-[4/5] overflow-hidden bg-tile">
-        <Link href={href} className="absolute inset-0 block" aria-label={`${name}, ${color.name}`}>
+        <Link
+          href={href}
+          className="absolute inset-0 block"
+          aria-label={`${name}, ${color.name}`}
+          onPointerEnter={(e) => {
+            if (e.pointerType !== "mouse") return;
+            setArmed(true);
+            scrub(e);
+          }}
+          onPointerMove={(e) => e.pointerType === "mouse" && scrub(e)}
+          onPointerLeave={() => setShown(null)}
+        >
           <Image
             src={color.front}
             alt={color.frontAlt}
             fill
             sizes={sizes}
             loading={priority ? "eager" : "lazy"}
-            className={`object-cover transition-[opacity,transform,scale] duration-[1100ms] ease-[var(--ease-luxe)] ${color.hover ? "md:group-hover/card:opacity-0" : "group-hover/card:scale-[1.03]"}`}
+            className={`object-cover transition-[opacity,transform,scale] duration-[700ms] ease-[var(--ease-luxe)] ${shown !== null ? "opacity-0" : "opacity-100"} ${gallery.length < 2 ? "group-hover/card:scale-[1.03]" : ""}`}
           />
-          {color.hover && (
-            <Image
-              src={color.hover}
-              alt=""
-              aria-hidden="true"
-              fill
-              sizes={sizes}
-              className="hidden scale-[1.04] object-cover opacity-0 transition-[opacity,transform,scale] duration-[1100ms] ease-[var(--ease-luxe)] md:block md:group-hover/card:scale-100 md:group-hover/card:opacity-100"
-            />
+          {/* Desktop hover scrub: moving across the image steps through the product's photos
+              (on-model first). Extra photos load on first hover only. */}
+          {gallery.slice(1).map((src, i) =>
+            i === 0 || armed ? (
+              <Image
+                key={src}
+                src={src}
+                alt=""
+                aria-hidden="true"
+                fill
+                sizes={sizes}
+                loading={armed ? "eager" : "lazy"}
+                className={`hidden object-cover transition-opacity duration-[450ms] ease-[var(--ease-luxe)] md:block ${shown === i + 1 ? "opacity-100" : "opacity-0"}`}
+              />
+            ) : null,
           )}
         </Link>
+        {shown !== null && gallery.length > 2 && (
+          <div className="pointer-events-none absolute inset-x-3 top-3 z-[1] hidden gap-1 md:flex" aria-hidden="true">
+            {gallery.slice(1).map((src, i) => (
+              <span key={src} className={`h-[2px] flex-1 transition-colors duration-300 ${shown === i + 1 ? "bg-espresso/80" : "bg-espresso/15"}`} />
+            ))}
+          </div>
+        )}
 
         {(product.isNew || soldOut || onSale) && (
-          <span className="pointer-events-none absolute left-3 top-3 text-[9.5px] font-medium uppercase tracking-[0.18em] text-espresso">
+          <span className="pointer-events-none absolute left-3 top-3 text-[9.5px] transition-opacity duration-300 md:group-hover/card:opacity-0 font-medium uppercase tracking-[0.18em] text-espresso">
             {soldOut ? "Sold out" : onSale ? `−${Math.round((1 - product.price / product.compareAt!) * 100)}%` : "New"}
           </span>
         )}
