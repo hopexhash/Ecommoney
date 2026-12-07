@@ -43,7 +43,7 @@ async function Confirmation({ searchParams }: { searchParams: PageProps<"/checko
     return (
       <div className="mx-auto max-w-xl text-center">
         <p className="eyebrow mb-4 text-muted">Order status</p>
-        <h1 className="font-display text-[clamp(2.2rem,4vw,3.4rem)]">We could not confirm a payment</h1>
+        <h1 className="heading text-[clamp(1.4rem,2.6vw,2.1rem)]">We could not confirm a payment</h1>
         <p className="mt-6 text-[14.5px] leading-relaxed text-muted">
           {session?.status === "open"
             ? "Your payment has not been completed yet. You can return to your bag to try again."
@@ -61,7 +61,7 @@ async function Confirmation({ searchParams }: { searchParams: PageProps<"/checko
     <div className="mx-auto max-w-xl text-center">
       <ClearBag />
       <p className="eyebrow mb-4 text-muted">Thank you</p>
-      <h1 className="font-display text-[clamp(2.4rem,4.4vw,3.8rem)]">Your order is confirmed</h1>
+      <h1 className="heading text-[clamp(1.5rem,2.8vw,2.3rem)]">Your order is confirmed</h1>
       <p className="mt-6 text-[14.5px] leading-relaxed text-muted">
         {session.customer_details?.name ? `${session.customer_details.name.split(" ")[0]}, thank you` : "Thank you"} for choosing MASAL.
         {session.customer_details?.email ? ` A confirmation has been sent to ${session.customer_details.email}.` : ""}

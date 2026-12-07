@@ -12,7 +12,7 @@ const en = {
     menu: "Menu",
     close: "Close",
   },
-  announcement: "Complimentary shipping across the EU on orders over €250 · 30-day returns",
+  announcement: "Complimentary shipping on orders over €150 in the Netherlands · 30-day returns",
   cart: {
     title: "Your Bag",
     empty: "Your bag is empty.",

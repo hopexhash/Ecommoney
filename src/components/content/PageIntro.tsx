@@ -8,7 +8,7 @@ export function PageIntro({ eyebrow, title, intro, path, crumb, children }: { ey
       <Breadcrumbs className="mb-10" items={[{ name: "Home", path: "/" }, { name: crumb ?? title, path }]} />
       <div className="max-w-3xl">
         {eyebrow && <p className="eyebrow mb-5 text-muted">{eyebrow}</p>}
-        <h1 className="font-display text-[clamp(2.6rem,5.2vw,4.8rem)] leading-[1.02]">{title}</h1>
+        <h1 className="heading text-[clamp(1.7rem,3.2vw,2.8rem)]">{title}</h1>
         {intro && <div className="mt-6 max-w-2xl text-[15.5px] leading-[1.85] text-muted">{intro}</div>}
         {children}
       </div>

@@ -46,7 +46,7 @@ const FAQ: { group: string; items: { q: string; a: string; extra?: ReactNode }[]
   {
     group: "Product imagery",
     items: [
-      { q: "Are the product images photographs?", a: "Many of our current product images are computer-generated 3D renders of each garment, labelled as such. They are created to show the design, colour and details accurately and will be complemented with photography." },
+      { q: "Are the product images photographs?", a: "Not yet. Our current product and campaign images are AI-generated visuals, and a few are computer-generated 3D renders; each one is labelled as such. They are created to show the design, colour and styling of each piece and will be replaced with photography of the actual garments." },
     ],
   },
 ];
@@ -73,7 +73,7 @@ export default function FaqPage() {
         <div className="max-w-2xl">
           {FAQ.map((g) => (
             <section key={g.group} id={g.group.toLowerCase().replace(/[^a-z]+/g, "-")} className="mb-14" aria-label={g.group}>
-              <h2 className="font-display mb-4 text-[1.9rem]">{g.group}</h2>
+              <h2 className="heading mb-4 text-[1.2rem]">{g.group}</h2>
               {g.items.map((i) => (
                 <details key={i.q} className="group border-b border-line">
                   <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-[15px] text-espresso [&::-webkit-details-marker]:hidden">

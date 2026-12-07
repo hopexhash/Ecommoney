@@ -1,0 +1,242 @@
+[
+ {
+  "id": "vintage-wash-denim/vintage-blue/front",
+  "group": "vintage-wash-denim",
+  "prompt": "Photorealistic 3D product render of men's straight-leg five-pocket jeans with an authentic lived-in vintage wash, soft whiskering at the hips and gentle fading on the thighs, small plain tan leather back waist patch, in medium vintage-blue denim, gold-brown topstitching, antique-brass button and rivets. Front view on an invisible ghost mannequin, full length, perfectly centred, isolated on a seamless warm cream background (#F1ECE3), soft diffused studio light, subtle natural contact shadow. Premium luxury menswear e-commerce packshot. No logos, no brand names, no text, no watermark.",
+  "width": 1600,
+  "height": 2000,
+  "out": "public/images/products/vintage-wash-denim/vintage-blue/front.webp"
+ },
+ {
+  "id": "vintage-wash-denim/vintage-blue/model",
+  "group": "vintage-wash-denim",
+  "prompt": "Editorial luxury menswear photograph of a tall male model in his early thirties with short dark-brown hair, light stubble and Mediterranean features wearing men's straight-leg five-pocket jeans with an authentic lived-in vintage wash, soft whiskering at the hips and gentle fading on the thighs, small plain tan leather back waist patch, in medium vintage-blue denim, gold-brown topstitching, antique-brass button and rivets, styled with a navy cotton polo shirt and off-white leather sneakers. Full-length, standing relaxed in a sunlit Mediterranean courtyard with warm limestone walls, arched doorways and travertine floor, soft natural late-morning light. Quiet luxury, old-money elegance, muted palette of cream, sand, taupe and dark brown, premium fashion campaign quality. No logos, no brand names, no text, no watermark.",
+  "width": 1600,
+  "height": 2000,
+  "out": "public/images/products/vintage-wash-denim/vintage-blue/model.webp"
+ },
+ {
+  "id": "vintage-wash-denim/vintage-blue/back",
+  "group": "vintage-wash-denim",
+  "prompt": "Photorealistic 3D product render of men's straight-leg five-pocket jeans with an authentic lived-in vintage wash, soft whiskering at the hips and gentle fading on the thighs, small plain tan leather back waist patch, in medium vintage-blue denim, gold-brown topstitching, antique-brass button and rivets. Back view on an invisible ghost mannequin, full length, perfectly centred, isolated on a seamless warm cream background (#F1ECE3), soft diffused studio light, subtle natural contact shadow. Premium luxury menswear e-commerce packshot. No logos, no brand names, no text, no watermark.",
+  "width": 1600,
+  "height": 2000,
+  "out": "public/images/products/vintage-wash-denim/vintage-blue/back.webp"
+ },
+ {
+  "id": "vintage-wash-denim/vintage-blue/detail",
+  "group": "vintage-wash-denim",
+  "prompt": "Macro close-up product photograph of men's straight-leg five-pocket jeans with an authentic lived-in vintage wash, soft whiskering at the hips and gentle fading on the thighs, small plain tan leather back waist patch, in medium vintage-blue denim, gold-brown topstitching, antique-brass button and rivets: the front pocket, waistband, button and topstitching, showing the denim twill texture in sharp detail, shallow depth of field, soft warm studio light, cream background tones. Luxury menswear detail shot. No logos, no brand names, no text, no watermark.",
+  "width": 1600,
+  "height": 2000,
+  "out": "public/images/products/vintage-wash-denim/vintage-blue/detail.webp"
+ },
+ {
+  "id": "vintage-wash-denim/vintage-blue/still-life",
+  "group": "vintage-wash-denim",
+  "prompt": "Still-life lifestyle photograph: men's straight-leg five-pocket jeans with an authentic lived-in vintage wash, soft whiskering at the hips and gentle fading on the thighs, small plain tan leather back waist patch, in medium vintage-blue denim, gold-brown topstitching, antique-brass button and rivets, neatly folded on a travertine stone plinth beside a folded navy cotton polo shirt and off-white leather sneakers, warm late-afternoon sunlight casting soft arched window shadows on a limestone wall. Quiet luxury menswear editorial, muted cream, sand and brown palette. No logos, no brand names, no text, no watermark. No people.",
+  "width": 1600,
+  "height": 2000,
+  "out": "public/images/products/vintage-wash-denim/vintage-blue/still-life.webp"
+ },
+ {
+  "id": "vintage-wash-denim/sun-faded/front",
+  "group": "vintage-wash-denim",
+  "prompt": "Photorealistic 3D product render of men's straight-leg five-pocket jeans with an authentic lived-in vintage wash, soft whiskering at the hips and gentle fading on the thighs, small plain tan leather back waist patch, in pale sun-faded light-blue denim, gold-brown topstitching, antique-brass button and rivets. Front view on an invisible ghost mannequin, full length, perfectly centred, isolated on a seamless warm cream background (#F1ECE3), soft diffused studio light, subtle natural contact shadow. Premium luxury menswear e-commerce packshot. No logos, no brand names, no text, no watermark.",
+  "width": 1600,
+  "height": 2000,
+  "out": "public/images/products/vintage-wash-denim/sun-faded/front.webp"
+ },
+ {
+  "id": "vintage-wash-denim/sun-faded/model",
+  "group": "vintage-wash-denim",
+  "prompt": "Editorial luxury menswear photograph of a tall male model in his early thirties with short dark-brown hair, light stubble and Mediterranean features wearing men's straight-leg five-pocket jeans with an authentic lived-in vintage wash, soft whiskering at the hips and gentle fading on the thighs, small plain tan leather back waist patch, in pale sun-faded light-blue denim, gold-brown topstitching, antique-brass button and rivets, styled with a navy cotton polo shirt and off-white leather sneakers. Full-length, standing relaxed in a sunlit Mediterranean courtyard with warm limestone walls, arched doorways and travertine floor, soft natural late-morning light. Quiet luxury, old-money elegance, muted palette of cream, sand, taupe and dark brown, premium fashion campaign quality. No logos, no brand names, no text, no watermark.",
+  "width": 1600,
+  "height": 2000,
+  "out": "public/images/products/vintage-wash-denim/sun-faded/model.webp"
+ },
+ {
+  "id": "vintage-wash-denim/sun-faded/back",
+  "group": "vintage-wash-denim",
+  "prompt": "Photorealistic 3D product render of men's straight-leg five-pocket jeans with an authentic lived-in vintage wash, soft whiskering at the hips and gentle fading on the thighs, small plain tan leather back waist patch, in pale sun-faded light-blue denim, gold-brown topstitching, antique-brass button and rivets. Back view on an invisible ghost mannequin, full length, perfectly centred, isolated on a seamless warm cream background (#F1ECE3), soft diffused studio light, subtle natural contact shadow. Premium luxury menswear e-commerce packshot. No logos, no brand names, no text, no watermark.",
+  "width": 1600,
+  "height": 2000,
+  "out": "public/images/products/vintage-wash-denim/sun-faded/back.webp"
+ },
+ {
+  "id": "vintage-wash-denim/sun-faded/detail",
+  "group": "vintage-wash-denim",
+  "prompt": "Macro close-up product photograph of men's straight-leg five-pocket jeans with an authentic lived-in vintage wash, soft whiskering at the hips and gentle fading on the thighs, small plain tan leather back waist patch, in pale sun-faded light-blue denim, gold-brown topstitching, antique-brass button and rivets: the front pocket, waistband, button and topstitching, showing the denim twill texture in sharp detail, shallow depth of field, soft warm studio light, cream background tones. Luxury menswear detail shot. No logos, no brand names, no text, no watermark.",
+  "width": 1600,
+  "height": 2000,
+  "out": "public/images/products/vintage-wash-denim/sun-faded/detail.webp"
+ },
+ {
+  "id": "vintage-wash-denim/sun-faded/still-life",
+  "group": "vintage-wash-denim",
+  "prompt": "Still-life lifestyle photograph: men's straight-leg five-pocket jeans with an authentic lived-in vintage wash, soft whiskering at the hips and gentle fading on the thighs, small plain tan leather back waist patch, in pale sun-faded light-blue denim, gold-brown topstitching, antique-brass button and rivets, neatly folded on a travertine stone plinth beside a folded navy cotton polo shirt and off-white leather sneakers, warm late-afternoon sunlight casting soft arched window shadows on a limestone wall. Quiet luxury menswear editorial, muted cream, sand and brown palette. No logos, no brand names, no text, no watermark. No people.",
+  "width": 1600,
+  "height": 2000,
+  "out": "public/images/products/vintage-wash-denim/sun-faded/still-life.webp"
+ },
+ {
+  "id": "premium-wide-leg-denim/ecru/front",
+  "group": "premium-wide-leg-denim",
+  "prompt": "Photorealistic 3D product render of men's high-rise wide-leg five-pocket jeans, full wide straight leg falling generously onto the shoe, small plain tan leather back waist patch, in undyed ecru off-white denim with tone-on-tone cream topstitching, antique-brass button. Front view on an invisible ghost mannequin, full length, perfectly centred, isolated on a seamless warm cream background (#F1ECE3), soft diffused studio light, subtle natural contact shadow. Premium luxury menswear e-commerce packshot. No logos, no brand names, no text, no watermark.",
+  "width": 1600,
+  "height": 2000,
+  "out": "public/images/products/premium-wide-leg-denim/ecru/front.webp"
+ },
+ {
+  "id": "premium-wide-leg-denim/ecru/model",
+  "group": "premium-wide-leg-denim",
+  "prompt": "Editorial luxury menswear photograph of a tall male model in his early thirties with short dark-brown hair, light stubble and Mediterranean features wearing men's high-rise wide-leg five-pocket jeans, full wide straight leg falling generously onto the shoe, small plain tan leather back waist patch, in undyed ecru off-white denim with tone-on-tone cream topstitching, antique-brass button, styled with a tucked-in camel fine-knit sweater, brown leather belt and brown suede loafers. Full-length, standing relaxed in a sunlit Mediterranean courtyard with warm limestone walls, arched doorways and travertine floor, soft natural late-morning light. Quiet luxury, old-money elegance, muted palette of cream, sand, taupe and dark brown, premium fashion campaign quality. No logos, no brand names, no text, no watermark.",
+  "width": 1600,
+  "height": 2000,
+  "out": "public/images/products/premium-wide-leg-denim/ecru/model.webp"
+ },
+ {
+  "id": "premium-wide-leg-denim/ecru/back",
+  "group": "premium-wide-leg-denim",
+  "prompt": "Photorealistic 3D product render of men's high-rise wide-leg five-pocket jeans, full wide straight leg falling generously onto the shoe, small plain tan leather back waist patch, in undyed ecru off-white denim with tone-on-tone cream topstitching, antique-brass button. Back view on an invisible ghost mannequin, full length, perfectly centred, isolated on a seamless warm cream background (#F1ECE3), soft diffused studio light, subtle natural contact shadow. Premium luxury menswear e-commerce packshot. No logos, no brand names, no text, no watermark.",
+  "width": 1600,
+  "height": 2000,
+  "out": "public/images/products/premium-wide-leg-denim/ecru/back.webp"
+ },
+ {
+  "id": "premium-wide-leg-denim/ecru/detail",
+  "group": "premium-wide-leg-denim",
+  "prompt": "Macro close-up product photograph of men's high-rise wide-leg five-pocket jeans, full wide straight leg falling generously onto the shoe, small plain tan leather back waist patch, in undyed ecru off-white denim with tone-on-tone cream topstitching, antique-brass button: the front pocket, waistband, button and topstitching, showing the denim twill texture in sharp detail, shallow depth of field, soft warm studio light, cream background tones. Luxury menswear detail shot. No logos, no brand names, no text, no watermark.",
+  "width": 1600,
+  "height": 2000,
+  "out": "public/images/products/premium-wide-leg-denim/ecru/detail.webp"
+ },
+ {
+  "id": "premium-wide-leg-denim/ecru/still-life",
+  "group": "premium-wide-leg-denim",
+  "prompt": "Still-life lifestyle photograph: men's high-rise wide-leg five-pocket jeans, full wide straight leg falling generously onto the shoe, small plain tan leather back waist patch, in undyed ecru off-white denim with tone-on-tone cream topstitching, antique-brass button, neatly folded on a travertine stone plinth beside a folded tucked-in camel fine-knit sweater, brown leather belt and brown suede loafers, warm late-afternoon sunlight casting soft arched window shadows on a limestone wall. Quiet luxury menswear editorial, muted cream, sand and brown palette. No logos, no brand names, no text, no watermark. No people.",
+  "width": 1600,
+  "height": 2000,
+  "out": "public/images/products/premium-wide-leg-denim/ecru/still-life.webp"
+ },
+ {
+  "id": "premium-wide-leg-denim/raw-indigo/front",
+  "group": "premium-wide-leg-denim",
+  "prompt": "Photorealistic 3D product render of men's high-rise wide-leg five-pocket jeans, full wide straight leg falling generously onto the shoe, small plain tan leather back waist patch, in crisp unwashed raw indigo denim, gold-brown topstitching, antique-brass button and rivets. Front view on an invisible ghost mannequin, full length, perfectly centred, isolated on a seamless warm cream background (#F1ECE3), soft diffused studio light, subtle natural contact shadow. Premium luxury menswear e-commerce packshot. No logos, no brand names, no text, no watermark.",
+  "width": 1600,
+  "height": 2000,
+  "out": "public/images/products/premium-wide-leg-denim/raw-indigo/front.webp"
+ },
+ {
+  "id": "premium-wide-leg-denim/raw-indigo/model",
+  "group": "premium-wide-leg-denim",
+  "prompt": "Editorial luxury menswear photograph of a tall male model in his early thirties with short dark-brown hair, light stubble and Mediterranean features wearing men's high-rise wide-leg five-pocket jeans, full wide straight leg falling generously onto the shoe, small plain tan leather back waist patch, in crisp unwashed raw indigo denim, gold-brown topstitching, antique-brass button and rivets, styled with a tucked-in camel fine-knit sweater, brown leather belt and brown suede loafers. Full-length, standing relaxed in a sunlit Mediterranean courtyard with warm limestone walls, arched doorways and travertine floor, soft natural late-morning light. Quiet luxury, old-money elegance, muted palette of cream, sand, taupe and dark brown, premium fashion campaign quality. No logos, no brand names, no text, no watermark.",
+  "width": 1600,
+  "height": 2000,
+  "out": "public/images/products/premium-wide-leg-denim/raw-indigo/model.webp"
+ },
+ {
+  "id": "premium-wide-leg-denim/raw-indigo/back",
+  "group": "premium-wide-leg-denim",
+  "prompt": "Photorealistic 3D product render of men's high-rise wide-leg five-pocket jeans, full wide straight leg falling generously onto the shoe, small plain tan leather back waist patch, in crisp unwashed raw indigo denim, gold-brown topstitching, antique-brass button and rivets. Back view on an invisible ghost mannequin, full length, perfectly centred, isolated on a seamless warm cream background (#F1ECE3), soft diffused studio light, subtle natural contact shadow. Premium luxury menswear e-commerce packshot. No logos, no brand names, no text, no watermark.",
+  "width": 1600,
+  "height": 2000,
+  "out": "public/images/products/premium-wide-leg-denim/raw-indigo/back.webp"
+ },
+ {
+  "id": "premium-wide-leg-denim/raw-indigo/detail",
+  "group": "premium-wide-leg-denim",
+  "prompt": "Macro close-up product photograph of men's high-rise wide-leg five-pocket jeans, full wide straight leg falling generously onto the shoe, small plain tan leather back waist patch, in crisp unwashed raw indigo denim, gold-brown topstitching, antique-brass button and rivets: the front pocket, waistband, button and topstitching, showing the denim twill texture in sharp detail, shallow depth of field, soft warm studio light, cream background tones. Luxury menswear detail shot. No logos, no brand names, no text, no watermark.",
+  "width": 1600,
+  "height": 2000,
+  "out": "public/images/products/premium-wide-leg-denim/raw-indigo/detail.webp"
+ },
+ {
+  "id": "premium-wide-leg-denim/raw-indigo/still-life",
+  "group": "premium-wide-leg-denim",
+  "prompt": "Still-life lifestyle photograph: men's high-rise wide-leg five-pocket jeans, full wide straight leg falling generously onto the shoe, small plain tan leather back waist patch, in crisp unwashed raw indigo denim, gold-brown topstitching, antique-brass button and rivets, neatly folded on a travertine stone plinth beside a folded tucked-in camel fine-knit sweater, brown leather belt and brown suede loafers, warm late-afternoon sunlight casting soft arched window shadows on a limestone wall. Quiet luxury menswear editorial, muted cream, sand and brown palette. No logos, no brand names, no text, no watermark. No people.",
+  "width": 1600,
+  "height": 2000,
+  "out": "public/images/products/premium-wide-leg-denim/raw-indigo/still-life.webp"
+ },
+ {
+  "id": "tailored-denim/espresso/front",
+  "group": "tailored-denim",
+  "prompt": "Photorealistic 3D product render of men's tailored denim trousers with a trouser-cut front, slanted side pockets, pressed centre crease, side waist adjusters with small buckles, no rivets, single horn button, clean hem, in dark espresso-brown denim with tonal brown stitching. Front view on an invisible ghost mannequin, full length, perfectly centred, isolated on a seamless warm cream background (#F1ECE3), soft diffused studio light, subtle natural contact shadow. Premium luxury menswear e-commerce packshot. No logos, no brand names, no text, no watermark.",
+  "width": 1600,
+  "height": 2000,
+  "out": "public/images/products/tailored-denim/espresso/front.webp"
+ },
+ {
+  "id": "tailored-denim/espresso/model",
+  "group": "tailored-denim",
+  "prompt": "Editorial luxury menswear photograph of a tall male model in his early thirties with short dark-brown hair, light stubble and Mediterranean features wearing men's tailored denim trousers with a trouser-cut front, slanted side pockets, pressed centre crease, side waist adjusters with small buckles, no rivets, single horn button, clean hem, in dark espresso-brown denim with tonal brown stitching, styled with a tucked-in ivory knit polo and dark-brown leather loafers. Full-length, standing relaxed in a sunlit Mediterranean courtyard with warm limestone walls, arched doorways and travertine floor, soft natural late-morning light. Quiet luxury, old-money elegance, muted palette of cream, sand, taupe and dark brown, premium fashion campaign quality. No logos, no brand names, no text, no watermark.",
+  "width": 1600,
+  "height": 2000,
+  "out": "public/images/products/tailored-denim/espresso/model.webp"
+ },
+ {
+  "id": "tailored-denim/espresso/back",
+  "group": "tailored-denim",
+  "prompt": "Photorealistic 3D product render of men's tailored denim trousers with a trouser-cut front, slanted side pockets, pressed centre crease, side waist adjusters with small buckles, no rivets, single horn button, clean hem, in dark espresso-brown denim with tonal brown stitching. Back view on an invisible ghost mannequin, full length, perfectly centred, isolated on a seamless warm cream background (#F1ECE3), soft diffused studio light, subtle natural contact shadow. Premium luxury menswear e-commerce packshot. No logos, no brand names, no text, no watermark.",
+  "width": 1600,
+  "height": 2000,
+  "out": "public/images/products/tailored-denim/espresso/back.webp"
+ },
+ {
+  "id": "tailored-denim/espresso/detail",
+  "group": "tailored-denim",
+  "prompt": "Macro close-up product photograph of men's tailored denim trousers with a trouser-cut front, slanted side pockets, pressed centre crease, side waist adjusters with small buckles, no rivets, single horn button, clean hem, in dark espresso-brown denim with tonal brown stitching: the front pocket, waistband, button and topstitching, showing the denim twill texture in sharp detail, shallow depth of field, soft warm studio light, cream background tones. Luxury menswear detail shot. No logos, no brand names, no text, no watermark.",
+  "width": 1600,
+  "height": 2000,
+  "out": "public/images/products/tailored-denim/espresso/detail.webp"
+ },
+ {
+  "id": "tailored-denim/espresso/still-life",
+  "group": "tailored-denim",
+  "prompt": "Still-life lifestyle photograph: men's tailored denim trousers with a trouser-cut front, slanted side pockets, pressed centre crease, side waist adjusters with small buckles, no rivets, single horn button, clean hem, in dark espresso-brown denim with tonal brown stitching, neatly folded on a travertine stone plinth beside a folded tucked-in ivory knit polo and dark-brown leather loafers, warm late-afternoon sunlight casting soft arched window shadows on a limestone wall. Quiet luxury menswear editorial, muted cream, sand and brown palette. No logos, no brand names, no text, no watermark. No people.",
+  "width": 1600,
+  "height": 2000,
+  "out": "public/images/products/tailored-denim/espresso/still-life.webp"
+ },
+ {
+  "id": "tailored-denim/indigo/front",
+  "group": "tailored-denim",
+  "prompt": "Photorealistic 3D product render of men's tailored denim trousers with a trouser-cut front, slanted side pockets, pressed centre crease, side waist adjusters with small buckles, no rivets, single horn button, clean hem, in clean indigo denim with tonal navy stitching. Front view on an invisible ghost mannequin, full length, perfectly centred, isolated on a seamless warm cream background (#F1ECE3), soft diffused studio light, subtle natural contact shadow. Premium luxury menswear e-commerce packshot. No logos, no brand names, no text, no watermark.",
+  "width": 1600,
+  "height": 2000,
+  "out": "public/images/products/tailored-denim/indigo/front.webp"
+ },
+ {
+  "id": "tailored-denim/indigo/model",
+  "group": "tailored-denim",
+  "prompt": "Editorial luxury menswear photograph of a tall male model in his early thirties with short dark-brown hair, light stubble and Mediterranean features wearing men's tailored denim trousers with a trouser-cut front, slanted side pockets, pressed centre crease, side waist adjusters with small buckles, no rivets, single horn button, clean hem, in clean indigo denim with tonal navy stitching, styled with a tucked-in ivory knit polo and dark-brown leather loafers. Full-length, standing relaxed in a sunlit Mediterranean courtyard with warm limestone walls, arched doorways and travertine floor, soft natural late-morning light. Quiet luxury, old-money elegance, muted palette of cream, sand, taupe and dark brown, premium fashion campaign quality. No logos, no brand names, no text, no watermark.",
+  "width": 1600,
+  "height": 2000,
+  "out": "public/images/products/tailored-denim/indigo/model.webp"
+ },
+ {
+  "id": "tailored-denim/indigo/back",
+  "group": "tailored-denim",
+  "prompt": "Photorealistic 3D product render of men's tailored denim trousers with a trouser-cut front, slanted side pockets, pressed centre crease, side waist adjusters with small buckles, no rivets, single horn button, clean hem, in clean indigo denim with tonal navy stitching. Back view on an invisible ghost mannequin, full length, perfectly centred, isolated on a seamless warm cream background (#F1ECE3), soft diffused studio light, subtle natural contact shadow. Premium luxury menswear e-commerce packshot. No logos, no brand names, no text, no watermark.",
+  "width": 1600,
+  "height": 2000,
+  "out": "public/images/products/tailored-denim/indigo/back.webp"
+ },
+ {
+  "id": "tailored-denim/indigo/detail",
+  "group": "tailored-denim",
+  "prompt": "Macro close-up product photograph of men's tailored denim trousers with a trouser-cut front, slanted side pockets, pressed centre crease, side waist adjusters with small buckles, no rivets, single horn button, clean hem, in clean indigo denim with tonal navy stitching: the front pocket, waistband, button and topstitching, showing the denim twill texture in sharp detail, shallow depth of field, soft warm studio light, cream background tones. Luxury menswear detail shot. No logos, no brand names, no text, no watermark.",
+  "width": 1600,
+  "height": 2000,
+  "out": "public/images/products/tailored-denim/indigo/detail.webp"
+ },
+ {
+  "id": "tailored-denim/indigo/still-life",
+  "group": "tailored-denim",
+  "prompt": "Still-life lifestyle photograph: men's tailored denim trousers with a trouser-cut front, slanted side pockets, pressed centre crease, side waist adjusters with small buckles, no rivets, single horn button, clean hem, in clean indigo denim with tonal navy stitching, neatly folded on a travertine stone plinth beside a folded tucked-in ivory knit polo and dark-brown leather loafers, warm late-afternoon sunlight casting soft arched window shadows on a limestone wall. Quiet luxury menswear editorial, muted cream, sand and brown palette. No logos, no brand names, no text, no watermark. No people.",
+  "width": 1600,
+  "height": 2000,
+  "out": "public/images/products/tailored-denim/indigo/still-life.webp"
+ }
+]

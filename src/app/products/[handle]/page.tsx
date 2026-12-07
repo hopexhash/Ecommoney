@@ -72,16 +72,16 @@ async function ProductContent({ params }: { params: PageProps<"/products/[handle
       </div>
 
       {look.length > 0 && (
-        <section className="container-luxe mt-24 md:mt-36" aria-labelledby="complete-the-look">
+        <section className="container-luxe mt-24 md:mt-32" aria-labelledby="complete-the-look">
           <SectionHeading id="complete-the-look" eyebrow="Styled with" title="Complete the look" />
-          <ul className="grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-4 md:gap-x-6">
+          <ul className="grid grid-cols-2 gap-x-3 gap-y-10 md:grid-cols-4 md:gap-x-5">
             {[product, ...look].slice(0, 3).map((p, i) => (
               <li key={p.handle} className={i === 0 ? "hidden md:block" : ""}>
                 <ProductCard product={toCard(p)} />
               </li>
             ))}
-            <li className="col-span-2 flex flex-col justify-end border-t border-line pt-6 md:col-span-1 md:border-l md:border-t-0 md:pl-8 md:pt-0">
-              <p className="font-display text-[1.6rem] leading-tight">One wardrobe, many occasions.</p>
+            <li className="col-span-2 flex flex-col justify-center bg-ivory p-8 md:col-span-1 md:p-10">
+              <p className="heading text-[1.15rem]">One wardrobe, many occasions.</p>
               <p className="mt-3 text-[13.5px] leading-relaxed text-muted">Every MASAL piece is designed in the same restrained palette, so it pairs with the rest of the collection.</p>
               <Link href="/collections/all" className="link-underline mt-5 self-start text-[12px] font-medium uppercase tracking-[0.14em]">
                 Shop all
@@ -92,10 +92,9 @@ async function ProductContent({ params }: { params: PageProps<"/products/[handle
       )}
 
       {similar.length > 0 && (
-        <section className="mt-24 pb-28 md:mt-36 md:pb-40" aria-labelledby="you-may-also-like">
+        <section className="mt-24 pb-28 md:mt-32 md:pb-36" aria-labelledby="you-may-also-like">
           <div className="container-luxe">
-            <SectionHeading id="you-may-also-like" eyebrow="More from the collection" title="You may also like" href={collectionPath} cta={`All ${collectionName.toLowerCase()}`} />
-            <ProductRail products={similar.map(toCard)} label="You may also like" />
+            <ProductRail id="you-may-also-like" eyebrow="More from the collection" title="You may also like" products={similar.map(toCard)} label="You may also like" href={collectionPath} cta={`All ${collectionName.toLowerCase()}`} />
           </div>
         </section>
       )}
@@ -107,7 +106,7 @@ async function ProductContent({ params }: { params: PageProps<"/products/[handle
 function Acc({ title, children, open = false }: { title: string; children: ReactNode; open?: boolean }) {
   return (
     <details className="group border-b border-line" open={open}>
-      <summary className="flex cursor-pointer list-none items-center justify-between py-5 text-[12px] font-medium uppercase tracking-[0.14em] text-espresso [&::-webkit-details-marker]:hidden">
+      <summary className="flex cursor-pointer list-none items-center justify-between py-5 text-[12px] font-medium uppercase tracking-[0.16em] text-espresso md:text-[10.5px] md:tracking-[0.2em] [&::-webkit-details-marker]:hidden">
         {title}
         <span className="relative h-3 w-3" aria-hidden="true">
           <span className="absolute left-0 top-1/2 h-px w-3 bg-espresso" />

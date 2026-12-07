@@ -6,37 +6,50 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import type { ProductSummary } from "@/lib/commerce";
 import { Wordmark } from "@/components/brand/Wordmark";
-import { BagIcon, CloseIcon, MenuIcon, SearchIcon, UserIcon, ChevronDown, ArrowRight } from "@/components/ui/Icons";
+import { BagIcon, CloseIcon, MenuIcon, SearchIcon, UserIcon, ChevronDown, PlusIcon, MinusIcon } from "@/components/ui/Icons";
 import { useBag, useUI } from "@/components/store/store";
 import { SearchOverlay } from "./SearchOverlay";
 import { CountrySelector } from "./CountrySelector";
 
-const NAV = [
-  { href: "/collections/new-arrivals", label: "New Arrivals" },
+type Panel = "men" | "collections" | null;
+
+const CLOTHING = [
+  { href: "/collections/all", label: "All Clothing" },
   { href: "/collections/denim", label: "Jeans" },
-  { href: "/collections/sets", label: "Sets" },
-  { href: "/about", label: "Our Story" },
+  { href: "/collections/sets", label: "Matching Sets" },
+  { href: "/collections/new-arrivals", label: "New Arrivals" },
+];
+const COLLECTIONS = [
+  { href: "/collections/signature-denim", label: "Signature Denim", image: "/images/campaign/tile-denim.webp", alt: "Model in dark indigo jeans and a white shirt (AI-generated image)" },
+  { href: "/collections/essential-sets", label: "Essential Sets", image: "/images/campaign/tile-sets.webp", alt: "Model in a matching taupe knit set (AI-generated image)" },
+  { href: "/collections/everyday-luxury", label: "Everyday Luxury", image: "/images/campaign/hero-mobile.webp", alt: "Model in ecru jeans and a cream knit polo under a stone archway (AI-generated image)" },
 ];
 
 export function Header({ products, announcement }: { products: ProductSummary[]; announcement: string }) {
   const pathname = usePathname();
-  const overHero = pathname === "/" || pathname === "/about";
   const [scrolled, setScrolled] = useState(false);
-  const [megaOpen, setMegaOpen] = useState(false);
+  const [panel, setPanel] = useState<Panel>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const { count } = useBag();
-  const { openBag, searchOpen, setSearchOpen } = useUI();
-  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const { openBag, setSearchOpen } = useUI();
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 34);
+    let raf = 0;
+    const onScroll = () => {
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        raf = 0;
+        setScrolled(window.scrollY > 34);
+      });
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   useEffect(() => {
-    setMegaOpen(false);
+    setPanel(null);
     setMobileOpen(false);
     setSearchOpen(false);
   }, [pathname, setSearchOpen]);
@@ -44,7 +57,7 @@ export function Header({ products, announcement }: { products: ProductSummary[];
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
-        setMegaOpen(false);
+        setPanel(null);
         setMobileOpen(false);
       }
     };
@@ -56,213 +69,248 @@ export function Header({ products, announcement }: { products: ProductSummary[];
     document.documentElement.style.overflow = mobileOpen ? "hidden" : "";
   }, [mobileOpen]);
 
-  const transparent = overHero && !scrolled && !megaOpen && !searchOpen;
-  const tone = transparent ? "text-ivory" : "text-espresso";
-  const openMega = () => {
-    if (closeTimer.current) clearTimeout(closeTimer.current);
-    setMegaOpen(true);
+  const open = (p: Panel) => {
+    if (timer.current) clearTimeout(timer.current);
+    timer.current = setTimeout(() => setPanel(p), panel ? 0 : 90);
   };
-  const scheduleClose = () => {
-    closeTimer.current = setTimeout(() => setMegaOpen(false), 160);
+  const close = () => {
+    if (timer.current) clearTimeout(timer.current);
+    timer.current = setTimeout(() => setPanel(null), 180);
   };
 
-  const denim = products.filter((p) => p.collection === "denim");
-  const sets = products.filter((p) => p.collection === "sets");
+  const navItem = "label relative flex h-full items-center text-[11px] tracking-[0.2em] text-espresso transition-opacity hover:opacity-60";
 
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-40 transition-[transform,color] duration-500 ease-[var(--ease-luxe)] ${tone} ${scrolled ? "-translate-y-[var(--announce-h)]" : ""}`}
-        onMouseLeave={scheduleClose}
+        className={`fixed inset-x-0 top-0 z-40 transition-transform duration-500 ease-[var(--ease-luxe)] ${scrolled ? "-translate-y-[var(--announce-h)]" : ""}`}
+        onMouseLeave={close}
       >
-        <div className="flex h-[var(--announce-h)] items-center justify-center bg-espresso px-4 text-center text-[10.5px] font-medium tracking-[0.18em] text-ivory uppercase">
-          <p className="truncate">{announcement}</p>
+        <div className="flex h-[var(--announce-h)] items-center justify-center bg-espresso px-4 text-center text-[9.5px] font-medium uppercase tracking-[0.16em] text-ivory md:text-[10.5px] md:tracking-[0.22em]">
+          <p className="truncate">
+            <span className="md:hidden">{announcement.split(" · ")[0]}</span>
+            <span className="hidden md:inline">{announcement}</span>
+          </p>
         </div>
-        <div
-          className={`transition-[background-color,border-color] duration-500 ease-[var(--ease-luxe)] ${
-            transparent ? "border-b border-transparent bg-transparent" : "border-b border-line bg-ivory/95 backdrop-blur-md"
-          }`}
-        >
-        <div className="container-luxe grid h-[var(--header-h)] grid-cols-[1fr_auto_1fr] items-center lg:grid-cols-[auto_1fr_auto] lg:gap-12">
-          {/* mobile: menu */}
-          <div className="flex items-center gap-1 lg:hidden">
-            <button type="button" className="-ml-2 p-2" aria-label="Open menu" aria-expanded={mobileOpen} onClick={() => setMobileOpen(true)}>
-              <MenuIcon />
-            </button>
-            <button type="button" className="p-2" aria-label="Search" onClick={() => setSearchOpen(true)}>
-              <SearchIcon />
-            </button>
-          </div>
 
-          <div className="justify-self-center lg:justify-self-start">
-            <Wordmark />
-          </div>
+        <div className={`border-b bg-cream transition-[border-color,box-shadow] duration-500 ${scrolled || panel ? "border-line shadow-[0_1px_0_rgba(48,40,32,0.04)]" : "border-transparent"}`}>
+          <div className="container-luxe grid h-[var(--header-h)] grid-cols-[1fr_auto_1fr] items-center">
+            {/* left */}
+            <div className="flex h-full items-center">
+              <div className="flex items-center gap-1 lg:hidden">
+                <button type="button" className="-ml-2 p-2" aria-label="Open menu" aria-expanded={mobileOpen} onClick={() => setMobileOpen(true)}>
+                  <MenuIcon />
+                </button>
+                <button type="button" className="p-2" aria-label="Search" onClick={() => setSearchOpen(true)}>
+                  <SearchIcon />
+                </button>
+              </div>
+              <nav aria-label="Primary" className="hidden h-full items-center gap-10 lg:flex">
+                <div className="h-full" onMouseEnter={() => open("men")}>
+                  <button
+                    type="button"
+                    className={`${navItem} gap-1.5`}
+                    aria-expanded={panel === "men"}
+                    aria-controls="panel-men"
+                    onClick={() => setPanel(panel === "men" ? null : "men")}
+                  >
+                    Men <ChevronDown size={11} className={`transition-transform duration-300 ${panel === "men" ? "rotate-180" : ""}`} />
+                  </button>
+                </div>
+                <Link href="/collections/new-arrivals" className={navItem} onMouseEnter={close} aria-current={pathname === "/collections/new-arrivals" ? "page" : undefined}>
+                  New Arrivals
+                </Link>
+                <div className="h-full" onMouseEnter={() => open("collections")}>
+                  <button
+                    type="button"
+                    className={`${navItem} gap-1.5`}
+                    aria-expanded={panel === "collections"}
+                    aria-controls="panel-collections"
+                    onClick={() => setPanel(panel === "collections" ? null : "collections")}
+                  >
+                    Collections <ChevronDown size={11} className={`transition-transform duration-300 ${panel === "collections" ? "rotate-180" : ""}`} />
+                  </button>
+                </div>
+              </nav>
+            </div>
 
-          {/* desktop nav */}
-          <nav aria-label="Primary" className="hidden h-full items-center justify-center gap-10 lg:flex">
-            <div className="flex h-full items-center" onMouseEnter={openMega}>
-              <button
-                type="button"
-                className="label link-underline flex items-center gap-1.5"
-                aria-expanded={megaOpen}
-                aria-controls="mega-menu"
-                onClick={() => setMegaOpen((v) => !v)}
-                onFocus={openMega}
-              >
-                Shop <ChevronDown size={12} className={`transition-transform duration-500 ${megaOpen ? "rotate-180" : ""}`} />
+            {/* centre */}
+            <div className="justify-self-center" onMouseEnter={close}>
+              <Wordmark className="text-espresso" />
+            </div>
+
+            {/* right */}
+            <div className="flex items-center justify-end gap-1 md:gap-2" onMouseEnter={close}>
+              <button type="button" className="hidden p-2 transition-opacity hover:opacity-60 lg:inline-flex" aria-label="Search" onClick={() => setSearchOpen(true)}>
+                <SearchIcon />
+              </button>
+              <Link href="/account" className="hidden p-2 transition-opacity hover:opacity-60 md:inline-flex" aria-label="Account">
+                <UserIcon />
+              </Link>
+              <button type="button" className="relative -mr-2 p-2 transition-opacity hover:opacity-60" aria-label={`Shopping bag, ${count} ${count === 1 ? "item" : "items"}`} onClick={openBag}>
+                <BagIcon />
+                {count > 0 && (
+                  <span className="absolute right-0 top-0.5 flex h-[17px] min-w-[17px] items-center justify-center rounded-full bg-espresso px-1 text-[9.5px] font-medium text-ivory" aria-hidden="true">
+                    {count}
+                  </span>
+                )}
               </button>
             </div>
-            {NAV.map((n) => (
-              <Link
-                key={n.href}
-                href={n.href}
-                className="label link-underline"
-                aria-current={pathname === n.href ? "page" : undefined}
-                onMouseEnter={() => setMegaOpen(false)}
-              >
-                {n.label}
-              </Link>
-            ))}
-          </nav>
-
-          <div className="flex items-center justify-self-end gap-1 md:gap-2">
-            <button type="button" className="hidden p-2 lg:inline-flex" aria-label="Search" onClick={() => setSearchOpen(true)}>
-              <SearchIcon />
-            </button>
-            <Link href="/account" className="hidden p-2 md:inline-flex" aria-label="Account">
-              <UserIcon />
-            </Link>
-            <button type="button" className="relative -mr-2 p-2" aria-label={`Shopping bag, ${count} ${count === 1 ? "item" : "items"}`} onClick={openBag}>
-              <BagIcon />
-              <span
-                className={`absolute right-0.5 top-0.5 flex h-[17px] min-w-[17px] items-center justify-center rounded-full px-1 text-[10px] font-semibold leading-none transition-all duration-500 ${
-                  transparent ? "bg-ivory text-espresso" : "bg-espresso text-ivory"
-                } ${count ? "scale-100 opacity-100" : "scale-50 opacity-0"}`}
-                aria-hidden="true"
-                suppressHydrationWarning
-              >
-                {count}
-              </span>
-            </button>
           </div>
         </div>
 
-        </div>
-        {/* mega menu */}
-        <div
-          id="mega-menu"
-          className={`absolute inset-x-0 top-full hidden overflow-hidden border-b border-line bg-ivory text-espresso transition-[clip-path,opacity] duration-700 ease-[var(--ease-luxe)] lg:block ${
-            megaOpen ? "pointer-events-auto opacity-100 [clip-path:inset(0_0_0_0)]" : "pointer-events-none opacity-0 [clip-path:inset(0_0_100%_0)]"
-          }`}
-          onMouseEnter={openMega}
-          onMouseLeave={scheduleClose}
-          inert={!megaOpen}
-        >
-          <div className="container-luxe grid grid-cols-12 gap-10 py-12">
-            <div className="col-span-2">
-              <p className="eyebrow mb-6 text-muted">Collections</p>
-              <ul className="space-y-3 font-serif text-[22px] font-light">
-                <li><Link href="/collections/all" className="link-underline">Shop All</Link></li>
-                <li><Link href="/collections/new-arrivals" className="link-underline">New Arrivals</Link></li>
-                <li><Link href="/collections/denim" className="link-underline">Jeans</Link></li>
-                <li><Link href="/collections/sets" className="link-underline">Sets</Link></li>
-              </ul>
-            </div>
-            <div className="col-span-3">
-              <p className="eyebrow mb-6 text-muted">Denim</p>
-              <ul className="space-y-2.5 text-[13.5px]">
-                {denim.map((p) => (
-                  <li key={p.handle}>
-                    <Link href={`/products/${p.handle}`} className="link-underline">{p.title.replace("MASAL ", "")}</Link>
-                  </li>
+        {/* Mega menus (desktop) */}
+        {panel === "men" && (
+          <div id="panel-men" className="absolute inset-x-0 top-full hidden border-b border-line bg-white animate-[panel-in_0.45s_var(--ease-luxe)] lg:block" onMouseEnter={() => open("men")} onMouseLeave={close}>
+            <div className="container-luxe grid grid-cols-[1fr_1fr_2.2fr] gap-12 py-12">
+              <div>
+                <p className="eyebrow mb-6 text-bronze">Clothing</p>
+                <ul className="space-y-3.5">
+                  {CLOTHING.map((l) => (
+                    <li key={l.href}>
+                      <Link href={l.href} className="link-underline text-[13px] tracking-[0.04em] text-espresso">
+                        {l.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <p className="eyebrow mb-6 text-bronze">Collections</p>
+                <ul className="space-y-3.5">
+                  {COLLECTIONS.map((l) => (
+                    <li key={l.href}>
+                      <Link href={l.href} className="link-underline text-[13px] tracking-[0.04em] text-espresso">
+                        {l.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="grid grid-cols-2 gap-5">
+                {[
+                  { href: "/collections/denim", label: "The Denim Collection", image: COLLECTIONS[0].image, alt: COLLECTIONS[0].alt },
+                  { href: "/collections/sets", label: "The Set Collection", image: COLLECTIONS[1].image, alt: COLLECTIONS[1].alt },
+                ].map((t) => (
+                  <Link key={t.href} href={t.href} className="group block">
+                    <div className="img-zoom relative aspect-[4/3] bg-tile">
+                      <Image src={t.image} alt={t.alt} fill sizes="25vw" className="object-cover object-[50%_12%]" />
+                    </div>
+                    <p className="label mt-3 md:text-[10.5px]">{t.label}</p>
+                  </Link>
                 ))}
-              </ul>
+              </div>
             </div>
-            <div className="col-span-3">
-              <p className="eyebrow mb-6 text-muted">Sets</p>
-              <ul className="space-y-2.5 text-[13.5px]">
-                {sets.map((p) => (
-                  <li key={p.handle}>
-                    <Link href={`/products/${p.handle}`} className="link-underline">{p.title.replace("MASAL ", "")}</Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className="col-span-4 grid grid-cols-2 gap-4">
-              {[
-                { href: "/collections/denim", label: "The Denim Edit", img: denim[0]?.colors[0]?.image },
-                { href: "/collections/sets", label: "The Set Edit", img: sets[0]?.colors[0]?.image },
-              ].map((t) => (
-                <Link key={t.href} href={t.href} className="group block">
-                  <div className="img-zoom relative aspect-[4/5] bg-cream">
-                    {t.img && <Image src={t.img} alt="" fill sizes="16vw" className="object-cover" />}
+          </div>
+        )}
+        {panel === "collections" && (
+          <div id="panel-collections" className="absolute inset-x-0 top-full hidden border-b border-line bg-white animate-[panel-in_0.45s_var(--ease-luxe)] lg:block" onMouseEnter={() => open("collections")} onMouseLeave={close}>
+            <div className="container-luxe grid grid-cols-3 gap-5 py-12">
+              {COLLECTIONS.map((c) => (
+                <Link key={c.href} href={c.href} className="group block">
+                  <div className="img-zoom relative aspect-[16/10] bg-tile">
+                    <Image src={c.image} alt={c.alt} fill sizes="33vw" className="object-cover object-[50%_15%]" />
                   </div>
-                  <p className="label mt-3 flex items-center gap-2">
-                    {t.label} <ArrowRight size={14} className="transition-transform duration-500 group-hover:translate-x-1" />
-                  </p>
+                  <div className="mt-4 flex items-center justify-between">
+                    <p className="label md:text-[10.5px]">{c.label}</p>
+                    <span className="text-[11px] tracking-[0.12em] text-muted transition-colors group-hover:text-espresso">DISCOVER</span>
+                  </div>
                 </Link>
               ))}
             </div>
           </div>
-        </div>
+        )}
       </header>
 
-      {/* mobile menu */}
+      {/* overlay behind mega menu */}
       <div
-        className={`fixed inset-0 z-50 lg:hidden ${mobileOpen ? "pointer-events-auto" : "pointer-events-none"}`}
-        aria-hidden={!mobileOpen}
-        inert={!mobileOpen}
+        aria-hidden="true"
+        className={`fixed inset-0 z-30 hidden bg-ink/20 transition-opacity duration-500 lg:block ${panel ? "opacity-100" : "pointer-events-none opacity-0"}`}
+        onMouseEnter={close}
+        onClick={() => setPanel(null)}
+      />
+
+      <MobileMenu open={mobileOpen} onClose={() => setMobileOpen(false)} />
+      <SearchOverlay products={products} />
+    </>
+  );
+}
+
+function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
+  const [section, setSection] = useState<"clothing" | "collections" | null>("clothing");
+  const panelRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (open) panelRef.current?.querySelector<HTMLElement>("button, a")?.focus();
+  }, [open]);
+  const row = "flex w-full items-center justify-between border-b border-line py-4 text-left text-[12px] font-medium uppercase tracking-[0.2em] text-espresso";
+  return (
+    <div className={`fixed inset-0 z-50 lg:hidden ${open ? "" : "pointer-events-none"}`} aria-hidden={!open} inert={!open}>
+      <div className={`absolute inset-0 bg-ink/35 transition-opacity duration-500 ${open ? "opacity-100" : "opacity-0"}`} onClick={onClose} />
+      <div
+        ref={panelRef}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Menu"
+        className={`absolute inset-y-0 left-0 flex w-[88%] max-w-[420px] flex-col bg-white transition-transform duration-700 ease-[var(--ease-drawer)] ${open ? "translate-x-0" : "-translate-x-full"}`}
       >
-        <div className={`absolute inset-0 bg-ink/40 transition-opacity duration-500 ${mobileOpen ? "opacity-100" : "opacity-0"}`} onClick={() => setMobileOpen(false)} />
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label="Menu"
-          className={`absolute inset-y-0 left-0 flex w-[min(92vw,420px)] flex-col bg-ivory transition-transform duration-700 ease-[var(--ease-drawer)] ${
-            mobileOpen ? "translate-x-0" : "-translate-x-full"
-          }`}
-        >
-          <div className="flex h-[var(--header-h)] items-center justify-between px-6">
-            <Wordmark size="sm" />
-            <button type="button" className="-mr-2 p-2" aria-label="Close menu" onClick={() => setMobileOpen(false)}>
-              <CloseIcon />
-            </button>
-          </div>
-          <nav aria-label="Mobile" className="flex-1 overflow-y-auto px-6 pb-10 pt-6">
-            <ul className="space-y-1 font-serif text-[34px] font-light leading-tight">
-              {[{ href: "/collections/all", label: "Shop All" }, ...NAV, { href: "/journal", label: "Journal" }].map((n, i) => (
-                <li
-                  key={n.href}
-                  className="transition-all duration-700 ease-[var(--ease-luxe)]"
-                  style={{ transitionDelay: mobileOpen ? `${120 + i * 50}ms` : "0ms", opacity: mobileOpen ? 1 : 0, transform: mobileOpen ? "none" : "translateX(-12px)" }}
-                >
-                  <Link href={n.href} className="block py-1.5">{n.label}</Link>
+        <div className="flex h-[var(--header-h)] shrink-0 items-center justify-between border-b border-line bg-cream px-5">
+          <Wordmark size="sm" />
+          <button type="button" className="-mr-2 p-2" aria-label="Close menu" onClick={onClose}>
+            <CloseIcon />
+          </button>
+        </div>
+        <nav aria-label="Mobile" className="flex-1 overflow-y-auto px-5 pb-10">
+          <button type="button" className={row} aria-expanded={section === "clothing"} onClick={() => setSection(section === "clothing" ? null : "clothing")}>
+            Men {section === "clothing" ? <MinusIcon size={14} /> : <PlusIcon size={14} />}
+          </button>
+          {section === "clothing" && (
+            <ul className="border-b border-line py-3">
+              {CLOTHING.map((l) => (
+                <li key={l.href}>
+                  <Link href={l.href} className="block py-2.5 pl-1 text-[14px] text-espresso" onClick={onClose}>
+                    {l.label}
+                  </Link>
                 </li>
               ))}
             </ul>
-            <div className="mt-10 border-t border-line pt-8">
-              <p className="eyebrow mb-4 text-muted">Denim</p>
-              <ul className="mb-8 space-y-2 text-[14px]">
-                {denim.map((p) => (
-                  <li key={p.handle}><Link href={`/products/${p.handle}`}>{p.title.replace("MASAL ", "")}</Link></li>
-                ))}
-              </ul>
-              <p className="eyebrow mb-4 text-muted">Sets</p>
-              <ul className="space-y-2 text-[14px]">
-                {sets.map((p) => (
-                  <li key={p.handle}><Link href={`/products/${p.handle}`}>{p.title.replace("MASAL ", "")}</Link></li>
-                ))}
-              </ul>
-            </div>
-          </nav>
-          <div className="space-y-4 border-t border-line px-6 py-6">
-            <Link href="/account" className="label flex items-center gap-3"><UserIcon size={18} /> Account</Link>
-            <CountrySelector compact />
+          )}
+          <Link href="/collections/new-arrivals" className={row} onClick={onClose}>
+            New Arrivals
+          </Link>
+          <button type="button" className={row} aria-expanded={section === "collections"} onClick={() => setSection(section === "collections" ? null : "collections")}>
+            Collections {section === "collections" ? <MinusIcon size={14} /> : <PlusIcon size={14} />}
+          </button>
+          {section === "collections" && (
+            <ul className="grid grid-cols-3 gap-2 border-b border-line py-4">
+              {COLLECTIONS.map((c) => (
+                <li key={c.href}>
+                  <Link href={c.href} onClick={onClose} className="block">
+                    <div className="relative aspect-[3/4] bg-tile">
+                      <Image src={c.image} alt={c.alt} fill sizes="30vw" className="object-cover object-[50%_25%]" />
+                    </div>
+                    <p className="mt-2 text-[10px] font-medium uppercase tracking-[0.14em] text-espresso">{c.label}</p>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
+          <Link href="/about" className={row} onClick={onClose}>
+            Our Story
+          </Link>
+          <Link href="/journal" className={row} onClick={onClose}>
+            Journal
+          </Link>
+          <div className="mt-8 space-y-4 text-[13px] text-muted">
+            <Link href="/account" className="flex items-center gap-3" onClick={onClose}>
+              <UserIcon size={18} /> Account
+            </Link>
+            <Link href="/contact" className="block" onClick={onClose}>
+              Client service
+            </Link>
+            <CountrySelector />
           </div>
-        </div>
+        </nav>
       </div>
-
-      <SearchOverlay products={products} />
-    </>
+    </div>
   );
 }

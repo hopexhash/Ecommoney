@@ -8,6 +8,7 @@ import { CollectionView, CollectionViewFromParams } from "@/components/collectio
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { JsonLd, itemListLd } from "@/lib/seo";
 import { Reveal } from "@/components/ui/Reveal";
+import { COLLECTION_BANNER, campaignImage } from "@/lib/campaign";
 
 export async function generateStaticParams() {
   const cols = await getCollections();
@@ -22,7 +23,10 @@ export async function generateMetadata({ params }: PageProps<"/collections/[hand
     title: c.seo.title,
     description: c.seo.description,
     alternates: { canonical: `/collections/${c.handle}` },
-    openGraph: { title: `${c.title} | MASAL`, description: c.seo.description, images: [{ url: c.image.src, width: c.image.width, height: c.image.height, alt: c.image.alt }] },
+    openGraph: (() => {
+      const img = campaignImage(COLLECTION_BANNER[c.handle] ?? "heroMobile");
+      return { title: `${c.title} | MASAL`, description: c.seo.description, images: [{ url: img.src, width: img.width, height: img.height, alt: img.alt }] };
+    })(),
   };
 }
 
@@ -40,26 +44,30 @@ async function CollectionContent({ params }: { params: PageProps<"/collections/[
   if (!collection) notFound();
   const products = await getCollectionProducts(handle);
   const cards = products.map(toCard);
+  const banner = campaignImage(COLLECTION_BANNER[collection.handle] ?? "heroMobile");
 
   return (
     <>
-      <section className="relative h-[62svh] min-h-[440px] overflow-hidden bg-espresso text-ivory md:h-[70svh]" aria-labelledby="collection-title">
-        <Image src={collection.image.src} alt={collection.image.alt} fill preload sizes="100vw" className="hero-drift object-cover" />
-        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(21,21,21,0.45)_0%,rgba(21,21,21,0.05)_35%,rgba(21,21,21,0.55)_100%)]" />
-        <div className="container-luxe relative flex h-full flex-col justify-end pb-12 md:pb-16">
-          <Breadcrumbs tone="light" className="mb-6" items={[{ name: "Home", path: "/" }, { name: collection.title, path: `/collections/${collection.handle}` }]} />
-          <p className="eyebrow rise mb-4 text-ivory/80">{collection.eyebrow}</p>
-          <h1 id="collection-title" className="font-display rise text-[clamp(2.8rem,6.4vw,6.4rem)]" style={{ animationDelay: "120ms" }}>
+      <section className="mt-[calc(var(--announce-h)+var(--header-h))] grid bg-cream md:min-h-[min(72svh,720px)] md:grid-cols-2" aria-labelledby="collection-title">
+        <div className="relative aspect-[4/5] overflow-hidden md:order-2 md:aspect-auto">
+          <Image src={banner.src} alt={banner.alt} fill preload sizes="(min-width:768px) 50vw, 100vw" className="hero-drift object-cover object-[50%_10%]" />
+        </div>
+        <div className="flex flex-col items-center justify-center px-(--gutter) py-14 text-center md:px-[8%] md:py-20">
+          <Breadcrumbs className="mb-10 flex justify-center" items={[{ name: "Home", path: "/" }, { name: collection.title, path: `/collections/${collection.handle}` }]} />
+          <p className="eyebrow rise mb-5 text-bronze">{collection.eyebrow}</p>
+          <h1 id="collection-title" className="heading rise max-w-[18ch] text-[clamp(1.7rem,3.2vw,2.8rem)]" style={{ animationDelay: "120ms" }}>
             {collection.title}
           </h1>
-          <p className="rise mt-5 max-w-xl text-[15.5px] text-ivory/85" style={{ animationDelay: "240ms" }}>{collection.description}</p>
+          <p className="rise mt-6 max-w-md text-[14.5px] leading-relaxed text-muted" style={{ animationDelay: "240ms" }}>
+            {collection.description}
+          </p>
+          <Reveal className="mt-8 hidden max-w-md lg:block">
+            <p className="text-[13px] leading-[1.85] text-muted">{collection.longDescription}</p>
+          </Reveal>
         </div>
       </section>
 
-      <section className="container-luxe pb-24 pt-12 md:pb-36 md:pt-16">
-        <Reveal className="mb-12 max-w-3xl md:mb-16">
-          <p className="text-[15.5px] leading-[1.9] text-muted">{collection.longDescription}</p>
-        </Reveal>
+      <section className="container-luxe pb-24 pt-8 md:pb-32 md:pt-12">
         <Suspense fallback={<CollectionView products={cards} />}>
           <CollectionViewFromParams products={cards} />
         </Suspense>
@@ -85,7 +93,7 @@ function GridSkeleton() {
 function CollectionSkeleton() {
   return (
     <>
-      <div className="h-[62svh] min-h-[440px] bg-espresso md:h-[70svh]" />
+      <div className="mt-[calc(var(--announce-h)+var(--header-h))] h-[62svh] min-h-[440px] bg-cream" />
       <div className="container-luxe py-16">
         <GridSkeleton />
       </div>

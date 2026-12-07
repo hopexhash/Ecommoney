@@ -163,7 +163,6 @@ await step("Quick add from card + currency switch", async () => {
   await page.goto(BASE + "/collections/sets", { waitUntil: "networkidle" });
   const card = page.locator("main article").first();
   await card.hover();
-  await card.getByRole("button", { name: /quick add/i }).click();
   await card.getByRole("group", { name: /select a size/i }).getByRole("button", { name: "Add size M" }).click();
   await page.getByRole("dialog", { name: /bag/i }).waitFor();
   await page.keyboard.press("Escape");
@@ -178,7 +177,7 @@ await step("Quick add from card + currency switch", async () => {
 await step("Product gallery: fullscreen viewer, size guide, 3D viewer loads", async () => {
   const { ctx, page, errors } = await newPage();
   await page.goto(BASE + "/products/signature-essential-set", { waitUntil: "networkidle" });
-  await page.getByRole("button", { name: /open fullscreen gallery/i }).click();
+  await page.getByRole("button", { name: /open fullscreen/i }).first().click();
   const lb = page.getByRole("dialog", { name: /fullscreen gallery/i });
   await lb.waitFor();
   await page.keyboard.press("ArrowRight");
@@ -266,6 +265,46 @@ await step("Checkout API validates input and never fakes success", async () => {
   const r4 = await page.request.post(BASE + "/api/revalidate", { data: "{}" });
   assert([401, 501].includes(r4.status()), "revalidate must require signature");
   await ctx.close();
+});
+
+// 10. Redesign interactions: mega menus, carousel, currency, new collections, tablet.
+await step("Header mega menus, carousel arrows, currency selector, new collections, tablet layout", async () => {
+  const { ctx, page, errors } = await newPage();
+  await page.goto(BASE + "/", { waitUntil: "networkidle" });
+  await page.getByRole("button", { name: /^men/i }).hover();
+  const men = page.locator("#panel-men");
+  await men.waitFor();
+  for (const l of ["All Clothing", "Jeans", "Matching Sets", "New Arrivals", "Signature Denim", "Essential Sets", "Everyday Luxury"]) assert(await men.getByRole("link", { name: l, exact: true }).count(), `mega menu missing ${l}`);
+  await men.getByRole("link", { name: "Essential Sets", exact: true }).click();
+  await page.waitForURL(/essential-sets/);
+  await page.getByRole("heading", { level: 1, name: /essential sets/i }).waitFor();
+  await page.waitForLoadState("networkidle");
+  assert((await page.locator("main article:visible").count()) === 4, "essential sets should list 4");
+  await page.getByRole("button", { name: /^collections/i }).click();
+  await page.locator("#panel-collections").waitFor();
+  await page.keyboard.press("Escape");
+  for (const h of ["signature-denim", "everyday-luxury"]) {
+    const r = await page.goto(BASE + "/collections/" + h, { waitUntil: "networkidle" });
+    assert(r.status() === 200 && (await page.locator("main article:visible").count()) > 0, h + " broken");
+  }
+  await page.goto(BASE + "/", { waitUntil: "networkidle" });
+  const rail = page.getByRole("list", { name: "Signature denim" });
+  const before = await rail.evaluate((el) => el.scrollLeft);
+  await page.getByRole("button", { name: /Next — Signature denim/ }).click();
+  await page.waitForTimeout(900);
+  assert((await rail.evaluate((el) => el.scrollLeft)) > before, "carousel did not move");
+  await page.getByLabel("Display currency").selectOption("GBP");
+  await page.waitForTimeout(200);
+  assert(/£/.test(await rail.textContent()), "currency switch failed");
+  assert(!errors.length, errors.join("\n"));
+  await ctx.close();
+  const tab = await newPage({ viewport: { width: 820, height: 1180 } });
+  for (const p of ["/", "/collections/denim", "/products/heritage-knit-set"]) {
+    await tab.page.goto(BASE + p, { waitUntil: "networkidle" });
+    const o = await tab.page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    assert(o <= 0, `tablet overflow on ${p}: ${o}px`);
+  }
+  await tab.ctx.close();
 });
 
 await browser.close();

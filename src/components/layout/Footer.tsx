@@ -2,33 +2,25 @@ import Link from "next/link";
 import { SITE } from "@/lib/config";
 import { Wordmark } from "@/components/brand/Wordmark";
 import { InstagramIcon, PinterestIcon, TikTokIcon } from "@/components/ui/Icons";
-import { NewsletterForm } from "./NewsletterForm";
+import { FooterNewsletter } from "./FooterNewsletter";
 import { PaymentIcons } from "./PaymentIcons";
-import { CountrySelector } from "./CountrySelector";
+import { CountrySelector, CurrencySelector } from "./CountrySelector";
 import { Year } from "@/components/ui/Year";
 
 const COLUMNS = [
   {
     title: "Shop",
     links: [
-      { href: "/collections/all", label: "Shop All" },
       { href: "/collections/new-arrivals", label: "New Arrivals" },
       { href: "/collections/denim", label: "Jeans" },
       { href: "/collections/sets", label: "Sets" },
-    ],
-  },
-  {
-    title: "MASAL",
-    links: [
-      { href: "/about", label: "About" },
-      { href: "/journal", label: "Journal" },
-      { href: "/contact", label: "Contact" },
-      { href: "/account", label: "Account" },
+      { href: "/collections/all", label: "All Products" },
     ],
   },
   {
     title: "Customer Care",
     links: [
+      { href: "/contact", label: "Contact" },
       { href: "/shipping", label: "Shipping" },
       { href: "/returns", label: "Returns" },
       { href: "/faq", label: "FAQ" },
@@ -37,63 +29,110 @@ const COLUMNS = [
     ],
   },
   {
-    title: "Information",
+    title: "About",
     links: [
-      { href: "/privacy", label: "Privacy" },
-      { href: "/terms", label: "Terms" },
-      { href: "/cookies", label: "Cookies" },
+      { href: "/about", label: "Our Story" },
+      { href: "/journal", label: "Journal" },
+      { href: "/contact", label: "Contact" },
+      { href: "/account", label: "Account" },
     ],
   },
 ];
 
+const SERVICES = [
+  { title: "Complimentary shipping", text: "On Dutch orders over €150, EU over €250", href: "/shipping" },
+  { title: "30-day returns", text: "Easy returns and exchanges", href: "/returns" },
+  { title: "Secure payment", text: "iDEAL, cards, Apple Pay, PayPal", href: "/faq" },
+  { title: "Client service", text: "Personal advice on fit and sizing", href: "/contact" },
+];
+
 export function Footer() {
   return (
-    <footer className="bg-espresso text-ivory" aria-labelledby="footer-heading">
-      <h2 id="footer-heading" className="sr-only">Footer</h2>
-      <div className="container-luxe">
-        <div className="grid gap-14 border-b border-ivory/15 py-16 md:py-24 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <p className="eyebrow mb-5 text-taupe">Newsletter</p>
-            <p className="font-display mb-4 text-[clamp(2.2rem,4vw,3.4rem)]">Join the MASAL World.</p>
-            <p className="mb-8 max-w-md text-[14px] leading-relaxed text-ivory/70">
-              Early access to new collections, private releases and notes from the journal. No noise.
-            </p>
-            <div className="max-w-md">
-              <NewsletterForm />
+    <footer aria-labelledby="footer-heading">
+      <h2 id="footer-heading" className="sr-only">
+        Footer
+      </h2>
+
+      {/* Service strip */}
+      <div className="border-t border-line bg-ivory">
+        <ul className="container-luxe grid grid-cols-2 gap-y-8 py-10 md:grid-cols-4 md:py-12">
+          {SERVICES.map((s) => (
+            <li key={s.title} className="px-2 text-center">
+              <Link href={s.href} className="group block">
+                <p className="label md:text-[10.5px] text-espresso">{s.title}</p>
+                <p className="mt-2 text-[12.5px] text-muted group-hover:text-espresso">{s.text}</p>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div className="bg-cream text-espresso">
+        <div className="container-luxe">
+          <div className="grid gap-12 py-16 md:py-20 lg:grid-cols-12">
+            <div className="lg:col-span-4">
+              <FooterNewsletter />
             </div>
+            <nav aria-label="Footer" className="grid grid-cols-2 gap-10 sm:grid-cols-3 lg:col-span-6 lg:col-start-6">
+              {COLUMNS.map((c) => (
+                <div key={c.title}>
+                  <p className="eyebrow mb-5 text-muted">{c.title}</p>
+                  <ul className="space-y-3 text-[13px]">
+                    {c.links.map((l) => (
+                      <li key={l.href + l.label}>
+                        <Link href={l.href} className="link-underline">
+                          {l.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </nav>
           </div>
-          <nav aria-label="Footer" className="grid grid-cols-2 gap-10 sm:grid-cols-4 lg:col-span-7 lg:pl-10">
-            {COLUMNS.map((c) => (
-              <div key={c.title}>
-                <p className="eyebrow mb-5 text-taupe">{c.title}</p>
-                <ul className="space-y-3 text-[13.5px] text-ivory/85">
-                  {c.links.map((l) => (
-                    <li key={l.href}>
-                      <Link href={l.href} className="link-underline hover:text-ivory">{l.label}</Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </nav>
-        </div>
 
-        <div className="py-14 md:py-20">
-          <Wordmark href={null} size="xl" className="block text-center text-ivory/95" />
-          <p className="mt-6 text-center font-serif text-[18px] italic text-ivory/60">Timeless by nature. Refined by design.</p>
-        </div>
-
-        <div className="flex flex-col gap-6 border-t border-ivory/15 py-8 text-[12px] text-ivory/60 lg:flex-row lg:items-center lg:justify-between">
-          <div className="flex flex-wrap items-center gap-6">
-            <CountrySelector tone="light" />
-            <ul className="flex items-center gap-4" aria-label="Social media">
-              <li><a href={SITE.social.instagram} aria-label="MASAL on Instagram" rel="noopener" target="_blank" className="hover:text-ivory"><InstagramIcon size={18} /></a></li>
-              <li><a href={SITE.social.tiktok} aria-label="MASAL on TikTok" rel="noopener" target="_blank" className="hover:text-ivory"><TikTokIcon size={18} /></a></li>
-              <li><a href={SITE.social.pinterest} aria-label="MASAL on Pinterest" rel="noopener" target="_blank" className="hover:text-ivory"><PinterestIcon size={18} /></a></li>
+          <div className="flex flex-col items-center gap-6 border-t border-line py-10">
+            <Wordmark size="lg" className="text-espresso" />
+            <ul className="flex items-center gap-5" aria-label="Social media">
+              <li>
+                <a href={SITE.social.instagram} target="_blank" rel="noopener noreferrer" aria-label="MASAL on Instagram" className="transition-opacity hover:opacity-60">
+                  <InstagramIcon size={18} />
+                </a>
+              </li>
+              <li>
+                <a href={SITE.social.tiktok} target="_blank" rel="noopener noreferrer" aria-label="MASAL on TikTok" className="transition-opacity hover:opacity-60">
+                  <TikTokIcon size={18} />
+                </a>
+              </li>
+              <li>
+                <a href={SITE.social.pinterest} target="_blank" rel="noopener noreferrer" aria-label="MASAL on Pinterest" className="transition-opacity hover:opacity-60">
+                  <PinterestIcon size={18} />
+                </a>
+              </li>
             </ul>
           </div>
-          <PaymentIcons tone="light" />
-          <p>© <Year /> {SITE.legalName}. All rights reserved.</p>
+
+          <div className="flex flex-col gap-6 border-t border-line py-8 text-[12px] text-muted lg:flex-row lg:items-center lg:justify-between">
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+              <CountrySelector />
+              <CurrencySelector />
+            </div>
+            <PaymentIcons />
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+              <span>
+                © <Year /> MASAL
+              </span>
+              <Link href="/privacy" className="hover:text-espresso">
+                Privacy
+              </Link>
+              <Link href="/cookies" className="hover:text-espresso">
+                Cookies
+              </Link>
+              <Link href="/terms" className="hover:text-espresso">
+                Terms
+              </Link>
+            </div>
+          </div>
         </div>
       </div>
     </footer>

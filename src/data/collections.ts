@@ -20,7 +20,7 @@ export const COLLECTIONS: Collection[] = [
     handle: "denim",
     title: "The Denim Collection",
     eyebrow: "Jeans",
-    description: "Six cuts. One standard. Premium denim with understated finishing.",
+    description: "Timeless silhouettes. Refined everyday essentials.",
     longDescription:
       "From a precise slim leg to a fluid wide leg and a pressed, trouser-cut tailored jean — MASAL denim is defined by clean proportions, tonal or tobacco stitching, aged hardware and a debossed leather patch. Premium men's jeans designed to be worn for years, not seasons.",
     image: { src: "/images/campaign/collection-denim.webp", alt: "Folded MASAL jeans in several washes stacked on a travertine plinth in raking sunlight, 3D render", width: 2400, height: 1100 },
@@ -33,9 +33,9 @@ export const COLLECTIONS: Collection[] = [
   },
   {
     handle: "sets",
-    title: "The Set Collection",
+    title: "The Art of Effortless Dressing",
     eyebrow: "Matching sets",
-    description: "Considered pairs, made to be worn together — or apart.",
+    description: "Considered matching pieces designed for everyday elegance.",
     longDescription:
       "Hoodies and joggers in heavyweight brushed cotton, a knitted polo set, a camp-collar cotton set and a refined track set. MASAL matching sets bring the discipline of tailoring to comfortable clothing: quiet colours, clean lines, no logos shouting for attention.",
     image: { src: "/images/campaign/collection-sets.webp", alt: "A MASAL set hanging in an arched niche beside folded knitwear on travertine, 3D render", width: 2400, height: 1100 },
@@ -59,5 +59,47 @@ export const COLLECTIONS: Collection[] = [
       description: "Discover the newest MASAL menswear: premium jeans and matching sets in timeless, understated colours.",
     },
     rule: { isNew: true },
+  },
+  {
+    handle: "signature-denim",
+    title: "Signature Denim",
+    eyebrow: "Collection",
+    description: "The cuts that define MASAL denim.",
+    longDescription:
+      "Our signature jeans: the essential straight leg, the relaxed fit, the wide leg and the tailored cut — the foundation of a considered wardrobe.",
+    image: { src: "/images/campaign/tile-denim.webp", alt: "Model in dark indigo straight-leg jeans and a white shirt against a sunlit limestone wall (AI-generated image)", width: 960, height: 1280 },
+    seo: {
+      title: "Signature Denim — The Defining MASAL Jeans",
+      description: "MASAL signature denim: essential straight, relaxed, wide leg and tailored jeans for men. Timeless premium denim.",
+    },
+    rule: { handles: ["essential-straight-denim", "signature-relaxed-denim", "premium-wide-leg-denim", "tailored-denim"] },
+  },
+  {
+    handle: "essential-sets",
+    title: "Essential Sets",
+    eyebrow: "Collection",
+    description: "Matching pieces for days that ask for ease.",
+    longDescription:
+      "Heavyweight fleece, loopback jersey and fine knit — matching sets in quiet colours, designed to be worn together or apart.",
+    image: { src: "/images/campaign/tile-sets.webp", alt: "Model in a matching taupe knit polo and trouser set on a sunlit terrace (AI-generated image)", width: 960, height: 1280 },
+    seo: {
+      title: "Essential Sets — Men's Matching Sets",
+      description: "MASAL essential sets: zip hoodie and jogger, hoodie set, crewneck set and knit polo set in timeless colours.",
+    },
+    rule: { handles: ["signature-essential-set", "everyday-premium-set", "relaxed-luxury-set", "heritage-knit-set"] },
+  },
+  {
+    handle: "everyday-luxury",
+    title: "Everyday Luxury",
+    eyebrow: "Collection",
+    description: "Refined pieces for every day of the week.",
+    longDescription:
+      "A curated edit of MASAL essentials that move effortlessly from weekday to weekend: tailored denim, a crisp cotton set, a knitted polo and the signature track set.",
+    image: { src: "/images/campaign/hero-desktop.webp", alt: "Model in ecru wide-leg jeans and a cream knit polo walking through a sunlit colonnade (AI-generated image)", width: 1536, height: 864 },
+    seo: {
+      title: "Everyday Luxury — Refined Men's Essentials",
+      description: "Everyday luxury menswear by MASAL: tailored denim, knitted polo set, cotton set and track set.",
+    },
+    rule: { handles: ["tailored-denim", "classic-slim-denim", "minimalist-cotton-set", "heritage-knit-set", "signature-track-set", "vintage-wash-denim"] },
   },
 ];

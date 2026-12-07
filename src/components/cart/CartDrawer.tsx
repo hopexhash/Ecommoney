@@ -49,7 +49,7 @@ export function CartDrawer() {
         role="dialog"
         aria-modal="true"
         aria-labelledby="bag-title"
-        className={`absolute inset-y-0 right-0 flex w-full max-w-[460px] flex-col bg-ivory transition-[transform,box-shadow] duration-700 ease-[var(--ease-drawer)] ${
+        className={`absolute inset-y-0 right-0 flex w-full max-w-[460px] flex-col bg-white transition-[transform,box-shadow] duration-700 ease-[var(--ease-drawer)] ${
           bagOpen ? "translate-x-0 shadow-[0_0_80px_rgba(21,21,21,0.18)]" : "translate-x-full shadow-none"
         }`}
       >
@@ -78,7 +78,7 @@ export function CartDrawer() {
           </>
         ) : (
           <div className="flex flex-1 flex-col items-center justify-center px-10 text-center">
-            <p className="font-display text-[34px]">Your bag is empty.</p>
+            <p className="heading text-[18px]">Your bag is empty.</p>
             <p className="mt-3 text-[14px] text-muted">Begin with the essentials.</p>
             <div className="mt-8 flex w-full flex-col gap-3">
               <Link href="/collections/denim" onClick={closeBag} className="btn btn-primary">Shop Jeans</Link>

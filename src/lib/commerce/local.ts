@@ -3,23 +3,42 @@
  * Image paths follow the render pipeline's output convention so manufacturer
  * photography can replace any file 1:1, or be managed in Shopify instead.
  */
+import generatedImages from "@/data/generated-images.json";
 import { ALPHA_SIZES, RAW_PRODUCTS, WAIST_SIZES, type RawProduct } from "@/data/catalog";
 import type { Collection, Product, ProductColor, ProductImage, ProductVariant } from "./types";
 import { COLLECTIONS } from "@/data/collections";
 
 const RENDER_W = 1600;
 const RENDER_H = 2000;
+const AI_W = 1024;
+const AI_H = 1280;
+/** Every image produced with AI is listed here (written by scripts/imagery/ingest.mjs). */
+const GENERATED = new Set<string>(generatedImages);
 
+/**
+ * Gallery per colourway, in a fixed order:
+ * 1 isolated product visual · 2 on model · 3 back · 4 detail · 5 lifestyle.
+ * Each file is labelled individually: AI-generated, or 3D render (the earlier
+ * procedural renders). Real photography can replace any file 1:1 — remove it
+ * from the manifest and it is shown without a label.
+ */
 function images(p: RawProduct, colorSlug: string, colorName: string): ProductImage[] {
   const base = `/images/products/${p.handle}/${colorSlug}`;
   const name = p.title.replace(/^MASAL\s+/, "");
-  const kind = p.collection === "denim" ? "jeans" : "matching set";
+  const make = (file: string, role: ProductImage["role"], what: string): ProductImage => {
+    const src = `${base}/${file}.webp`;
+    const ai = GENERATED.has(src);
+    return ai
+      ? { role, src, alt: `${name} in ${colorName}, ${what} (AI-generated image)`, width: AI_W, height: AI_H, generated: true }
+      : { role, src, alt: `${name} in ${colorName}, ${what} (3D render)`, width: RENDER_W, height: RENDER_H, rendered: true };
+  };
+  const hasModel = GENERATED.has(`${base}/model.webp`);
   return [
-    { role: "render-front", src: `${base}/front.webp`, alt: `${name} in ${colorName} — front view, 3D render of the ${kind}`, width: RENDER_W, height: RENDER_H, rendered: true },
-    { role: "render-angle", src: `${base}/angle.webp`, alt: `${name} in ${colorName} — three-quarter view, 3D render`, width: RENDER_W, height: RENDER_H, rendered: true },
-    { role: "render-back", src: `${base}/back.webp`, alt: `${name} in ${colorName} — back view, 3D render`, width: RENDER_W, height: RENDER_H, rendered: true },
-    { role: "detail", src: `${base}/detail.webp`, alt: `${name} in ${colorName} — close-up of fabric, stitching and hardware, 3D render`, width: RENDER_W, height: RENDER_H, rendered: true },
-    { role: "lifestyle", src: `${base}/still-life.webp`, alt: `${name} in ${colorName} folded on a travertine plinth in natural light, 3D render`, width: RENDER_W, height: RENDER_H, rendered: true },
+    make("front", "render-front", "front view"),
+    hasModel ? make("model", "model", "worn by a model") : make("angle", "render-angle", "three-quarter view"),
+    make("back", "render-back", "back view"),
+    make("detail", "detail", "close-up of fabric and stitching"),
+    make("still-life", "lifestyle", "lifestyle image"),
   ];
 }
 

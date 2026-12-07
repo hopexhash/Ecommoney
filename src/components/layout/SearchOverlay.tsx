@@ -33,7 +33,7 @@ export function SearchOverlay({ products }: { products: ProductSummary[] }) {
         role="dialog"
         aria-modal="true"
         aria-label="Search"
-        className={`absolute inset-x-0 top-0 bg-ivory transition-transform duration-700 ease-[var(--ease-drawer)] ${searchOpen ? "translate-y-0" : "-translate-y-full"}`}
+        className={`absolute inset-x-0 top-0 bg-white transition-transform duration-700 ease-[var(--ease-drawer)] ${searchOpen ? "translate-y-0" : "-translate-y-full"}`}
       >
         <div className="container-luxe py-6 md:py-10">
           <form
@@ -56,7 +56,7 @@ export function SearchOverlay({ products }: { products: ProductSummary[] }) {
               onChange={(e) => setQ(e.target.value)}
               placeholder="Search jeans, sets, colours…"
               autoComplete="off"
-              className="w-full bg-transparent font-serif text-[clamp(1.6rem,3.2vw,2.6rem)] font-light placeholder:text-taupe focus:outline-none"
+              className="w-full bg-transparent font-serif text-[clamp(1.6rem,3.2vw,2.6rem)] font-light placeholder:text-bronze focus:outline-none"
             />
             <button type="button" aria-label="Close search" className="p-2" onClick={() => setSearchOpen(false)}>
               <CloseIcon />

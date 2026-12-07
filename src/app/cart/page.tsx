@@ -6,7 +6,7 @@ export const metadata: Metadata = { title: "Your Bag", alternates: { canonical: 
 export default function CartPage() {
   return (
     <section className="container-luxe pt-page min-h-[70svh] pb-28 md:pb-40">
-      <h1 className="font-display mb-12 text-[clamp(2.6rem,5vw,4.4rem)]">Your bag</h1>
+      <h1 className="heading mb-12 text-[clamp(1.6rem,3vw,2.4rem)]">Your bag</h1>
       <CartPageView />
     </section>
   );

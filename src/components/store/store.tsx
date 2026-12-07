@@ -24,6 +24,8 @@ export interface BagLine {
 interface State {
   lines: BagLine[];
   country: string;
+  /** Optional display-currency override (checkout is always charged in EUR). */
+  currency?: string;
 }
 
 const KEY = "masal:store:v1";
@@ -38,7 +40,7 @@ function load() {
     const raw = localStorage.getItem(KEY);
     if (raw) {
       const parsed = JSON.parse(raw) as Partial<State>;
-      state = { lines: Array.isArray(parsed.lines) ? parsed.lines : [], country: parsed.country ?? "NL" };
+      state = { lines: Array.isArray(parsed.lines) ? parsed.lines : [], country: parsed.country ?? "NL", currency: typeof parsed.currency === "string" ? parsed.currency : undefined };
     } else {
       const cookie = document.cookie.match(/(?:^|; )masal_country=([A-Z]{2})/)?.[1];
       if (cookie) state = { ...state, country: cookie };
@@ -148,11 +150,18 @@ export function useBag() {
   return { lines: s.lines, count, subtotal, add, update, remove, clear };
 }
 
-export function useMarket(): { market: Market; setCountry: (code: string) => void } {
+export function useMarket(): { market: Market; setCountry: (code: string) => void; setCurrency: (currency: string | undefined) => void } {
   const s = useStoreState();
   const setCountry = useCallback((code: string) => {
     load();
-    set({ ...state, country: code });
+    // Choosing a country resets the currency to that country's default.
+    set({ ...state, country: code, currency: undefined });
   }, []);
-  return { market: marketFor(s.country), setCountry };
+  const setCurrency = useCallback((currency: string | undefined) => {
+    load();
+    set({ ...state, currency });
+  }, []);
+  const base = marketFor(s.country);
+  const market = useMemo(() => (s.currency && s.currency !== base.currency ? { ...base, currency: s.currency } : base), [base, s.currency]);
+  return { market, setCountry, setCurrency };
 }

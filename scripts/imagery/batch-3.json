@@ -1,0 +1,282 @@
+[
+ {
+  "id": "signature-essential-set/espresso/front",
+  "group": "signature-essential-set",
+  "prompt": "Photorealistic 3D product render of a matching two-piece set: a heavyweight brushed cotton-fleece full-zip hooded sweatshirt with a lined hood, flat drawcords, kangaroo pockets and ribbed cuffs and hem, with matching tapered fleece joggers with ribbed ankle cuffs and side pockets, both pieces in deep espresso brown, tonal drawcords, gunmetal zip. Front view on an invisible ghost mannequin, the top worn over the trousers as a complete outfit, full length, perfectly centred, isolated on a seamless warm cream background (#F1ECE3), soft diffused studio light, subtle natural contact shadow. Premium luxury menswear e-commerce packshot. No logos, no brand names, no text, no watermark.",
+  "width": 1600,
+  "height": 2000,
+  "out": "public/images/products/signature-essential-set/espresso/front.webp"
+ },
+ {
+  "id": "signature-essential-set/espresso/model",
+  "group": "signature-essential-set",
+  "prompt": "Editorial luxury menswear photograph of a tall male model in his early thirties with short dark-brown hair, light stubble and Mediterranean features wearing a matching two-piece set: a heavyweight brushed cotton-fleece full-zip hooded sweatshirt with a lined hood, flat drawcords, kangaroo pockets and ribbed cuffs and hem, with matching tapered fleece joggers with ribbed ankle cuffs and side pockets, both pieces in deep espresso brown, tonal drawcords, gunmetal zip, with white leather sneakers. Full-length, standing relaxed in a sunlit Mediterranean courtyard with warm limestone walls, arched doorways and travertine floor, soft natural late-morning light. Quiet luxury, old-money elegance, muted palette of cream, sand, taupe and dark brown, premium fashion campaign quality. No logos, no brand names, no text, no watermark.",
+  "width": 1600,
+  "height": 2000,
+  "out": "public/images/products/signature-essential-set/espresso/model.webp"
+ },
+ {
+  "id": "signature-essential-set/espresso/back",
+  "group": "signature-essential-set",
+  "prompt": "Photorealistic 3D product render of a matching two-piece set: a heavyweight brushed cotton-fleece full-zip hooded sweatshirt with a lined hood, flat drawcords, kangaroo pockets and ribbed cuffs and hem, with matching tapered fleece joggers with ribbed ankle cuffs and side pockets, both pieces in deep espresso brown, tonal drawcords, gunmetal zip. Back view on an invisible ghost mannequin, full length, perfectly centred, isolated on a seamless warm cream background (#F1ECE3), soft diffused studio light, subtle natural contact shadow. Premium luxury menswear e-commerce packshot. No logos, no brand names, no text, no watermark.",
+  "width": 1600,
+  "height": 2000,
+  "out": "public/images/products/signature-essential-set/espresso/back.webp"
+ },
+ {
+  "id": "signature-essential-set/espresso/detail",
+  "group": "signature-essential-set",
+  "prompt": "Macro close-up product photograph of a matching two-piece set: a heavyweight brushed cotton-fleece full-zip hooded sweatshirt with a lined hood, flat drawcords, kangaroo pockets and ribbed cuffs and hem, with matching tapered fleece joggers with ribbed ankle cuffs and side pockets, both pieces in deep espresso brown, tonal drawcords, gunmetal zip: fabric texture, ribbing, seams and trims in sharp detail, shallow depth of field, soft warm studio light, cream background tones. Luxury menswear detail shot. No logos, no brand names, no text, no watermark.",
+  "width": 1600,
+  "height": 2000,
+  "out": "public/images/products/signature-essential-set/espresso/detail.webp"
+ },
+ {
+  "id": "signature-essential-set/espresso/still-life",
+  "group": "signature-essential-set",
+  "prompt": "Lifestyle editorial photograph of a tall male model in his early thirties with short dark-brown hair, light stubble and Mediterranean features wearing a matching two-piece set: a heavyweight brushed cotton-fleece full-zip hooded sweatshirt with a lined hood, flat drawcords, kangaroo pockets and ribbed cuffs and hem, with matching tapered fleece joggers with ribbed ankle cuffs and side pockets, both pieces in deep espresso brown, tonal drawcords, gunmetal zip with white leather sneakers, seated at ease on a low stone wall on a Mediterranean terrace with potted olive trees, soft golden-hour light. Quiet luxury, relaxed elegance, premium fashion campaign. No logos, no brand names, no text, no watermark.",
+  "width": 1600,
+  "height": 2000,
+  "out": "public/images/products/signature-essential-set/espresso/still-life.webp"
+ },
+ {
+  "id": "signature-essential-set/oat/front",
+  "group": "signature-essential-set",
+  "prompt": "Photorealistic 3D product render of a matching two-piece set: a heavyweight brushed cotton-fleece full-zip hooded sweatshirt with a lined hood, flat drawcords, kangaroo pockets and ribbed cuffs and hem, with matching tapered fleece joggers with ribbed ankle cuffs and side pockets, both pieces in warm oatmeal beige, tonal drawcords, silver zip. Front view on an invisible ghost mannequin, the top worn over the trousers as a complete outfit, full length, perfectly centred, isolated on a seamless warm cream background (#F1ECE3), soft diffused studio light, subtle natural contact shadow. Premium luxury menswear e-commerce packshot. No logos, no brand names, no text, no watermark.",
+  "width": 1600,
+  "height": 2000,
+  "out": "public/images/products/signature-essential-set/oat/front.webp"
+ },
+ {
+  "id": "signature-essential-set/oat/model",
+  "group": "signature-essential-set",
+  "prompt": "Editorial luxury menswear photograph of a tall male model in his early thirties with short dark-brown hair, light stubble and Mediterranean features wearing a matching two-piece set: a heavyweight brushed cotton-fleece full-zip hooded sweatshirt with a lined hood, flat drawcords, kangaroo pockets and ribbed cuffs and hem, with matching tapered fleece joggers with ribbed ankle cuffs and side pockets, both pieces in warm oatmeal beige, tonal drawcords, silver zip, with white leather sneakers. Full-length, standing relaxed in a sunlit Mediterranean courtyard with warm limestone walls, arched doorways and travertine floor, soft natural late-morning light. Quiet luxury, old-money elegance, muted palette of cream, sand, taupe and dark brown, premium fashion campaign quality. No logos, no brand names, no text, no watermark.",
+  "width": 1600,
+  "height": 2000,
+  "out": "public/images/products/signature-essential-set/oat/model.webp"
+ },
+ {
+  "id": "signature-essential-set/oat/back",
+  "group": "signature-essential-set",
+  "prompt": "Photorealistic 3D product render of a matching two-piece set: a heavyweight brushed cotton-fleece full-zip hooded sweatshirt with a lined hood, flat drawcords, kangaroo pockets and ribbed cuffs and hem, with matching tapered fleece joggers with ribbed ankle cuffs and side pockets, both pieces in warm oatmeal beige, tonal drawcords, silver zip. Back view on an invisible ghost mannequin, full length, perfectly centred, isolated on a seamless warm cream background (#F1ECE3), soft diffused studio light, subtle natural contact shadow. Premium luxury menswear e-commerce packshot. No logos, no brand names, no text, no watermark.",
+  "width": 1600,
+  "height": 2000,
+  "out": "public/images/products/signature-essential-set/oat/back.webp"
+ },
+ {
+  "id": "signature-essential-set/oat/detail",
+  "group": "signature-essential-set",
+  "prompt": "Macro close-up product photograph of a matching two-piece set: a heavyweight brushed cotton-fleece full-zip hooded sweatshirt with a lined hood, flat drawcords, kangaroo pockets and ribbed cuffs and hem, with matching tapered fleece joggers with ribbed ankle cuffs and side pockets, both pieces in warm oatmeal beige, tonal drawcords, silver zip: fabric texture, ribbing, seams and trims in sharp detail, shallow depth of field, soft warm studio light, cream background tones. Luxury menswear detail shot. No logos, no brand names, no text, no watermark.",
+  "width": 1600,
+  "height": 2000,
+  "out": "public/images/products/signature-essential-set/oat/detail.webp"
+ },
+ {
+  "id": "signature-essential-set/oat/still-life",
+  "group": "signature-essential-set",
+  "prompt": "Lifestyle editorial photograph of a tall male model in his early thirties with short dark-brown hair, light stubble and Mediterranean features wearing a matching two-piece set: a heavyweight brushed cotton-fleece full-zip hooded sweatshirt with a lined hood, flat drawcords, kangaroo pockets and ribbed cuffs and hem, with matching tapered fleece joggers with ribbed ankle cuffs and side pockets, both pieces in warm oatmeal beige, tonal drawcords, silver zip with white leather sneakers, seated at ease on a low stone wall on a Mediterranean terrace with potted olive trees, soft golden-hour light. Quiet luxury, relaxed elegance, premium fashion campaign. No logos, no brand names, no text, no watermark.",
+  "width": 1600,
+  "height": 2000,
+  "out": "public/images/products/signature-essential-set/oat/still-life.webp"
+ },
+ {
+  "id": "signature-essential-set/charcoal/front",
+  "group": "signature-essential-set",
+  "prompt": "Photorealistic 3D product render of a matching two-piece set: a heavyweight brushed cotton-fleece full-zip hooded sweatshirt with a lined hood, flat drawcords, kangaroo pockets and ribbed cuffs and hem, with matching tapered fleece joggers with ribbed ankle cuffs and side pockets, both pieces in charcoal grey, tonal drawcords, gunmetal zip. Front view on an invisible ghost mannequin, the top worn over the trousers as a complete outfit, full length, perfectly centred, isolated on a seamless warm cream background (#F1ECE3), soft diffused studio light, subtle natural contact shadow. Premium luxury menswear e-commerce packshot. No logos, no brand names, no text, no watermark.",
+  "width": 1600,
+  "height": 2000,
+  "out": "public/images/products/signature-essential-set/charcoal/front.webp"
+ },
+ {
+  "id": "signature-essential-set/charcoal/model",
+  "group": "signature-essential-set",
+  "prompt": "Editorial luxury menswear photograph of a tall male model in his early thirties with short dark-brown hair, light stubble and Mediterranean features wearing a matching two-piece set: a heavyweight brushed cotton-fleece full-zip hooded sweatshirt with a lined hood, flat drawcords, kangaroo pockets and ribbed cuffs and hem, with matching tapered fleece joggers with ribbed ankle cuffs and side pockets, both pieces in charcoal grey, tonal drawcords, gunmetal zip, with white leather sneakers. Full-length, standing relaxed in a sunlit Mediterranean courtyard with warm limestone walls, arched doorways and travertine floor, soft natural late-morning light. Quiet luxury, old-money elegance, muted palette of cream, sand, taupe and dark brown, premium fashion campaign quality. No logos, no brand names, no text, no watermark.",
+  "width": 1600,
+  "height": 2000,
+  "out": "public/images/products/signature-essential-set/charcoal/model.webp"
+ },
+ {
+  "id": "signature-essential-set/charcoal/back",
+  "group": "signature-essential-set",
+  "prompt": "Photorealistic 3D product render of a matching two-piece set: a heavyweight brushed cotton-fleece full-zip hooded sweatshirt with a lined hood, flat drawcords, kangaroo pockets and ribbed cuffs and hem, with matching tapered fleece joggers with ribbed ankle cuffs and side pockets, both pieces in charcoal grey, tonal drawcords, gunmetal zip. Back view on an invisible ghost mannequin, full length, perfectly centred, isolated on a seamless warm cream background (#F1ECE3), soft diffused studio light, subtle natural contact shadow. Premium luxury menswear e-commerce packshot. No logos, no brand names, no text, no watermark.",
+  "width": 1600,
+  "height": 2000,
+  "out": "public/images/products/signature-essential-set/charcoal/back.webp"
+ },
+ {
+  "id": "signature-essential-set/charcoal/detail",
+  "group": "signature-essential-set",
+  "prompt": "Macro close-up product photograph of a matching two-piece set: a heavyweight brushed cotton-fleece full-zip hooded sweatshirt with a lined hood, flat drawcords, kangaroo pockets and ribbed cuffs and hem, with matching tapered fleece joggers with ribbed ankle cuffs and side pockets, both pieces in charcoal grey, tonal drawcords, gunmetal zip: fabric texture, ribbing, seams and trims in sharp detail, shallow depth of field, soft warm studio light, cream background tones. Luxury menswear detail shot. No logos, no brand names, no text, no watermark.",
+  "width": 1600,
+  "height": 2000,
+  "out": "public/images/products/signature-essential-set/charcoal/detail.webp"
+ },
+ {
+  "id": "signature-essential-set/charcoal/still-life",
+  "group": "signature-essential-set",
+  "prompt": "Lifestyle editorial photograph of a tall male model in his early thirties with short dark-brown hair, light stubble and Mediterranean features wearing a matching two-piece set: a heavyweight brushed cotton-fleece full-zip hooded sweatshirt with a lined hood, flat drawcords, kangaroo pockets and ribbed cuffs and hem, with matching tapered fleece joggers with ribbed ankle cuffs and side pockets, both pieces in charcoal grey, tonal drawcords, gunmetal zip with white leather sneakers, seated at ease on a low stone wall on a Mediterranean terrace with potted olive trees, soft golden-hour light. Quiet luxury, relaxed elegance, premium fashion campaign. No logos, no brand names, no text, no watermark.",
+  "width": 1600,
+  "height": 2000,
+  "out": "public/images/products/signature-essential-set/charcoal/still-life.webp"
+ },
+ {
+  "id": "heritage-knit-set/cream/front",
+  "group": "heritage-knit-set",
+  "prompt": "Photorealistic 3D product render of a matching two-piece set: a fine-gauge cotton-merino knit long-sleeve polo with a three-button placket and ribbed collar, cuffs and hem, with matching straight-leg fine-knit trousers with an elasticated waist, both pieces in warm cream, light horn buttons. Front view on an invisible ghost mannequin, the top worn over the trousers as a complete outfit, full length, perfectly centred, isolated on a seamless warm cream background (#F1ECE3), soft diffused studio light, subtle natural contact shadow. Premium luxury menswear e-commerce packshot. No logos, no brand names, no text, no watermark.",
+  "width": 1600,
+  "height": 2000,
+  "out": "public/images/products/heritage-knit-set/cream/front.webp"
+ },
+ {
+  "id": "heritage-knit-set/cream/model",
+  "group": "heritage-knit-set",
+  "prompt": "Editorial luxury menswear photograph of a tall male model in his early thirties with short dark-brown hair, light stubble and Mediterranean features wearing a matching two-piece set: a fine-gauge cotton-merino knit long-sleeve polo with a three-button placket and ribbed collar, cuffs and hem, with matching straight-leg fine-knit trousers with an elasticated waist, both pieces in warm cream, light horn buttons, with brown suede loafers. Full-length, standing relaxed in a sunlit Mediterranean courtyard with warm limestone walls, arched doorways and travertine floor, soft natural late-morning light. Quiet luxury, old-money elegance, muted palette of cream, sand, taupe and dark brown, premium fashion campaign quality. No logos, no brand names, no text, no watermark.",
+  "width": 1600,
+  "height": 2000,
+  "out": "public/images/products/heritage-knit-set/cream/model.webp"
+ },
+ {
+  "id": "heritage-knit-set/cream/back",
+  "group": "heritage-knit-set",
+  "prompt": "Photorealistic 3D product render of a matching two-piece set: a fine-gauge cotton-merino knit long-sleeve polo with a three-button placket and ribbed collar, cuffs and hem, with matching straight-leg fine-knit trousers with an elasticated waist, both pieces in warm cream, light horn buttons. Back view on an invisible ghost mannequin, full length, perfectly centred, isolated on a seamless warm cream background (#F1ECE3), soft diffused studio light, subtle natural contact shadow. Premium luxury menswear e-commerce packshot. No logos, no brand names, no text, no watermark.",
+  "width": 1600,
+  "height": 2000,
+  "out": "public/images/products/heritage-knit-set/cream/back.webp"
+ },
+ {
+  "id": "heritage-knit-set/cream/detail",
+  "group": "heritage-knit-set",
+  "prompt": "Macro close-up product photograph of a matching two-piece set: a fine-gauge cotton-merino knit long-sleeve polo with a three-button placket and ribbed collar, cuffs and hem, with matching straight-leg fine-knit trousers with an elasticated waist, both pieces in warm cream, light horn buttons: fabric texture, ribbing, seams and trims in sharp detail, shallow depth of field, soft warm studio light, cream background tones. Luxury menswear detail shot. No logos, no brand names, no text, no watermark.",
+  "width": 1600,
+  "height": 2000,
+  "out": "public/images/products/heritage-knit-set/cream/detail.webp"
+ },
+ {
+  "id": "heritage-knit-set/cream/still-life",
+  "group": "heritage-knit-set",
+  "prompt": "Lifestyle editorial photograph of a tall male model in his early thirties with short dark-brown hair, light stubble and Mediterranean features wearing a matching two-piece set: a fine-gauge cotton-merino knit long-sleeve polo with a three-button placket and ribbed collar, cuffs and hem, with matching straight-leg fine-knit trousers with an elasticated waist, both pieces in warm cream, light horn buttons with brown suede loafers, seated at ease on a low stone wall on a Mediterranean terrace with potted olive trees, soft golden-hour light. Quiet luxury, relaxed elegance, premium fashion campaign. No logos, no brand names, no text, no watermark.",
+  "width": 1600,
+  "height": 2000,
+  "out": "public/images/products/heritage-knit-set/cream/still-life.webp"
+ },
+ {
+  "id": "heritage-knit-set/taupe/front",
+  "group": "heritage-knit-set",
+  "prompt": "Photorealistic 3D product render of a matching two-piece set: a fine-gauge cotton-merino knit long-sleeve polo with a three-button placket and ribbed collar, cuffs and hem, with matching straight-leg fine-knit trousers with an elasticated waist, both pieces in soft taupe, horn buttons. Front view on an invisible ghost mannequin, the top worn over the trousers as a complete outfit, full length, perfectly centred, isolated on a seamless warm cream background (#F1ECE3), soft diffused studio light, subtle natural contact shadow. Premium luxury menswear e-commerce packshot. No logos, no brand names, no text, no watermark.",
+  "width": 1600,
+  "height": 2000,
+  "out": "public/images/products/heritage-knit-set/taupe/front.webp"
+ },
+ {
+  "id": "heritage-knit-set/taupe/model",
+  "group": "heritage-knit-set",
+  "prompt": "Editorial luxury menswear photograph of a tall male model in his early thirties with short dark-brown hair, light stubble and Mediterranean features wearing a matching two-piece set: a fine-gauge cotton-merino knit long-sleeve polo with a three-button placket and ribbed collar, cuffs and hem, with matching straight-leg fine-knit trousers with an elasticated waist, both pieces in soft taupe, horn buttons, with brown suede loafers. Full-length, standing relaxed in a sunlit Mediterranean courtyard with warm limestone walls, arched doorways and travertine floor, soft natural late-morning light. Quiet luxury, old-money elegance, muted palette of cream, sand, taupe and dark brown, premium fashion campaign quality. No logos, no brand names, no text, no watermark.",
+  "width": 1600,
+  "height": 2000,
+  "out": "public/images/products/heritage-knit-set/taupe/model.webp"
+ },
+ {
+  "id": "heritage-knit-set/taupe/back",
+  "group": "heritage-knit-set",
+  "prompt": "Photorealistic 3D product render of a matching two-piece set: a fine-gauge cotton-merino knit long-sleeve polo with a three-button placket and ribbed collar, cuffs and hem, with matching straight-leg fine-knit trousers with an elasticated waist, both pieces in soft taupe, horn buttons. Back view on an invisible ghost mannequin, full length, perfectly centred, isolated on a seamless warm cream background (#F1ECE3), soft diffused studio light, subtle natural contact shadow. Premium luxury menswear e-commerce packshot. No logos, no brand names, no text, no watermark.",
+  "width": 1600,
+  "height": 2000,
+  "out": "public/images/products/heritage-knit-set/taupe/back.webp"
+ },
+ {
+  "id": "heritage-knit-set/taupe/detail",
+  "group": "heritage-knit-set",
+  "prompt": "Macro close-up product photograph of a matching two-piece set: a fine-gauge cotton-merino knit long-sleeve polo with a three-button placket and ribbed collar, cuffs and hem, with matching straight-leg fine-knit trousers with an elasticated waist, both pieces in soft taupe, horn buttons: fabric texture, ribbing, seams and trims in sharp detail, shallow depth of field, soft warm studio light, cream background tones. Luxury menswear detail shot. No logos, no brand names, no text, no watermark.",
+  "width": 1600,
+  "height": 2000,
+  "out": "public/images/products/heritage-knit-set/taupe/detail.webp"
+ },
+ {
+  "id": "heritage-knit-set/taupe/still-life",
+  "group": "heritage-knit-set",
+  "prompt": "Lifestyle editorial photograph of a tall male model in his early thirties with short dark-brown hair, light stubble and Mediterranean features wearing a matching two-piece set: a fine-gauge cotton-merino knit long-sleeve polo with a three-button placket and ribbed collar, cuffs and hem, with matching straight-leg fine-knit trousers with an elasticated waist, both pieces in soft taupe, horn buttons with brown suede loafers, seated at ease on a low stone wall on a Mediterranean terrace with potted olive trees, soft golden-hour light. Quiet luxury, relaxed elegance, premium fashion campaign. No logos, no brand names, no text, no watermark.",
+  "width": 1600,
+  "height": 2000,
+  "out": "public/images/products/heritage-knit-set/taupe/still-life.webp"
+ },
+ {
+  "id": "relaxed-luxury-set/stone/front",
+  "group": "relaxed-luxury-set",
+  "prompt": "Photorealistic 3D product render of a matching two-piece set: a cotton-fleece crew-neck sweatshirt with ribbed neckline, cuffs and hem, with matching wide straight-leg sweatpants with open hems and a drawstring waist, both pieces in light warm stone grey-beige. Front view on an invisible ghost mannequin, the top worn over the trousers as a complete outfit, full length, perfectly centred, isolated on a seamless warm cream background (#F1ECE3), soft diffused studio light, subtle natural contact shadow. Premium luxury menswear e-commerce packshot. No logos, no brand names, no text, no watermark.",
+  "width": 1600,
+  "height": 2000,
+  "out": "public/images/products/relaxed-luxury-set/stone/front.webp"
+ },
+ {
+  "id": "relaxed-luxury-set/stone/model",
+  "group": "relaxed-luxury-set",
+  "prompt": "Editorial luxury menswear photograph of a tall male model in his early thirties with short dark-brown hair, light stubble and Mediterranean features wearing a matching two-piece set: a cotton-fleece crew-neck sweatshirt with ribbed neckline, cuffs and hem, with matching wide straight-leg sweatpants with open hems and a drawstring waist, both pieces in light warm stone grey-beige, with white leather sneakers. Full-length, standing relaxed in a sunlit Mediterranean courtyard with warm limestone walls, arched doorways and travertine floor, soft natural late-morning light. Quiet luxury, old-money elegance, muted palette of cream, sand, taupe and dark brown, premium fashion campaign quality. No logos, no brand names, no text, no watermark.",
+  "width": 1600,
+  "height": 2000,
+  "out": "public/images/products/relaxed-luxury-set/stone/model.webp"
+ },
+ {
+  "id": "relaxed-luxury-set/stone/back",
+  "group": "relaxed-luxury-set",
+  "prompt": "Photorealistic 3D product render of a matching two-piece set: a cotton-fleece crew-neck sweatshirt with ribbed neckline, cuffs and hem, with matching wide straight-leg sweatpants with open hems and a drawstring waist, both pieces in light warm stone grey-beige. Back view on an invisible ghost mannequin, full length, perfectly centred, isolated on a seamless warm cream background (#F1ECE3), soft diffused studio light, subtle natural contact shadow. Premium luxury menswear e-commerce packshot. No logos, no brand names, no text, no watermark.",
+  "width": 1600,
+  "height": 2000,
+  "out": "public/images/products/relaxed-luxury-set/stone/back.webp"
+ },
+ {
+  "id": "relaxed-luxury-set/stone/detail",
+  "group": "relaxed-luxury-set",
+  "prompt": "Macro close-up product photograph of a matching two-piece set: a cotton-fleece crew-neck sweatshirt with ribbed neckline, cuffs and hem, with matching wide straight-leg sweatpants with open hems and a drawstring waist, both pieces in light warm stone grey-beige: fabric texture, ribbing, seams and trims in sharp detail, shallow depth of field, soft warm studio light, cream background tones. Luxury menswear detail shot. No logos, no brand names, no text, no watermark.",
+  "width": 1600,
+  "height": 2000,
+  "out": "public/images/products/relaxed-luxury-set/stone/detail.webp"
+ },
+ {
+  "id": "relaxed-luxury-set/stone/still-life",
+  "group": "relaxed-luxury-set",
+  "prompt": "Lifestyle editorial photograph of a tall male model in his early thirties with short dark-brown hair, light stubble and Mediterranean features wearing a matching two-piece set: a cotton-fleece crew-neck sweatshirt with ribbed neckline, cuffs and hem, with matching wide straight-leg sweatpants with open hems and a drawstring waist, both pieces in light warm stone grey-beige with white leather sneakers, seated at ease on a low stone wall on a Mediterranean terrace with potted olive trees, soft golden-hour light. Quiet luxury, relaxed elegance, premium fashion campaign. No logos, no brand names, no text, no watermark.",
+  "width": 1600,
+  "height": 2000,
+  "out": "public/images/products/relaxed-luxury-set/stone/still-life.webp"
+ },
+ {
+  "id": "relaxed-luxury-set/soft-black/front",
+  "group": "relaxed-luxury-set",
+  "prompt": "Photorealistic 3D product render of a matching two-piece set: a cotton-fleece crew-neck sweatshirt with ribbed neckline, cuffs and hem, with matching wide straight-leg sweatpants with open hems and a drawstring waist, both pieces in soft black. Front view on an invisible ghost mannequin, the top worn over the trousers as a complete outfit, full length, perfectly centred, isolated on a seamless warm cream background (#F1ECE3), soft diffused studio light, subtle natural contact shadow. Premium luxury menswear e-commerce packshot. No logos, no brand names, no text, no watermark.",
+  "width": 1600,
+  "height": 2000,
+  "out": "public/images/products/relaxed-luxury-set/soft-black/front.webp"
+ },
+ {
+  "id": "relaxed-luxury-set/soft-black/model",
+  "group": "relaxed-luxury-set",
+  "prompt": "Editorial luxury menswear photograph of a tall male model in his early thirties with short dark-brown hair, light stubble and Mediterranean features wearing a matching two-piece set: a cotton-fleece crew-neck sweatshirt with ribbed neckline, cuffs and hem, with matching wide straight-leg sweatpants with open hems and a drawstring waist, both pieces in soft black, with white leather sneakers. Full-length, standing relaxed in a sunlit Mediterranean courtyard with warm limestone walls, arched doorways and travertine floor, soft natural late-morning light. Quiet luxury, old-money elegance, muted palette of cream, sand, taupe and dark brown, premium fashion campaign quality. No logos, no brand names, no text, no watermark.",
+  "width": 1600,
+  "height": 2000,
+  "out": "public/images/products/relaxed-luxury-set/soft-black/model.webp"
+ },
+ {
+  "id": "relaxed-luxury-set/soft-black/back",
+  "group": "relaxed-luxury-set",
+  "prompt": "Photorealistic 3D product render of a matching two-piece set: a cotton-fleece crew-neck sweatshirt with ribbed neckline, cuffs and hem, with matching wide straight-leg sweatpants with open hems and a drawstring waist, both pieces in soft black. Back view on an invisible ghost mannequin, full length, perfectly centred, isolated on a seamless warm cream background (#F1ECE3), soft diffused studio light, subtle natural contact shadow. Premium luxury menswear e-commerce packshot. No logos, no brand names, no text, no watermark.",
+  "width": 1600,
+  "height": 2000,
+  "out": "public/images/products/relaxed-luxury-set/soft-black/back.webp"
+ },
+ {
+  "id": "relaxed-luxury-set/soft-black/detail",
+  "group": "relaxed-luxury-set",
+  "prompt": "Macro close-up product photograph of a matching two-piece set: a cotton-fleece crew-neck sweatshirt with ribbed neckline, cuffs and hem, with matching wide straight-leg sweatpants with open hems and a drawstring waist, both pieces in soft black: fabric texture, ribbing, seams and trims in sharp detail, shallow depth of field, soft warm studio light, cream background tones. Luxury menswear detail shot. No logos, no brand names, no text, no watermark.",
+  "width": 1600,
+  "height": 2000,
+  "out": "public/images/products/relaxed-luxury-set/soft-black/detail.webp"
+ },
+ {
+  "id": "relaxed-luxury-set/soft-black/still-life",
+  "group": "relaxed-luxury-set",
+  "prompt": "Lifestyle editorial photograph of a tall male model in his early thirties with short dark-brown hair, light stubble and Mediterranean features wearing a matching two-piece set: a cotton-fleece crew-neck sweatshirt with ribbed neckline, cuffs and hem, with matching wide straight-leg sweatpants with open hems and a drawstring waist, both pieces in soft black with white leather sneakers, seated at ease on a low stone wall on a Mediterranean terrace with potted olive trees, soft golden-hour light. Quiet luxury, relaxed elegance, premium fashion campaign. No logos, no brand names, no text, no watermark.",
+  "width": 1600,
+  "height": 2000,
+  "out": "public/images/products/relaxed-luxury-set/soft-black/still-life.webp"
+ }
+]

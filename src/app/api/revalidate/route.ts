@@ -23,5 +23,6 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Invalid signature" }, { status: 401 });
   }
   revalidateTag("products", "max");
+  revalidateTag("settings", "max");
   return NextResponse.json({ revalidated: true });
 }

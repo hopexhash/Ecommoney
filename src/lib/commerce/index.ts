@@ -40,6 +40,7 @@ export async function getCollection(handle: string): Promise<Collection | undefi
 }
 
 export function inCollection(p: Product, c: Collection) {
+  if (c.rule.handles && !c.rule.handles.includes(p.handle)) return false;
   if (c.rule.collection && p.collection !== c.rule.collection) return false;
   if (c.rule.isNew && !p.isNew) return false;
   return true;
@@ -49,7 +50,9 @@ export async function getCollectionProducts(handle: string): Promise<Product[]> 
   const c = await getCollection(handle);
   if (!c) return [];
   const all = await getProducts();
-  return all.filter((p) => inCollection(p, c)).sort((a, b) => a.featuredRank - b.featuredRank || (a.collection < b.collection ? -1 : 1));
+  const list = all.filter((p) => inCollection(p, c));
+  if (c.rule.handles) return list.sort((a, b) => c.rule.handles!.indexOf(a.handle) - c.rule.handles!.indexOf(b.handle));
+  return list.sort((a, b) => a.featuredRank - b.featuredRank || (a.collection < b.collection ? -1 : 1));
 }
 
 export async function getRelated(product: Product, limit = 4): Promise<{ look: Product[]; similar: Product[] }> {

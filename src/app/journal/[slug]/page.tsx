@@ -60,7 +60,7 @@ async function Article({ params }: { params: PageProps<"/journal/[slug]">["param
       <header className="container-luxe max-w-4xl text-center">
         <Breadcrumbs className="mb-10 flex justify-center" items={[{ name: "Home", path: "/" }, { name: "Journal", path: "/journal" }, { name: a.title, path: `/journal/${a.slug}` }]} />
         <p className="eyebrow text-muted">{a.category} · {a.readingTime} min read</p>
-        <h1 className="font-display mt-5 text-[clamp(2.6rem,5.4vw,5rem)] leading-[1.02]">{a.title}</h1>
+        <h1 className="heading mt-5 text-[clamp(1.6rem,3.2vw,2.6rem)]">{a.title}</h1>
         <p className="mx-auto mt-6 max-w-2xl text-[16px] leading-relaxed text-muted">{a.excerpt}</p>
         <p className="mt-6 text-[12px] text-muted"><time dateTime={a.date}>{fmt(a.date)}</time></p>
       </header>
@@ -95,7 +95,7 @@ async function Article({ params }: { params: PageProps<"/journal/[slug]">["param
       </div>
       {more.length > 0 && (
         <aside className="container-luxe mt-24 border-t border-line pt-16" aria-labelledby="more-journal">
-          <h2 id="more-journal" className="font-display mb-10 text-[2.2rem]">More from the journal</h2>
+          <h2 id="more-journal" className="heading mb-10 text-[1.4rem]">More from the journal</h2>
           <ul className="grid gap-10 md:grid-cols-2">
             {more.map((m) => (
               <li key={m.slug}>

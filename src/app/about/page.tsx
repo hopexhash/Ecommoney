@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Reveal } from "@/components/ui/Reveal";
+import { campaignImage } from "@/lib/campaign";
 
 export const metadata: Metadata = {
   title: "Our Story",
@@ -18,14 +19,16 @@ const PRINCIPLES = [
 ];
 
 export default function AboutPage() {
+  const hero = campaignImage("brandStory");
+  const detail = campaignImage("tileDenim");
   return (
     <>
-      <section className="relative flex h-[88svh] min-h-[560px] items-end overflow-hidden bg-espresso text-ivory" aria-labelledby="about-title">
-        <Image src="/images/campaign/about-hero.webp" alt="A MASAL knit set on a hanger in an arched plaster niche beside folded denim, 3D render" fill preload sizes="100vw" className="hero-drift object-cover" />
+      <section className="relative mt-[calc(var(--announce-h)+var(--header-h))] flex h-[calc(88svh-var(--header-h))] min-h-[520px] items-end overflow-hidden bg-espresso text-ivory" aria-labelledby="about-title">
+        <Image src={hero.src} alt={hero.alt} fill preload sizes="100vw" className="hero-drift object-cover" />
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(21,21,21,0.35)_0%,rgba(21,21,21,0)_40%,rgba(21,21,21,0.6)_100%)]" />
         <div className="container-luxe relative pb-16 md:pb-24">
           <p className="eyebrow rise mb-5 text-ivory/80">Our story</p>
-          <h1 id="about-title" className="font-display rise max-w-4xl text-[clamp(2.8rem,6.6vw,6.8rem)] leading-[0.98]" style={{ animationDelay: "120ms" }}>
+          <h1 id="about-title" className="heading rise max-w-4xl text-[clamp(2rem,4.6vw,4.4rem)]" style={{ animationDelay: "120ms" }}>
             More than clothing. A way of life.
           </h1>
         </div>
@@ -45,7 +48,7 @@ export default function AboutPage() {
 
       <section className="bg-cream py-24 md:py-36" aria-labelledby="principles">
         <div className="container-luxe">
-          <h2 id="principles" className="font-display mb-16 text-[clamp(2.2rem,4vw,3.6rem)]">What we stand for</h2>
+          <h2 id="principles" className="heading mb-16 text-[clamp(1.4rem,2.4vw,2rem)]">What we stand for</h2>
           <ul className="grid gap-12 sm:grid-cols-2 lg:grid-cols-4">
             {PRINCIPLES.map((p) => (
               <li key={p.n} className="border-t border-line-strong pt-6">
@@ -60,11 +63,11 @@ export default function AboutPage() {
 
       <section className="container-luxe grid items-center gap-12 py-24 md:grid-cols-12 md:py-40">
         <Reveal variant="image" className="relative aspect-[4/5] md:col-span-6">
-          <Image src="/images/campaign/about-detail.webp" alt="Folded MASAL denim and a hanging set in warm sunlight, 3D render" fill sizes="(min-width:768px) 50vw, 100vw" className="object-cover" />
+          <Image src={detail.src} alt={detail.alt} fill sizes="(min-width:768px) 50vw, 100vw" className="object-cover" />
         </Reveal>
         <Reveal className="md:col-span-5 md:col-start-8">
           <p className="eyebrow text-muted">The collection</p>
-          <h2 className="font-display mt-6 text-[clamp(2.2rem,4vw,3.4rem)] leading-[1.05]">Denim and sets, refined.</h2>
+          <h2 className="heading mt-6 text-[clamp(1.4rem,2.4vw,2rem)]">Denim and sets, refined.</h2>
           <p className="mt-6 text-[15.5px] leading-[1.9] text-muted">Six cuts of jeans, from an essential straight leg to a tailored trouser-like fit, and six matching sets for days that ask for ease without compromise.</p>
           <div className="mt-10 flex flex-wrap gap-3">
             <Link href="/collections/denim" className="btn btn-primary">Shop jeans</Link>

@@ -1,0 +1,242 @@
+[
+ {
+  "id": "everyday-premium-set/heather-grey/front",
+  "group": "everyday-premium-set",
+  "prompt": "Photorealistic 3D product render of a matching two-piece set: a cotton loopback-jersey pullover hoodie with kangaroo pocket and flat drawcords, with matching joggers with ribbed ankle cuffs, both pieces in heather grey melange. Front view on an invisible ghost mannequin, the top worn over the trousers as a complete outfit, full length, perfectly centred, isolated on a seamless warm cream background (#F1ECE3), soft diffused studio light, subtle natural contact shadow. Premium luxury menswear e-commerce packshot. No logos, no brand names, no text, no watermark.",
+  "width": 1600,
+  "height": 2000,
+  "out": "public/images/products/everyday-premium-set/heather-grey/front.webp"
+ },
+ {
+  "id": "everyday-premium-set/heather-grey/model",
+  "group": "everyday-premium-set",
+  "prompt": "Editorial luxury menswear photograph of a tall male model in his early thirties with short dark-brown hair, light stubble and Mediterranean features wearing a matching two-piece set: a cotton loopback-jersey pullover hoodie with kangaroo pocket and flat drawcords, with matching joggers with ribbed ankle cuffs, both pieces in heather grey melange, with clean white leather sneakers. Full-length, standing relaxed in a sunlit Mediterranean courtyard with warm limestone walls, arched doorways and travertine floor, soft natural late-morning light. Quiet luxury, old-money elegance, muted palette of cream, sand, taupe and dark brown, premium fashion campaign quality. No logos, no brand names, no text, no watermark.",
+  "width": 1600,
+  "height": 2000,
+  "out": "public/images/products/everyday-premium-set/heather-grey/model.webp"
+ },
+ {
+  "id": "everyday-premium-set/heather-grey/back",
+  "group": "everyday-premium-set",
+  "prompt": "Photorealistic 3D product render of a matching two-piece set: a cotton loopback-jersey pullover hoodie with kangaroo pocket and flat drawcords, with matching joggers with ribbed ankle cuffs, both pieces in heather grey melange. Back view on an invisible ghost mannequin, full length, perfectly centred, isolated on a seamless warm cream background (#F1ECE3), soft diffused studio light, subtle natural contact shadow. Premium luxury menswear e-commerce packshot. No logos, no brand names, no text, no watermark.",
+  "width": 1600,
+  "height": 2000,
+  "out": "public/images/products/everyday-premium-set/heather-grey/back.webp"
+ },
+ {
+  "id": "everyday-premium-set/heather-grey/detail",
+  "group": "everyday-premium-set",
+  "prompt": "Macro close-up product photograph of a matching two-piece set: a cotton loopback-jersey pullover hoodie with kangaroo pocket and flat drawcords, with matching joggers with ribbed ankle cuffs, both pieces in heather grey melange: fabric texture, ribbing, seams and trims in sharp detail, shallow depth of field, soft warm studio light, cream background tones. Luxury menswear detail shot. No logos, no brand names, no text, no watermark.",
+  "width": 1600,
+  "height": 2000,
+  "out": "public/images/products/everyday-premium-set/heather-grey/detail.webp"
+ },
+ {
+  "id": "everyday-premium-set/heather-grey/still-life",
+  "group": "everyday-premium-set",
+  "prompt": "Lifestyle editorial photograph of a tall male model in his early thirties with short dark-brown hair, light stubble and Mediterranean features wearing a matching two-piece set: a cotton loopback-jersey pullover hoodie with kangaroo pocket and flat drawcords, with matching joggers with ribbed ankle cuffs, both pieces in heather grey melange with clean white leather sneakers, seated at ease on a low stone wall on a Mediterranean terrace with potted olive trees, soft golden-hour light. Quiet luxury, relaxed elegance, premium fashion campaign. No logos, no brand names, no text, no watermark.",
+  "width": 1600,
+  "height": 2000,
+  "out": "public/images/products/everyday-premium-set/heather-grey/still-life.webp"
+ },
+ {
+  "id": "everyday-premium-set/midnight/front",
+  "group": "everyday-premium-set",
+  "prompt": "Photorealistic 3D product render of a matching two-piece set: a cotton loopback-jersey pullover hoodie with kangaroo pocket and flat drawcords, with matching joggers with ribbed ankle cuffs, both pieces in midnight navy. Front view on an invisible ghost mannequin, the top worn over the trousers as a complete outfit, full length, perfectly centred, isolated on a seamless warm cream background (#F1ECE3), soft diffused studio light, subtle natural contact shadow. Premium luxury menswear e-commerce packshot. No logos, no brand names, no text, no watermark.",
+  "width": 1600,
+  "height": 2000,
+  "out": "public/images/products/everyday-premium-set/midnight/front.webp"
+ },
+ {
+  "id": "everyday-premium-set/midnight/model",
+  "group": "everyday-premium-set",
+  "prompt": "Editorial luxury menswear photograph of a tall male model in his early thirties with short dark-brown hair, light stubble and Mediterranean features wearing a matching two-piece set: a cotton loopback-jersey pullover hoodie with kangaroo pocket and flat drawcords, with matching joggers with ribbed ankle cuffs, both pieces in midnight navy, with clean white leather sneakers. Full-length, standing relaxed in a sunlit Mediterranean courtyard with warm limestone walls, arched doorways and travertine floor, soft natural late-morning light. Quiet luxury, old-money elegance, muted palette of cream, sand, taupe and dark brown, premium fashion campaign quality. No logos, no brand names, no text, no watermark.",
+  "width": 1600,
+  "height": 2000,
+  "out": "public/images/products/everyday-premium-set/midnight/model.webp"
+ },
+ {
+  "id": "everyday-premium-set/midnight/back",
+  "group": "everyday-premium-set",
+  "prompt": "Photorealistic 3D product render of a matching two-piece set: a cotton loopback-jersey pullover hoodie with kangaroo pocket and flat drawcords, with matching joggers with ribbed ankle cuffs, both pieces in midnight navy. Back view on an invisible ghost mannequin, full length, perfectly centred, isolated on a seamless warm cream background (#F1ECE3), soft diffused studio light, subtle natural contact shadow. Premium luxury menswear e-commerce packshot. No logos, no brand names, no text, no watermark.",
+  "width": 1600,
+  "height": 2000,
+  "out": "public/images/products/everyday-premium-set/midnight/back.webp"
+ },
+ {
+  "id": "everyday-premium-set/midnight/detail",
+  "group": "everyday-premium-set",
+  "prompt": "Macro close-up product photograph of a matching two-piece set: a cotton loopback-jersey pullover hoodie with kangaroo pocket and flat drawcords, with matching joggers with ribbed ankle cuffs, both pieces in midnight navy: fabric texture, ribbing, seams and trims in sharp detail, shallow depth of field, soft warm studio light, cream background tones. Luxury menswear detail shot. No logos, no brand names, no text, no watermark.",
+  "width": 1600,
+  "height": 2000,
+  "out": "public/images/products/everyday-premium-set/midnight/detail.webp"
+ },
+ {
+  "id": "everyday-premium-set/midnight/still-life",
+  "group": "everyday-premium-set",
+  "prompt": "Lifestyle editorial photograph of a tall male model in his early thirties with short dark-brown hair, light stubble and Mediterranean features wearing a matching two-piece set: a cotton loopback-jersey pullover hoodie with kangaroo pocket and flat drawcords, with matching joggers with ribbed ankle cuffs, both pieces in midnight navy with clean white leather sneakers, seated at ease on a low stone wall on a Mediterranean terrace with potted olive trees, soft golden-hour light. Quiet luxury, relaxed elegance, premium fashion campaign. No logos, no brand names, no text, no watermark.",
+  "width": 1600,
+  "height": 2000,
+  "out": "public/images/products/everyday-premium-set/midnight/still-life.webp"
+ },
+ {
+  "id": "minimalist-cotton-set/ivory/front",
+  "group": "minimalist-cotton-set",
+  "prompt": "Photorealistic 3D product render of a matching two-piece set: a short-sleeve camp-collar shirt in crisp cotton with horn buttons and a straight hem, with matching relaxed drawstring trousers in the same cotton, both pieces in ivory white. Front view on an invisible ghost mannequin, the top worn over the trousers as a complete outfit, full length, perfectly centred, isolated on a seamless warm cream background (#F1ECE3), soft diffused studio light, subtle natural contact shadow. Premium luxury menswear e-commerce packshot. No logos, no brand names, no text, no watermark.",
+  "width": 1600,
+  "height": 2000,
+  "out": "public/images/products/minimalist-cotton-set/ivory/front.webp"
+ },
+ {
+  "id": "minimalist-cotton-set/ivory/model",
+  "group": "minimalist-cotton-set",
+  "prompt": "Editorial luxury menswear photograph of a tall male model in his early thirties with short dark-brown hair, light stubble and Mediterranean features wearing a matching two-piece set: a short-sleeve camp-collar shirt in crisp cotton with horn buttons and a straight hem, with matching relaxed drawstring trousers in the same cotton, both pieces in ivory white, with tan suede loafers. Full-length, standing relaxed in a sunlit Mediterranean courtyard with warm limestone walls, arched doorways and travertine floor, soft natural late-morning light. Quiet luxury, old-money elegance, muted palette of cream, sand, taupe and dark brown, premium fashion campaign quality. No logos, no brand names, no text, no watermark.",
+  "width": 1600,
+  "height": 2000,
+  "out": "public/images/products/minimalist-cotton-set/ivory/model.webp"
+ },
+ {
+  "id": "minimalist-cotton-set/ivory/back",
+  "group": "minimalist-cotton-set",
+  "prompt": "Photorealistic 3D product render of a matching two-piece set: a short-sleeve camp-collar shirt in crisp cotton with horn buttons and a straight hem, with matching relaxed drawstring trousers in the same cotton, both pieces in ivory white. Back view on an invisible ghost mannequin, full length, perfectly centred, isolated on a seamless warm cream background (#F1ECE3), soft diffused studio light, subtle natural contact shadow. Premium luxury menswear e-commerce packshot. No logos, no brand names, no text, no watermark.",
+  "width": 1600,
+  "height": 2000,
+  "out": "public/images/products/minimalist-cotton-set/ivory/back.webp"
+ },
+ {
+  "id": "minimalist-cotton-set/ivory/detail",
+  "group": "minimalist-cotton-set",
+  "prompt": "Macro close-up product photograph of a matching two-piece set: a short-sleeve camp-collar shirt in crisp cotton with horn buttons and a straight hem, with matching relaxed drawstring trousers in the same cotton, both pieces in ivory white: fabric texture, ribbing, seams and trims in sharp detail, shallow depth of field, soft warm studio light, cream background tones. Luxury menswear detail shot. No logos, no brand names, no text, no watermark.",
+  "width": 1600,
+  "height": 2000,
+  "out": "public/images/products/minimalist-cotton-set/ivory/detail.webp"
+ },
+ {
+  "id": "minimalist-cotton-set/ivory/still-life",
+  "group": "minimalist-cotton-set",
+  "prompt": "Lifestyle editorial photograph of a tall male model in his early thirties with short dark-brown hair, light stubble and Mediterranean features wearing a matching two-piece set: a short-sleeve camp-collar shirt in crisp cotton with horn buttons and a straight hem, with matching relaxed drawstring trousers in the same cotton, both pieces in ivory white with tan suede loafers, seated at ease on a low stone wall on a Mediterranean terrace with potted olive trees, soft golden-hour light. Quiet luxury, relaxed elegance, premium fashion campaign. No logos, no brand names, no text, no watermark.",
+  "width": 1600,
+  "height": 2000,
+  "out": "public/images/products/minimalist-cotton-set/ivory/still-life.webp"
+ },
+ {
+  "id": "minimalist-cotton-set/sand/front",
+  "group": "minimalist-cotton-set",
+  "prompt": "Photorealistic 3D product render of a matching two-piece set: a short-sleeve camp-collar shirt in crisp cotton with horn buttons and a straight hem, with matching relaxed drawstring trousers in the same cotton, both pieces in warm sand beige. Front view on an invisible ghost mannequin, the top worn over the trousers as a complete outfit, full length, perfectly centred, isolated on a seamless warm cream background (#F1ECE3), soft diffused studio light, subtle natural contact shadow. Premium luxury menswear e-commerce packshot. No logos, no brand names, no text, no watermark.",
+  "width": 1600,
+  "height": 2000,
+  "out": "public/images/products/minimalist-cotton-set/sand/front.webp"
+ },
+ {
+  "id": "minimalist-cotton-set/sand/model",
+  "group": "minimalist-cotton-set",
+  "prompt": "Editorial luxury menswear photograph of a tall male model in his early thirties with short dark-brown hair, light stubble and Mediterranean features wearing a matching two-piece set: a short-sleeve camp-collar shirt in crisp cotton with horn buttons and a straight hem, with matching relaxed drawstring trousers in the same cotton, both pieces in warm sand beige, with tan suede loafers. Full-length, standing relaxed in a sunlit Mediterranean courtyard with warm limestone walls, arched doorways and travertine floor, soft natural late-morning light. Quiet luxury, old-money elegance, muted palette of cream, sand, taupe and dark brown, premium fashion campaign quality. No logos, no brand names, no text, no watermark.",
+  "width": 1600,
+  "height": 2000,
+  "out": "public/images/products/minimalist-cotton-set/sand/model.webp"
+ },
+ {
+  "id": "minimalist-cotton-set/sand/back",
+  "group": "minimalist-cotton-set",
+  "prompt": "Photorealistic 3D product render of a matching two-piece set: a short-sleeve camp-collar shirt in crisp cotton with horn buttons and a straight hem, with matching relaxed drawstring trousers in the same cotton, both pieces in warm sand beige. Back view on an invisible ghost mannequin, full length, perfectly centred, isolated on a seamless warm cream background (#F1ECE3), soft diffused studio light, subtle natural contact shadow. Premium luxury menswear e-commerce packshot. No logos, no brand names, no text, no watermark.",
+  "width": 1600,
+  "height": 2000,
+  "out": "public/images/products/minimalist-cotton-set/sand/back.webp"
+ },
+ {
+  "id": "minimalist-cotton-set/sand/detail",
+  "group": "minimalist-cotton-set",
+  "prompt": "Macro close-up product photograph of a matching two-piece set: a short-sleeve camp-collar shirt in crisp cotton with horn buttons and a straight hem, with matching relaxed drawstring trousers in the same cotton, both pieces in warm sand beige: fabric texture, ribbing, seams and trims in sharp detail, shallow depth of field, soft warm studio light, cream background tones. Luxury menswear detail shot. No logos, no brand names, no text, no watermark.",
+  "width": 1600,
+  "height": 2000,
+  "out": "public/images/products/minimalist-cotton-set/sand/detail.webp"
+ },
+ {
+  "id": "minimalist-cotton-set/sand/still-life",
+  "group": "minimalist-cotton-set",
+  "prompt": "Lifestyle editorial photograph of a tall male model in his early thirties with short dark-brown hair, light stubble and Mediterranean features wearing a matching two-piece set: a short-sleeve camp-collar shirt in crisp cotton with horn buttons and a straight hem, with matching relaxed drawstring trousers in the same cotton, both pieces in warm sand beige with tan suede loafers, seated at ease on a low stone wall on a Mediterranean terrace with potted olive trees, soft golden-hour light. Quiet luxury, relaxed elegance, premium fashion campaign. No logos, no brand names, no text, no watermark.",
+  "width": 1600,
+  "height": 2000,
+  "out": "public/images/products/minimalist-cotton-set/sand/still-life.webp"
+ },
+ {
+  "id": "signature-track-set/espresso-ivory/front",
+  "group": "signature-track-set",
+  "prompt": "Photorealistic 3D product render of a matching two-piece set: a zip-up track jacket with stand collar in soft cotton tricot with a single contrast piping line along each sleeve, with matching straight track pants with contrast side piping, both pieces in espresso brown with ivory piping and a brass zip. Front view on an invisible ghost mannequin, the top worn over the trousers as a complete outfit, full length, perfectly centred, isolated on a seamless warm cream background (#F1ECE3), soft diffused studio light, subtle natural contact shadow. Premium luxury menswear e-commerce packshot. No logos, no brand names, no text, no watermark.",
+  "width": 1600,
+  "height": 2000,
+  "out": "public/images/products/signature-track-set/espresso-ivory/front.webp"
+ },
+ {
+  "id": "signature-track-set/espresso-ivory/model",
+  "group": "signature-track-set",
+  "prompt": "Editorial luxury menswear photograph of a tall male model in his early thirties with short dark-brown hair, light stubble and Mediterranean features wearing a matching two-piece set: a zip-up track jacket with stand collar in soft cotton tricot with a single contrast piping line along each sleeve, with matching straight track pants with contrast side piping, both pieces in espresso brown with ivory piping and a brass zip, with white leather sneakers. Full-length, standing relaxed in a sunlit Mediterranean courtyard with warm limestone walls, arched doorways and travertine floor, soft natural late-morning light. Quiet luxury, old-money elegance, muted palette of cream, sand, taupe and dark brown, premium fashion campaign quality. No logos, no brand names, no text, no watermark.",
+  "width": 1600,
+  "height": 2000,
+  "out": "public/images/products/signature-track-set/espresso-ivory/model.webp"
+ },
+ {
+  "id": "signature-track-set/espresso-ivory/back",
+  "group": "signature-track-set",
+  "prompt": "Photorealistic 3D product render of a matching two-piece set: a zip-up track jacket with stand collar in soft cotton tricot with a single contrast piping line along each sleeve, with matching straight track pants with contrast side piping, both pieces in espresso brown with ivory piping and a brass zip. Back view on an invisible ghost mannequin, full length, perfectly centred, isolated on a seamless warm cream background (#F1ECE3), soft diffused studio light, subtle natural contact shadow. Premium luxury menswear e-commerce packshot. No logos, no brand names, no text, no watermark.",
+  "width": 1600,
+  "height": 2000,
+  "out": "public/images/products/signature-track-set/espresso-ivory/back.webp"
+ },
+ {
+  "id": "signature-track-set/espresso-ivory/detail",
+  "group": "signature-track-set",
+  "prompt": "Macro close-up product photograph of a matching two-piece set: a zip-up track jacket with stand collar in soft cotton tricot with a single contrast piping line along each sleeve, with matching straight track pants with contrast side piping, both pieces in espresso brown with ivory piping and a brass zip: fabric texture, ribbing, seams and trims in sharp detail, shallow depth of field, soft warm studio light, cream background tones. Luxury menswear detail shot. No logos, no brand names, no text, no watermark.",
+  "width": 1600,
+  "height": 2000,
+  "out": "public/images/products/signature-track-set/espresso-ivory/detail.webp"
+ },
+ {
+  "id": "signature-track-set/espresso-ivory/still-life",
+  "group": "signature-track-set",
+  "prompt": "Lifestyle editorial photograph of a tall male model in his early thirties with short dark-brown hair, light stubble and Mediterranean features wearing a matching two-piece set: a zip-up track jacket with stand collar in soft cotton tricot with a single contrast piping line along each sleeve, with matching straight track pants with contrast side piping, both pieces in espresso brown with ivory piping and a brass zip with white leather sneakers, seated at ease on a low stone wall on a Mediterranean terrace with potted olive trees, soft golden-hour light. Quiet luxury, relaxed elegance, premium fashion campaign. No logos, no brand names, no text, no watermark.",
+  "width": 1600,
+  "height": 2000,
+  "out": "public/images/products/signature-track-set/espresso-ivory/still-life.webp"
+ },
+ {
+  "id": "signature-track-set/black-taupe/front",
+  "group": "signature-track-set",
+  "prompt": "Photorealistic 3D product render of a matching two-piece set: a zip-up track jacket with stand collar in soft cotton tricot with a single contrast piping line along each sleeve, with matching straight track pants with contrast side piping, both pieces in black with taupe piping and a gunmetal zip. Front view on an invisible ghost mannequin, the top worn over the trousers as a complete outfit, full length, perfectly centred, isolated on a seamless warm cream background (#F1ECE3), soft diffused studio light, subtle natural contact shadow. Premium luxury menswear e-commerce packshot. No logos, no brand names, no text, no watermark.",
+  "width": 1600,
+  "height": 2000,
+  "out": "public/images/products/signature-track-set/black-taupe/front.webp"
+ },
+ {
+  "id": "signature-track-set/black-taupe/model",
+  "group": "signature-track-set",
+  "prompt": "Editorial luxury menswear photograph of a tall male model in his early thirties with short dark-brown hair, light stubble and Mediterranean features wearing a matching two-piece set: a zip-up track jacket with stand collar in soft cotton tricot with a single contrast piping line along each sleeve, with matching straight track pants with contrast side piping, both pieces in black with taupe piping and a gunmetal zip, with white leather sneakers. Full-length, standing relaxed in a sunlit Mediterranean courtyard with warm limestone walls, arched doorways and travertine floor, soft natural late-morning light. Quiet luxury, old-money elegance, muted palette of cream, sand, taupe and dark brown, premium fashion campaign quality. No logos, no brand names, no text, no watermark.",
+  "width": 1600,
+  "height": 2000,
+  "out": "public/images/products/signature-track-set/black-taupe/model.webp"
+ },
+ {
+  "id": "signature-track-set/black-taupe/back",
+  "group": "signature-track-set",
+  "prompt": "Photorealistic 3D product render of a matching two-piece set: a zip-up track jacket with stand collar in soft cotton tricot with a single contrast piping line along each sleeve, with matching straight track pants with contrast side piping, both pieces in black with taupe piping and a gunmetal zip. Back view on an invisible ghost mannequin, full length, perfectly centred, isolated on a seamless warm cream background (#F1ECE3), soft diffused studio light, subtle natural contact shadow. Premium luxury menswear e-commerce packshot. No logos, no brand names, no text, no watermark.",
+  "width": 1600,
+  "height": 2000,
+  "out": "public/images/products/signature-track-set/black-taupe/back.webp"
+ },
+ {
+  "id": "signature-track-set/black-taupe/detail",
+  "group": "signature-track-set",
+  "prompt": "Macro close-up product photograph of a matching two-piece set: a zip-up track jacket with stand collar in soft cotton tricot with a single contrast piping line along each sleeve, with matching straight track pants with contrast side piping, both pieces in black with taupe piping and a gunmetal zip: fabric texture, ribbing, seams and trims in sharp detail, shallow depth of field, soft warm studio light, cream background tones. Luxury menswear detail shot. No logos, no brand names, no text, no watermark.",
+  "width": 1600,
+  "height": 2000,
+  "out": "public/images/products/signature-track-set/black-taupe/detail.webp"
+ },
+ {
+  "id": "signature-track-set/black-taupe/still-life",
+  "group": "signature-track-set",
+  "prompt": "Lifestyle editorial photograph of a tall male model in his early thirties with short dark-brown hair, light stubble and Mediterranean features wearing a matching two-piece set: a zip-up track jacket with stand collar in soft cotton tricot with a single contrast piping line along each sleeve, with matching straight track pants with contrast side piping, both pieces in black with taupe piping and a gunmetal zip with white leather sneakers, seated at ease on a low stone wall on a Mediterranean terrace with potted olive trees, soft golden-hour light. Quiet luxury, relaxed elegance, premium fashion campaign. No logos, no brand names, no text, no watermark.",
+  "width": 1600,
+  "height": 2000,
+  "out": "public/images/products/signature-track-set/black-taupe/still-life.webp"
+ }
+]

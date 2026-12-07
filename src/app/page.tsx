@@ -3,170 +3,183 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { getProducts } from "@/lib/commerce";
 import { toCard } from "@/lib/commerce/card";
+import { campaignImage } from "@/lib/campaign";
 import { Hero } from "@/components/home/Hero";
 import { ProductRail } from "@/components/product/ProductRail";
-import { ProductCard } from "@/components/product/ProductCard";
-import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
-import { ArrowRight } from "@/components/ui/Icons";
-import { ARTICLES } from "@/data/journal";
+import { NewsletterForm } from "@/components/layout/NewsletterForm";
 
 export const metadata: Metadata = {
-  title: { absolute: "MASAL — Premium Menswear | Quiet Luxury Denim & Matching Sets" },
+  title: { absolute: "MASAL — Premium Menswear | Timeless Denim & Matching Sets" },
   description:
-    "MASAL is premium menswear for quiet luxury: timeless men's jeans and matching sets with old-money elegance and European sensibility. Complimentary EU shipping over €250.",
+    "MASAL is premium European menswear for quiet luxury: timeless men's jeans and matching sets with old-money elegance. The new standard of everyday elegance.",
   alternates: { canonical: "/" },
 };
 
-const PRINCIPLES = [
-  { n: "01", title: "Considered proportion", body: "Every cut begins with line and balance — how a garment falls, not how loudly it speaks." },
-  { n: "02", title: "Restrained detail", body: "Tonal stitching, aged hardware, a debossed patch. Details to be discovered, never announced." },
-  { n: "03", title: "Beyond seasons", body: "A deliberately quiet palette and timeless silhouettes, designed to stay in your wardrobe for years." },
-  { n: "04", title: "Considered service", body: "Complimentary EU shipping over €250, 30-day returns and a care team that answers personally." },
-];
+const WORLD = [
+  { slot: "worldDenim", title: "The Denim Edit", href: "/journal/how-to-choose-the-right-jean-fit" },
+  { slot: "worldEffortless", title: "Effortless Everyday", href: "/journal/how-to-wear-a-matching-set" },
+  { slot: "worldEssentials", title: "Timeless Essentials", href: "/journal/the-quiet-luxury-wardrobe" },
+  { slot: "worldSimplicity", title: "The Art of Simplicity", href: "/journal/caring-for-premium-denim" },
+] as const;
 
 export default async function HomePage() {
   const products = await getProducts();
   const cards = products.map(toCard);
-  const newArrivals = cards.filter((p) => p.isNew).sort((a, b) => b.createdAt.localeCompare(a.createdAt));
-  const sets = cards.filter((p) => p.collection === "sets").sort((a, b) => a.featuredRank - b.featuredRank).slice(0, 4);
-  const denimLead = products.find((p) => p.handle === "essential-straight-denim") ?? products[0];
+  const newArrivals = [...cards].sort((a, b) => Number(b.isNew) - Number(a.isNew) || b.createdAt.localeCompare(a.createdAt)).slice(0, 8);
+  const denim = cards.filter((p) => p.collection === "denim").sort((a, b) => a.featuredRank - b.featuredRank);
+  const sets = cards.filter((p) => p.collection === "sets").sort((a, b) => a.featuredRank - b.featuredRank);
+  const tileDenim = campaignImage("tileDenim");
+  const tileSets = campaignImage("tileSets");
+  const editorial = campaignImage("editorial");
+  const story = campaignImage("brandStory");
 
   return (
     <>
+      {/* 1 — Campaign */}
       <Hero />
 
-      {/* Brand statement */}
-      <section className="container-luxe py-24 text-center md:py-36" aria-labelledby="statement">
-        <Reveal>
-          <p className="eyebrow mb-8 text-muted">MASAL</p>
-          <h2 id="statement" className="font-display mx-auto max-w-[18ch] text-[clamp(2.4rem,5.2vw,5rem)]">
-            Timeless by nature. <em className="font-normal italic text-stone">Refined by design.</em>
-          </h2>
-          <p className="mx-auto mt-10 max-w-xl text-[15.5px] leading-[1.9] text-muted">
-            MASAL makes the essentials a modern gentleman reaches for every day — premium denim and matching sets with
-            exceptional silhouettes and quiet, deliberate details. Clothing that communicates quality without ever raising its voice.
-          </p>
-        </Reveal>
-      </section>
-
-      {/* Collections */}
-      <section className="container-luxe pb-24 md:pb-36" aria-label="Collections">
-        <div className="grid gap-4 md:grid-cols-2 md:gap-6">
+      {/* 2 — Collection navigation */}
+      <section id="collections-nav" className="container-luxe pt-5 md:pt-6" aria-label="Collections">
+        <div className="grid gap-5 md:grid-cols-2 md:gap-6">
           {[
-            { href: "/collections/denim", eyebrow: "Six cuts · One standard", title: "The Denim Collection", img: "/images/campaign/tile-denim.webp", alt: "Folded MASAL denim on a travertine plinth in raking light, 3D render" },
-            { href: "/collections/sets", eyebrow: "Made to be worn together", title: "The Set Collection", img: "/images/campaign/tile-sets.webp", alt: "A MASAL matching set hanging in an arched niche, 3D render" },
-          ].map((c, i) => (
-            <Reveal key={c.href} delay={i * 120}>
-              <Link href={c.href} className="group relative block overflow-hidden bg-cream text-ivory">
-                <div className="relative aspect-[4/5]">
-                  <Image src={c.img} alt={c.alt} fill sizes="(min-width:768px) 50vw, 100vw" className="object-cover transition-transform duration-[1800ms] ease-[var(--ease-luxe)] group-hover:scale-[1.04]" />
-                  <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_45%,rgba(21,21,21,0.55))]" />
-                </div>
-                <div className="absolute inset-x-0 bottom-0 p-7 md:p-10">
-                  <p className="eyebrow mb-3 text-ivory/80">{c.eyebrow}</p>
-                  <h3 className="font-display text-[clamp(2rem,3.4vw,3.2rem)]">{c.title}</h3>
-                  <span className="label mt-5 inline-flex items-center gap-2">
-                    Explore <ArrowRight size={14} className="transition-transform duration-500 group-hover:translate-x-1" />
-                  </span>
-                </div>
+            { img: tileDenim, eyebrow: "Denim collection", title: "Timeless silhouettes", cta: "Discover denim", href: "/collections/denim" },
+            { img: tileSets, eyebrow: "The set collection", title: "Effortless dressing", cta: "Discover sets", href: "/collections/sets" },
+          ].map((b, i) => (
+            <Reveal key={b.href} variant="image" delay={i * 120}>
+              <Link href={b.href} className="group relative block aspect-[4/5] overflow-hidden bg-tile md:aspect-[5/6]">
+                <Image src={b.img.src} alt={b.img.alt} fill sizes="(min-width:768px) 50vw, 100vw" className="object-cover object-[50%_30%] transition-transform duration-[1800ms] ease-[var(--ease-luxe)] group-hover:scale-[1.035]" />
+                <span className="absolute inset-0 bg-[linear-gradient(180deg,rgba(25,25,25,0)_55%,rgba(25,25,25,0.45)_100%)] transition-opacity duration-700 group-hover:opacity-80" />
+                <span className="absolute inset-x-0 bottom-0 flex flex-col items-center p-8 text-center text-white md:p-12">
+                  <span className="eyebrow mb-3 text-white/85">{b.eyebrow}</span>
+                  <span className="heading text-[clamp(1.3rem,2.2vw,1.9rem)]">{b.title}</span>
+                  <span className="btn btn-ghost-light btn-sm mt-6">{b.cta}</span>
+                </span>
               </Link>
             </Reveal>
           ))}
         </div>
       </section>
 
-      {/* New arrivals */}
-      <section className="container-luxe pb-24 md:pb-36" aria-labelledby="new-arrivals">
-        <SectionHeading id="new-arrivals" eyebrow="Just in" title="New Arrivals" href="/collections/new-arrivals" cta="Shop new arrivals" />
-        <ProductRail products={newArrivals} label="New arrivals" />
+      {/* 3 — New arrivals */}
+      <section className="container-luxe py-24 md:py-32" aria-labelledby="new-arrivals">
+        <ProductRail id="new-arrivals" eyebrow="Just in" title="New Arrivals" label="New arrivals" products={newArrivals} href="/collections/new-arrivals" cta="View all" />
       </section>
 
-      {/* Editorial feature */}
-      <section className="bg-cream" aria-labelledby="denim-edit">
-        <div className="container-luxe grid items-center gap-12 py-24 md:grid-cols-12 md:gap-16 md:py-32">
-          <Reveal variant="image" className="relative aspect-[4/5] md:col-span-7 md:aspect-[5/4]">
-            <Image src="/images/campaign/editorial-denim.webp" alt="MASAL denim in several washes, stacked on travertine in afternoon sun, 3D render" fill sizes="(min-width:768px) 58vw, 100vw" className="object-cover" />
-          </Reveal>
-          <Reveal className="md:col-span-5">
-            <p className="eyebrow mb-6 text-muted">The Denim Edit</p>
-            <h2 id="denim-edit" className="font-display text-[clamp(2.4rem,4.4vw,4.2rem)]">
-              Denim, considered from hip to hem.
-            </h2>
-            <p className="mt-8 max-w-md text-[15.5px] leading-[1.9] text-muted">
-              From a precise slim leg to a fluid wide leg and a pressed, trouser-cut tailored jean — six cuts finished with
-              tobacco or tonal stitching, aged hardware and a debossed leather patch.
-            </p>
-            <div className="mt-10 flex flex-wrap gap-3">
-              <Link href="/collections/denim" className="btn btn-primary">Shop Jeans</Link>
-              <Link href={`/products/${denimLead.handle}`} className="btn btn-outline">The Essential Straight</Link>
+      {/* 4 — Editorial campaign (cinematic when the wide campaign image exists, split otherwise) */}
+      {editorial.width > editorial.height ? (
+        <section className="relative overflow-hidden bg-espresso text-white" aria-labelledby="editorial">
+          <div className="relative aspect-[4/5] md:aspect-[16/8]">
+            <Image src={editorial.src} alt={editorial.alt} fill sizes="100vw" className="object-cover object-[60%_50%]" />
+            <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(25,25,25,0.5)_0%,rgba(25,25,25,0.15)_45%,rgba(25,25,25,0)_70%)]" />
+            <div className="container-luxe absolute inset-0 flex items-end pb-12 md:items-center md:pb-0">
+              <Reveal className="max-w-md">
+                <EditorialCopy light />
+              </Reveal>
             </div>
-          </Reveal>
+          </div>
+        </section>
+      ) : (
+        <section className="grid bg-white md:grid-cols-2" aria-labelledby="editorial">
+          <div className="relative aspect-[4/5] overflow-hidden md:aspect-auto md:min-h-[720px]">
+            <Image src={editorial.src} alt={editorial.alt} fill sizes="(min-width:768px) 50vw, 100vw" className="object-cover object-[50%_35%]" />
+          </div>
+          <div className="flex items-center bg-espresso px-(--gutter) py-20 text-white md:px-[8%] md:py-24">
+            <Reveal className="max-w-md">
+              <EditorialCopy light />
+            </Reveal>
+          </div>
+        </section>
+      )}
+
+      {/* 5 — Signature denim */}
+      <section className="container-luxe pt-24 md:pt-32" aria-labelledby="signature-denim">
+        <ProductRail id="signature-denim" eyebrow="Jeans" title="Signature Denim" label="Signature denim" products={denim} href="/collections/denim" cta="Shop all jeans" />
+      </section>
+
+      {/* 6 — Signature sets */}
+      <section className="container-luxe py-24 md:py-32" aria-labelledby="signature-sets">
+        <ProductRail id="signature-sets" eyebrow="Matching sets" title="Signature Sets" label="Signature sets" products={sets} href="/collections/sets" cta="Shop all sets" />
+      </section>
+
+      {/* 7 — The MASAL world */}
+      <section className="border-t border-line bg-ivory py-24 md:py-32" aria-labelledby="masal-world">
+        <div className="container-luxe">
+          <div className="mb-12 text-center md:mb-16">
+            <p className="eyebrow mb-3 text-bronze">Journal</p>
+            <h2 id="masal-world" className="heading text-[clamp(1.35rem,2.2vw,1.9rem)]">
+              The MASAL World
+            </h2>
+          </div>
+          <ul className="no-scrollbar -mx-(--gutter) flex snap-x snap-mandatory gap-4 overflow-x-auto px-(--gutter) md:mx-0 md:grid md:grid-cols-4 md:gap-5 md:overflow-visible md:px-0">
+            {WORLD.map((w, i) => {
+              const img = campaignImage(w.slot);
+              return (
+                <Reveal as="li" key={w.title} delay={i * 90} className="w-[72%] shrink-0 snap-start md:w-auto">
+                  <Link href={w.href} className="group block">
+                    <div className="img-zoom relative aspect-[4/5] bg-tile">
+                      <Image src={img.src} alt={img.alt} fill sizes="(min-width:768px) 25vw, 72vw" className="object-cover" />
+                    </div>
+                    <p className="heading mt-5 text-[14px] tracking-[0.14em]">{w.title}</p>
+                    <span className="mt-2 inline-block text-[11px] uppercase tracking-[0.18em] text-muted transition-colors group-hover:text-espresso">Discover</span>
+                  </Link>
+                </Reveal>
+              );
+            })}
+          </ul>
         </div>
       </section>
 
-      {/* Sets grid */}
-      <section className="container-luxe py-24 md:py-36" aria-labelledby="sets-heading">
-        <SectionHeading id="sets-heading" eyebrow="Matching sets" title="The Set Collection" href="/collections/sets" cta="Shop all sets" />
-        <ul className="grid grid-cols-2 gap-x-4 gap-y-12 md:gap-x-6 lg:grid-cols-4">
-          {sets.map((p, i) => (
-            <Reveal as="li" key={p.handle} delay={i * 90}>
-              <ProductCard product={p} sizes="(min-width:1024px) 25vw, 50vw" />
-            </Reveal>
-          ))}
-        </ul>
-      </section>
-
-      {/* Principles */}
-      <section className="border-y border-line" aria-labelledby="principles">
-        <h2 id="principles" className="sr-only">The MASAL principles</h2>
-        <div className="container-luxe grid divide-y divide-line md:grid-cols-4 md:divide-x md:divide-y-0">
-          {PRINCIPLES.map((p, i) => (
-            <Reveal key={p.n} delay={i * 100} className="px-0 py-10 md:px-8 md:py-14 md:first:pl-0 md:last:pr-0">
-              <p className="font-serif text-[15px] italic text-muted">{p.n}</p>
-              <h3 className="label mt-4">{p.title}</h3>
-              <p className="mt-3 text-[14px] leading-relaxed text-muted">{p.body}</p>
-            </Reveal>
-          ))}
+      {/* 8 — Brand story */}
+      <section className="grid bg-white md:grid-cols-2" aria-labelledby="brand-story">
+        <div className="relative aspect-[4/5] md:order-2 md:aspect-auto md:min-h-[680px]">
+          <Image src={story.src} alt={story.alt} fill sizes="(min-width:768px) 50vw, 100vw" className="object-cover object-[50%_35%]" />
         </div>
-      </section>
-
-      {/* Story teaser */}
-      <section className="relative overflow-hidden bg-espresso text-ivory" aria-labelledby="story-teaser">
-        <div className="container-luxe grid items-center gap-12 py-24 md:grid-cols-12 md:py-36">
-          <Reveal className="md:col-span-5 md:col-start-1">
-            <p className="eyebrow mb-6 text-taupe">Our Story</p>
-            <h2 id="story-teaser" className="font-display text-[clamp(2.4rem,4.6vw,4.4rem)]">More than clothing. A way of life.</h2>
-            <p className="mt-8 max-w-md text-[15.5px] leading-[1.9] text-ivory/75">
-              In Turkish, masal means a tale — a story told and retold until it becomes timeless. We design clothes in that spirit:
-              pieces you return to, year after year, because they simply feel right.
+        <div className="flex items-center bg-cream px-(--gutter) py-20 md:px-[8%] md:py-24">
+          <Reveal className="max-w-lg">
+            <p className="eyebrow mb-5 text-muted">Our story</p>
+            <h2 id="brand-story" className="heading text-[clamp(1.5rem,2.6vw,2.3rem)]">
+              A timeless approach to modern dressing.
+            </h2>
+            <p className="mt-7 text-[14.5px] leading-[1.9] text-muted">
+              MASAL represents a considered approach to everyday style. Clean silhouettes, understated details and versatile essentials come together in a wardrobe designed to transcend seasons.
             </p>
-            <Link href="/about" className="btn btn-ghost-light mt-10">Read our story</Link>
-          </Reveal>
-          <Reveal variant="image" className="relative aspect-[4/5] md:col-span-6 md:col-start-7">
-            <Image src="/images/campaign/story-niche.webp" alt="An arched plaster niche with a MASAL set on a wooden hanger in soft sunlight, 3D render" fill sizes="(min-width:768px) 50vw, 100vw" className="object-cover" />
+            <Link href="/about" className="btn btn-outline mt-10">
+              Discover our story
+            </Link>
           </Reveal>
         </div>
       </section>
 
-      {/* Journal */}
-      <section className="container-luxe py-24 md:py-36" aria-labelledby="journal-heading">
-        <SectionHeading id="journal-heading" eyebrow="The Journal" title="Notes on Dressing Well" href="/journal" cta="Read the journal" />
-        <ul className="grid gap-12 md:grid-cols-3 md:gap-6">
-          {ARTICLES.slice(0, 3).map((a, i) => (
-            <Reveal as="li" key={a.slug} delay={i * 100}>
-              <Link href={`/journal/${a.slug}`} className="group block">
-                <div className="img-zoom relative aspect-[4/3] bg-cream">
-                  <Image src={a.image.src} alt={a.image.alt} fill sizes="(min-width:768px) 33vw, 100vw" className="object-cover" />
-                </div>
-                <p className="eyebrow mt-6 text-muted">{a.category} · {a.readingTime} min read</p>
-                <h3 className="font-display mt-3 text-[28px] leading-tight group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4">{a.title}</h3>
-                <p className="mt-3 text-[14px] leading-relaxed text-muted">{a.excerpt}</p>
-              </Link>
-            </Reveal>
-          ))}
-        </ul>
+      {/* 9 — Newsletter */}
+      <section className="bg-white py-24 md:py-32" aria-labelledby="newsletter">
+        <div className="container-luxe mx-auto max-w-xl text-center">
+          <h2 id="newsletter" className="heading text-[clamp(1.35rem,2.2vw,1.9rem)]">
+            Enter the world of MASAL.
+          </h2>
+          <p className="mx-auto mt-5 max-w-md text-[14px] leading-relaxed text-muted">Discover new collections, exclusive releases and stories from MASAL.</p>
+          <div className="mx-auto mt-10 max-w-md text-left">
+            <NewsletterForm tone="dark" id="home" />
+          </div>
+        </div>
       </section>
+    </>
+  );
+}
+
+function EditorialCopy({ light = false }: { light?: boolean }) {
+  return (
+    <>
+      <p className={`eyebrow mb-5 ${light ? "text-white/75" : "text-muted"}`}>The MASAL campaign</p>
+      <h2 id="editorial" className="heading text-[clamp(1.6rem,3vw,2.6rem)]">
+        The art of everyday elegance.
+      </h2>
+      <p className={`mt-6 text-[14.5px] leading-[1.85] ${light ? "text-white/85" : "text-muted"}`}>
+        Designed around timeless silhouettes and considered details, MASAL brings refined simplicity to everyday dressing.
+      </p>
+      <Link href="/collections/all" className={`btn mt-9 ${light ? "btn-ghost-light" : "btn-outline"}`}>
+        Discover the MASAL collection
+      </Link>
     </>
   );
 }

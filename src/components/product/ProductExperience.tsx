@@ -133,20 +133,22 @@ export function ProductExperience({ product, initialColor, details }: { product:
   const textureBase = color.textures?.main ?? color.textures?.top;
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] gap-10 md:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] md:gap-12 lg:gap-20">
-      <div className="md:sticky md:top-24 md:self-start">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-10 md:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] md:gap-12 lg:gap-20 xl:gap-28">
+      <div>
         <Gallery images={color.images} title={`${name}, ${color.name}`} model={product.model3d ? { src: product.model3d.src, textureBase } : undefined} />
       </div>
 
-      <div className="md:pt-2">
+      <div className="md:sticky md:top-[calc(var(--header-h)+1.5rem)] md:self-start md:pt-2 lg:max-w-[460px]">
         <div className="flex items-start justify-between gap-4">
           <div>
-            {product.isNew && <p className="eyebrow mb-3 text-muted">New arrival</p>}
-            <h1 className="font-display text-[clamp(2.1rem,3.4vw,3.1rem)] leading-[1.02]">{product.title}</h1>
-            <p className="mt-2 text-[13.5px] text-muted">{product.subtitle}</p>
+            <p className="eyebrow mb-3 text-bronze">
+              {product.subtitle}
+              {product.isNew ? " · New" : ""}
+            </p>
+            <h1 className="heading text-[clamp(1.35rem,2vw,1.75rem)]">{product.title.replace(/^MASAL\s+/, "")}</h1>
           </div>
         </div>
-        <p className="mt-5 text-[17px] tracking-[0.02em] text-espresso">
+        <p className="mt-4 text-[15px] tracking-[0.06em] text-espresso">
           <Price amount={variant?.price.amount ?? product.price.amount} compareAt={product.compareAtPrice?.amount} />
         </p>
         <p className="mt-1 text-[11.5px] text-muted">
@@ -154,8 +156,8 @@ export function ProductExperience({ product, initialColor, details }: { product:
         </p>
 
         {/* Colour */}
-        <fieldset className="mt-9">
-          <legend className="label mb-3.5 flex gap-2 text-espresso">
+        <fieldset className="mt-8 border-t border-line pt-7">
+          <legend className="label mb-3.5 flex gap-2 md:text-[10.5px] text-espresso">
             Colour <span className="font-normal normal-case tracking-normal text-muted">— {color.name}</span>
           </legend>
           <div className="flex flex-wrap gap-2.5">
@@ -165,7 +167,7 @@ export function ProductExperience({ product, initialColor, details }: { product:
                 <label key={c.slug} className="group relative cursor-pointer" title={c.name}>
                   <input type="radio" name="color" value={c.slug} checked={c.slug === color.slug} onChange={() => selectColor(c.slug)} className="peer sr-only" />
                   <span className="block rounded-full p-[3px] ring-1 ring-transparent transition peer-checked:ring-espresso peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-espresso group-hover:ring-line-strong">
-                    <span className="block h-7 w-7 rounded-full border border-black/10" style={{ background: c.swatch }} />
+                    <span className="block h-6 w-6 rounded-full border border-black/10" style={{ background: c.swatch }} />
                   </span>
                   {out && <span className="pointer-events-none absolute left-1/2 top-1/2 h-px w-8 -translate-x-1/2 -translate-y-1/2 -rotate-45 bg-espresso/60" aria-hidden="true" />}
                   <span className="sr-only">
@@ -179,17 +181,17 @@ export function ProductExperience({ product, initialColor, details }: { product:
         </fieldset>
 
         {/* Size */}
-        <fieldset className="mt-8" ref={sizeGroupRef} aria-describedby={error ? "pdp-error" : undefined}>
+        <fieldset className="mt-7" ref={sizeGroupRef} aria-describedby={error ? "pdp-error" : undefined}>
           <div className="mb-3.5 flex items-center justify-between">
-            <legend className="label text-espresso">
+            <legend className="label md:text-[10.5px] text-espresso">
               {product.sizeSystem === "waist" ? "Waist size" : "Size"}
               {size && <span className="ml-2 font-normal normal-case tracking-normal text-muted">— {size}</span>}
             </legend>
-            <button type="button" className="link-underline text-[12px] text-espresso" onClick={() => setGuideOpen(true)}>
+            <button type="button" className="text-[11.5px] tracking-[0.04em] text-espresso underline underline-offset-4 hover:text-muted" onClick={() => setGuideOpen(true)}>
               Size guide
             </button>
           </div>
-          <div className={`grid gap-2 ${product.sizeSystem === "waist" ? "grid-cols-5" : "grid-cols-3 sm:grid-cols-6"}`}>
+          <div className={`grid gap-1.5 ${product.sizeSystem === "waist" ? "grid-cols-5" : "grid-cols-6"}`}>
             {product.sizes.map((s) => {
               const v = colorVariants.find((x) => x.size === s);
               const out = !v?.available;
@@ -208,8 +210,8 @@ export function ProductExperience({ product, initialColor, details }: { product:
                     className="peer sr-only"
                   />
                   <span
-                    className={`flex h-12 items-center justify-center border text-[13px] tabular-nums transition-colors peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-espresso ${
-                      out ? "border-line text-stone line-through" : "border-line-strong text-espresso hover:border-espresso peer-checked:border-espresso peer-checked:bg-espresso peer-checked:text-ivory"
+                    className={`flex h-11 items-center justify-center border text-[12.5px] tabular-nums transition-colors peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-espresso ${
+                      out ? "relative overflow-hidden border-line text-stone before:absolute before:left-[-10%] before:top-1/2 before:h-px before:w-[120%] before:-rotate-[24deg] before:bg-line-strong" : "border-line-strong text-espresso hover:border-espresso peer-checked:border-espresso peer-checked:bg-espresso peer-checked:text-ivory"
                     }`}
                   >
                     {s}
@@ -238,7 +240,7 @@ export function ProductExperience({ product, initialColor, details }: { product:
 
         {/* Quantity + CTA */}
         <div className="mt-6 flex gap-3" ref={ctaRef}>
-          <div className="flex h-[52px] items-center border border-line-strong" role="group" aria-label="Quantity">
+          <div className="flex h-12 items-center border border-line-strong" role="group" aria-label="Quantity">
             <button type="button" className="flex h-full w-11 items-center justify-center disabled:opacity-30" onClick={() => setQty((q) => Math.max(1, q - 1))} disabled={qty <= 1} aria-label="Decrease quantity">
               <MinusIcon size={14} />
             </button>
@@ -249,11 +251,11 @@ export function ProductExperience({ product, initialColor, details }: { product:
               <PlusIcon size={14} />
             </button>
           </div>
-          <button type="button" className="btn btn-primary h-[52px] flex-1" onClick={() => addToBag(true)} disabled={soldOut || busy !== null}>
+          <button type="button" className="btn btn-primary h-12 flex-1" onClick={() => addToBag(true)} disabled={soldOut || busy !== null}>
             {soldOut ? "Sold out" : "Add to bag"}
           </button>
         </div>
-        <button type="button" className="btn btn-outline mt-3 h-[52px] w-full" onClick={buyNow} disabled={soldOut || busy !== null} aria-busy={busy === "buy"}>
+        <button type="button" className="btn btn-outline mt-2.5 h-12 w-full" onClick={buyNow} disabled={soldOut || busy !== null} aria-busy={busy === "buy"}>
           {busy === "buy" ? "Preparing secure checkout…" : "Buy now"}
         </button>
         {error && (
@@ -262,13 +264,20 @@ export function ProductExperience({ product, initialColor, details }: { product:
           </p>
         )}
 
-        <ul className="mt-7 space-y-2 border-y border-line py-5 text-[12.5px] text-muted">
-          <li>
-            Delivery to {market.name}: {ship.days}.{" "}
-            {ship.freeFrom !== null && <>Complimentary over {formatMoney(convert(ship.freeFrom, market.currency), market.currency)}.</>}
-          </li>
-          <li>30-day returns on unworn items.</li>
-          <li>Secure payment — iDEAL, cards, Apple Pay, Google Pay, PayPal.</li>
+        <ul className="mt-7 space-y-2.5 border-y border-line py-6 text-[12.5px] text-muted">
+          {[
+            <>
+              Delivery to {market.name} in {ship.days}
+              {ship.freeFrom !== null && <> · complimentary over {formatMoney(convert(ship.freeFrom, market.currency), market.currency)}</>}
+            </>,
+            <>30-day returns and exchanges</>,
+            <>Secure payment — iDEAL, cards, Apple Pay, Google Pay, PayPal</>,
+          ].map((t, i) => (
+            <li key={i} className="flex gap-3">
+              <span className="mt-[0.65em] h-px w-3 shrink-0 bg-taupe" aria-hidden="true" />
+              <span>{t}</span>
+            </li>
+          ))}
         </ul>
 
         {details}
@@ -276,7 +285,7 @@ export function ProductExperience({ product, initialColor, details }: { product:
 
       {/* Sticky mobile bar */}
       <div
-        className={`fixed inset-x-0 bottom-0 z-40 border-t border-line bg-ivory/97 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur transition-transform duration-500 ease-[var(--ease-luxe)] md:hidden ${
+        className={`fixed inset-x-0 bottom-0 z-40 border-t border-line bg-white/97 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur transition-transform duration-500 ease-[var(--ease-luxe)] md:hidden ${
           stickyVisible ? "translate-y-0" : "translate-y-full"
         }`}
         aria-hidden={!stickyVisible}

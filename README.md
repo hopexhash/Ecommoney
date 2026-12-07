@@ -46,15 +46,18 @@ All variables are documented in [`.env.example`](.env.example). Secrets are read
 - **Shipping rates** (`src/lib/i18n/markets.ts → SHIPPING`) must match the rates set in Shopify or Stripe.
 - **Exchange rates** for non-EUR display are indicative (`RATES`). EUR is authoritative, and the checkout says so.
 
-## Imagery: 3D renders, clearly labelled
+## Imagery: AI-generated visuals and 3D renders, clearly labelled
 
-There is no photography yet. Every product and campaign image is a **computer-generated 3D render** produced by the procedural garment studio in `src/lib/garments` (three.js, rendered headless):
+There is no photography yet. Two kinds of images are used, and every image is labelled in the gallery and in its alt text:
 
-- Each colourway gets `front`, `angle` (three-quarter), `back`, `detail` and `still-life` images, all from the **same garment model**. Images are flagged `rendered: true`, carry a discreet "3D render" label in the gallery, and say "3D render" in their alt text.
-- `public/models/{handle}.glb` powers the interactive viewer. Per-colour albedo textures live in `public/models/{handle}/{colour}/`.
-- There is no on-model photography. The gallery's "model" role is reserved for it; until then the three-quarter render takes its place.
+- **AI-generated visuals** (Figma AI). Each colourway has an isolated product visual, an on-model image, a back view, a detail and a lifestyle image, generated from one fixed garment description per product (`scripts/imagery/build-prompts.mjs` → `scripts/imagery/jobs.json`) so the garment stays as consistent as AI allows. They are a visualisation, not the exact manufactured garment. Every AI file is listed in `src/data/generated-images.json`, and `scripts/imagery/ingest.mjs` registers new ones automatically.
+- **3D renders** from the procedural garment studio (`src/lib/garments`) for colourways not yet regenerated. They also power the interactive 3D viewer (`public/models/*.glb`).
 
-**Replacing with photography:** with Shopify, upload images to the product and use alt-text tags to assign colour and role. For example, `Essential Straight in Ecru #ecru #model` (roles: `#model #back #detail #lifestyle #angle`). Locally, replace the files under `public/images/products/…` (4:5, ≥1600px wide). Campaign images live in `public/images/campaign/`. Drop in photographs with the same names; the alt texts in code mention "3D render" and should be updated too.
+Campaign/editorial slots are defined in `src/lib/campaign.ts`. Each slot falls back to an existing image until its own file exists in `public/images/campaign/`.
+
+**Replacing with photography:** with Shopify, upload images to the product and tag the alt text with colour and role, e.g. `Essential Straight in Ecru #ecru #model` (roles: `#model #back #detail #lifestyle #angle`). Locally, replace files under `public/images/products/<handle>/<colour>/` (4:5) and remove them from `generated-images.json` so they are shown without an AI label.
+
+**Announcement bar:** edit it in Shopify Admin → Settings → Custom data → Shop metafields, namespace `masal`, key `announcement` (single line text, Storefront access enabled). Without Shopify, set `ANNOUNCEMENT_TEXT`.
 
 ## Architecture
 

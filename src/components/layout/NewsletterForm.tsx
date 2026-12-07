@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { ArrowRight } from "@/components/ui/Icons";
 
-export function NewsletterForm({ tone = "light" }: { tone?: "light" | "dark" }) {
+export function NewsletterForm({ tone = "light", id = tone }: { tone?: "light" | "dark"; id?: string }) {
   const [status, setStatus] = useState<"idle" | "loading" | "done" | "error">("idle");
   const [message, setMessage] = useState("");
   const light = tone === "light";
@@ -33,9 +33,9 @@ export function NewsletterForm({ tone = "light" }: { tone?: "light" | "dark" }) 
       }}
     >
       <div className={`flex items-center border-b ${light ? "border-ivory/50 focus-within:border-ivory" : "border-espresso/40 focus-within:border-espresso"} transition-colors`}>
-        <label htmlFor={`nl-email-${tone}`} className="sr-only">Email address</label>
+        <label htmlFor={`nl-email-${id}`} className="sr-only">Email address</label>
         <input
-          id={`nl-email-${tone}`}
+          id={`nl-email-${id}`}
           name="email"
           type="email"
           required

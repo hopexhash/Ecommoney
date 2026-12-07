@@ -57,72 +57,95 @@ export function Gallery({ images, title, model }: { images: ProductImage[]; titl
     if (el) el.scrollTo({ left: i * el.clientWidth, behavior: "smooth" });
   };
 
-  return (
-    <div className="md:flex md:gap-4 lg:gap-5">
-      {/* Thumbnails (desktop) */}
-      <ul className="hidden w-[68px] shrink-0 flex-col gap-3 md:flex lg:w-[76px]" aria-label="Product images">
-        {images.map((img, i) => (
-          <li key={img.src}>
-            <button
-              type="button"
-              onClick={() => {
-                setIndex(i);
-                setShow3d(false);
-              }}
-              aria-label={`Show image ${i + 1}: ${ROLE_LABEL[img.role]}`}
-              aria-current={!show3d && i === index}
-              className={`relative block aspect-[4/5] w-full overflow-hidden bg-[#EDE9E2] outline-offset-2 transition-opacity ${!show3d && i === index ? "opacity-100 ring-1 ring-espresso" : "opacity-60 hover:opacity-100"}`}
-            >
-              <Image src={img.src} alt="" fill sizes="80px" className="object-cover" />
-            </button>
-          </li>
-        ))}
-        {model && (
-          <li>
-            <button
-              type="button"
-              onClick={() => setShow3d(true)}
-              aria-pressed={show3d}
-              className={`flex aspect-[4/5] w-full flex-col items-center justify-center gap-1.5 border text-espresso transition-colors ${show3d ? "border-espresso bg-cream" : "border-line hover:border-espresso"}`}
-            >
-              <CubeIcon size={20} />
-              <span className="text-[9.5px] font-medium uppercase tracking-[0.16em]">3D</span>
-            </button>
-          </li>
-        )}
-      </ul>
+  const desktopImg = useRef<(HTMLDivElement | null)[]>([]);
+  const [activeDesktop, setActiveDesktop] = useState(0);
+  useEffect(() => {
+    const els = desktopImg.current.filter(Boolean) as HTMLDivElement[];
+    if (!els.length) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        const vis = entries.filter((e) => e.isIntersecting).sort((x, y) => y.intersectionRatio - x.intersectionRatio)[0];
+        if (vis) setActiveDesktop(Number((vis.target as HTMLElement).dataset.index));
+      },
+      { threshold: [0.35, 0.6] },
+    );
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, [first]);
 
-      {/* Main stage (desktop) */}
+  const scrollToImage = (i: number) => {
+    setShow3d(false);
+    desktopImg.current[i]?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
+  return (
+    <div className="md:flex md:gap-4 lg:gap-6">
+      {/* Thumbnails (desktop, sticky) */}
+      <div className="hidden w-[60px] shrink-0 md:block lg:w-[68px]">
+        <ul className="sticky top-[calc(var(--header-h)+1.5rem)] flex flex-col gap-2.5" aria-label="Product images">
+          {images.map((img, i) => (
+            <li key={img.src}>
+              <button
+                type="button"
+                onClick={() => scrollToImage(i)}
+                aria-label={`Show image ${i + 1}: ${ROLE_LABEL[img.role]}`}
+                aria-current={!show3d && i === activeDesktop}
+                className={`relative block aspect-[4/5] w-full overflow-hidden bg-tile transition-opacity ${!show3d && i === activeDesktop ? "opacity-100 outline outline-1 outline-offset-2 outline-espresso" : "opacity-55 hover:opacity-100"}`}
+              >
+                <Image src={img.src} alt="" fill sizes="70px" className="object-cover" />
+              </button>
+            </li>
+          ))}
+          {model && (
+            <li>
+              <button
+                type="button"
+                onClick={() => {
+                  setShow3d(true);
+                  window.scrollTo({ top: 0, behavior: "smooth" });
+                }}
+                aria-pressed={show3d}
+                className={`flex aspect-[4/5] w-full flex-col items-center justify-center gap-1 border text-espresso transition-colors ${show3d ? "border-espresso bg-cream" : "border-line hover:border-espresso"}`}
+              >
+                <CubeIcon size={18} />
+                <span className="text-[9px] font-medium uppercase tracking-[0.16em]">3D</span>
+              </button>
+            </li>
+          )}
+        </ul>
+      </div>
+
+      {/* Stacked editorial gallery (desktop) */}
       <div className="relative hidden flex-1 md:block">
-        <div className="relative aspect-[4/5] overflow-hidden bg-[#EDE9E2]">
-          {show3d && model ? (
-            isDesktop ? <Viewer3D src={model.src} textureBase={model.textureBase} title={title} /> : null
-          ) : (
-            <ZoomImage key={current.src} image={current} onOpen={() => setLightbox(index)} priority={index === 0} />
-          )}
-          {!show3d && current.rendered && <RenderBadge />}
-          {!show3d && (
-            <button
-              type="button"
-              onClick={() => setLightbox(index)}
-              className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center bg-ivory/90 text-espresso hover:bg-ivory"
-              aria-label="Open fullscreen gallery"
-            >
-              <ExpandIcon size={18} />
-            </button>
-          )}
-          {show3d && (
-            <button type="button" onClick={() => setShow3d(false)} className="absolute right-4 top-4 flex h-10 items-center gap-2 bg-ivory/90 px-3 text-[11px] font-medium uppercase tracking-[0.14em] text-espresso hover:bg-ivory">
+        {show3d && model && isDesktop && (
+          <div className="relative mb-2.5 aspect-[4/5] overflow-hidden bg-tile">
+            <Viewer3D src={model.src} textureBase={model.textureBase} title={title} />
+            <button type="button" onClick={() => setShow3d(false)} className="absolute right-4 top-4 flex h-10 items-center gap-2 bg-white/90 px-3 text-[10.5px] font-medium uppercase tracking-[0.16em] text-espresso hover:bg-white">
               <CloseIcon size={14} /> Close 3D
             </button>
-          )}
+          </div>
+        )}
+        <div className="flex flex-col gap-2.5">
+          {images.map((img, i) => (
+            <div
+              key={img.src}
+              ref={(el) => {
+                desktopImg.current[i] = el;
+              }}
+              data-index={i}
+              className="relative aspect-[4/5] scroll-mt-[calc(var(--header-h)+1rem)] overflow-hidden bg-tile"
+            >
+              <ZoomImage image={img} onOpen={() => setLightbox(i)} priority={i === 0} />
+              <ImageBadge image={img} />
+            </div>
+          ))}
         </div>
       </div>
 
       {/* Mobile swipe track */}
       <div className="relative -mx-(--gutter) md:hidden">
         {show3d && model ? (
-          <div className="relative aspect-[4/5] bg-[#EDE9E2]">
+          <div className="relative aspect-[4/5] bg-tile">
             {!isDesktop && <Viewer3D src={model.src} textureBase={model.textureBase} title={title} />}
             <button type="button" onClick={() => setShow3d(false)} className="absolute right-3 top-3 flex h-10 items-center gap-2 bg-ivory/90 px-3 text-[11px] font-medium uppercase tracking-[0.14em] text-espresso">
               <CloseIcon size={14} /> Close 3D
@@ -130,6 +153,7 @@ export function Gallery({ images, title, model }: { images: ProductImage[]; titl
           </div>
         ) : (
           <>
+            <div className="relative">
             <div
               ref={track}
               onScroll={onTrackScroll}
@@ -142,7 +166,7 @@ export function Gallery({ images, title, model }: { images: ProductImage[]; titl
                 <button
                   key={img.src}
                   type="button"
-                  className="relative aspect-[4/5] w-full shrink-0 snap-center bg-[#EDE9E2]"
+                  className="relative aspect-[4/5] w-full shrink-0 snap-center bg-tile"
                   onClick={() => setLightbox(i)}
                   aria-label={`Image ${i + 1} of ${images.length}: ${img.alt}. Open fullscreen`}
                 >
@@ -150,11 +174,12 @@ export function Gallery({ images, title, model }: { images: ProductImage[]; titl
                 </button>
               ))}
             </div>
-            {current?.rendered && <RenderBadge />}
+            {current && <ImageBadge image={current} />}
             <div className="pointer-events-none absolute inset-x-0 bottom-4 flex justify-center gap-1.5" aria-hidden="true">
               {images.map((img, i) => (
-                <span key={img.src} className={`h-[3px] transition-all duration-300 ${i === index ? "w-6 bg-espresso" : "w-3 bg-espresso/25"}`} />
+                <span key={img.src} className={`h-[2px] transition-all duration-300 ${i === index ? "w-6 bg-espresso" : "w-3 bg-espresso/25"}`} />
               ))}
+            </div>
             </div>
             <span className="sr-only" aria-live="polite">{`Image ${index + 1} of ${images.length}`}</span>
           </>
@@ -198,10 +223,14 @@ function useIsDesktop() {
   return desktop;
 }
 
-function RenderBadge() {
+/** Discreet, honest label for images that are not photographs. */
+function ImageBadge({ image }: { image: ProductImage }) {
+  if (!image.rendered && !image.generated) return null;
+  const text = image.generated ? "AI-generated image" : "3D render";
+  const title = image.generated ? "This image was generated with AI to visualise the garment; it is not a photograph." : "This image is a computer-generated 3D render of the garment, not a photograph.";
   return (
-    <span className="pointer-events-none absolute bottom-4 left-4 bg-ivory/85 px-2.5 py-1 text-[9.5px] font-medium uppercase tracking-[0.16em] text-muted md:bottom-4" title="This image is a computer-generated 3D render of the garment, not a photograph.">
-      3D render
+    <span className="pointer-events-none absolute left-3 top-3 bg-white/80 px-2 py-0.5 text-[9px] font-medium uppercase tracking-[0.16em] text-muted" title={title}>
+      {text}
     </span>
   );
 }
@@ -226,9 +255,9 @@ function ZoomImage({ image, onOpen, priority }: { image: ProductImage; onOpen: (
         alt={image.alt}
         fill
         preload={priority}
-        sizes="(min-width:1280px) 50vw, (min-width:768px) 55vw, 100vw"
-        className="object-cover transition-transform duration-500 ease-[var(--ease-luxe)]"
-        style={origin ? { transform: "scale(1.9)", transformOrigin: origin } : undefined}
+        sizes="(min-width:1280px) 52vw, (min-width:768px) 55vw, 100vw"
+        className="object-cover transition-transform duration-700 ease-[var(--ease-luxe)]"
+        style={origin ? { transform: "scale(1.6)", transformOrigin: origin } : undefined}
       />
     </button>
   );
@@ -287,6 +316,7 @@ function Lightbox({ images, start, title, onClose }: { images: ProductImage[]; s
         <p className="label text-muted" aria-live="polite">
           {i + 1} / {images.length}
           {img.rendered && <span className="ml-3 text-[10px]">· 3D render</span>}
+          {img.generated && <span className="ml-3 text-[10px]">· AI-generated image</span>}
         </p>
         <div className="flex items-center gap-1">
           <button type="button" className="flex h-11 w-11 items-center justify-center hover:bg-cream" onClick={() => setZoom((z) => Math.min(3, z + 0.75))} aria-label="Zoom in">
@@ -353,7 +383,7 @@ function Lightbox({ images, start, title, onClose }: { images: ProductImage[]; s
               }}
               aria-label={`Show image ${n + 1}`}
               aria-current={n === i}
-              className={`relative h-12 w-10 overflow-hidden bg-[#EDE9E2] ${n === i ? "ring-1 ring-espresso" : "opacity-60 hover:opacity-100"}`}
+              className={`relative h-12 w-10 overflow-hidden bg-tile ${n === i ? "ring-1 ring-espresso" : "opacity-60 hover:opacity-100"}`}
             >
               <Image src={im.src} alt="" fill sizes="40px" className="object-cover" />
             </button>

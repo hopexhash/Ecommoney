@@ -22,6 +22,8 @@ export interface ProductImage {
   role: ImageRole;
   /** True when the image is a computer-generated render (not a photograph). */
   rendered?: boolean;
+  /** True when the image was generated with AI (not a photograph of the product). */
+  generated?: boolean;
 }
 
 export interface ProductColor {
@@ -86,7 +88,7 @@ export interface Collection {
   image: { src: string; alt: string; width: number; height: number };
   seo: { title: string; description: string };
   /** Which products belong to the collection (serializable rule). */
-  rule: { collection?: CollectionHandle; isNew?: boolean };
+  rule: { collection?: CollectionHandle; isNew?: boolean; handles?: string[] };
 }
 
 export interface CheckoutLine {

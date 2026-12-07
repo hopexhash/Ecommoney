@@ -3,41 +3,31 @@ import localFont from "next/font/local";
 import "./globals.css";
 import { SITE } from "@/lib/config";
 import { getProducts, summarize } from "@/lib/commerce";
-import { getDictionary } from "@/lib/i18n/config";
+import { getSiteSettings } from "@/lib/settings";
 import { StoreProvider } from "@/components/store/store";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { CartDrawer } from "@/components/cart/CartDrawer";
 import { JsonLd, organizationLd, websiteLd } from "@/lib/seo";
 
-const cormorant = localFont({
-  src: [
-    { path: "../fonts/cormorant-garamond-latin-300-normal.woff2", weight: "300", style: "normal" },
-    { path: "../fonts/cormorant-garamond-latin-400-normal.woff2", weight: "400", style: "normal" },
-    { path: "../fonts/cormorant-garamond-latin-400-italic.woff2", weight: "400", style: "italic" },
-    { path: "../fonts/cormorant-garamond-latin-500-normal.woff2", weight: "500", style: "normal" },
-  ],
-  variable: "--font-cormorant",
-  display: "swap",
-  // Not preloaded: four faces would compete with the hero image. Headlines
-  // fade in after a short delay, by which time the font has arrived.
-  preload: false,
-  fallback: ["Georgia", "serif"],
-});
-
-const manrope = localFont({
-  src: [{ path: "../fonts/manrope-latin-wght-normal.woff2", weight: "200 800", style: "normal" }],
-  variable: "--font-manrope",
-  display: "swap",
-  fallback: ["system-ui", "sans-serif"],
-});
-
 const bodoni = localFont({
-  src: [{ path: "../fonts/bodoni-moda-latin-500-normal.woff2", weight: "500", style: "normal" }],
+  src: [
+    { path: "../fonts/bodoni-moda-latin-wght-normal.woff2", weight: "400 900", style: "normal" },
+    { path: "../fonts/bodoni-moda-latin-wght-italic.woff2", weight: "400 900", style: "italic" },
+  ],
   variable: "--font-bodoni",
   display: "swap",
-  preload: true,
-  fallback: ["Didot", "Georgia", "serif"],
+  // Headlines fade in after a short delay, so the serif need not compete
+  // with the hero image for bandwidth.
+  preload: false,
+  fallback: ["Didot", "Times New Roman", "serif"],
+});
+
+const dmSans = localFont({
+  src: [{ path: "../fonts/dm-sans-latin-wght-normal.woff2", weight: "100 1000", style: "normal" }],
+  variable: "--font-dmsans",
+  display: "swap",
+  fallback: ["Helvetica Neue", "Helvetica", "Arial", "sans-serif"],
 });
 
 export const metadata: Metadata = {
@@ -63,7 +53,7 @@ export const metadata: Metadata = {
     siteName: "MASAL",
     locale: "en_GB",
     url: SITE.url,
-    title: "MASAL — Timeless by nature. Refined by design.",
+    title: "MASAL — The new standard of everyday elegance",
     description: SITE.description,
     images: [{ url: "/images/campaign/og.jpg", width: 1200, height: 630, alt: "MASAL — premium menswear" }],
   },
@@ -74,16 +64,15 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#F5F2EB",
+  themeColor: "#EBE5D9",
   width: "device-width",
   initialScale: 1,
 };
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
-  const products = await getProducts();
-  const t = getDictionary();
+  const [products, settings] = await Promise.all([getProducts(), getSiteSettings()]);
   return (
-    <html lang="en" className={`${cormorant.variable} ${manrope.variable} ${bodoni.variable}`}>
+    <html lang="en" className={`${bodoni.variable} ${dmSans.variable}`}>
       <head>
         <script
           // mark JS availability before paint so reveal animations never hide content without JS
@@ -95,7 +84,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           Skip to content
         </a>
         <StoreProvider>
-          <Header products={products.map(summarize)} announcement={t.announcement} />
+          <Header products={products.map(summarize)} announcement={settings.announcement} />
           <main id="main">{children}</main>
           <Footer />
           <CartDrawer />
