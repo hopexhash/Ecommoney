@@ -61,9 +61,16 @@ html {
 html {
   background: var(--color-espresso);
 }
+/* body is espresso too (Safari fills pull-to-refresh space with it); the page
+   content itself sits on white inside <main>. */
 body {
   min-height: 100svh;
+  background: var(--color-espresso);
+}
+main {
   background: var(--color-white);
+}
+body {
   color: var(--color-espresso);
   font-family: var(--font-sans);
   font-size: 14.5px;
