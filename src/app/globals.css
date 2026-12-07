@@ -664,6 +664,12 @@ html.intro .words-in {
   animation: ann-out 0.7s var(--ease-expo) both;
 }
 
+/* Elements whose layout depends on the title font (tab underlines) wait for
+   it, so they never appear at a stand-in width and then shrink. */
+html.js:not(.fonts) .font-gate {
+  visibility: hidden;
+}
+
 /* Small number changes (bag quantity, count) tick in. */
 .tick {
   animation: fade-up 0.35s var(--ease-expo) both;

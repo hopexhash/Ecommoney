@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { useBag, useMarket } from "@/components/store/store";
 
@@ -10,7 +11,7 @@ import { useBag, useMarket } from "@/components/store/store";
 export function CheckoutButton({ className = "" }: { className?: string }) {
   const { lines } = useBag();
   const { market } = useMarket();
-  const [state, setState] = useState<{ loading: boolean; error?: string }>({ loading: false });
+  const [state, setState] = useState<{ loading: boolean; error?: string; preview?: boolean }>({ loading: false });
 
   async function go() {
     setState({ loading: true });
@@ -25,7 +26,7 @@ export function CheckoutButton({ className = "" }: { className?: string }) {
         window.location.assign(data.url);
         return;
       }
-      setState({ loading: false, error: data.error ?? "Checkout is temporarily unavailable. Please try again." });
+      setState({ loading: false, error: data.error ?? "Checkout is temporarily unavailable. Please try again.", preview: res.status === 501 });
     } catch {
       setState({ loading: false, error: "We could not reach checkout. Please check your connection and try again." });
     }
@@ -39,6 +40,14 @@ export function CheckoutButton({ className = "" }: { className?: string }) {
       {state.error && (
         <p role="alert" className="mt-3 text-[12.5px] leading-relaxed text-error">
           {state.error}
+          {state.preview && (
+            <>
+              {" "}
+              <Link href="/checkout/preview" className="underline underline-offset-4">
+                Preview the checkout
+              </Link>
+            </>
+          )}
         </p>
       )}
     </div>

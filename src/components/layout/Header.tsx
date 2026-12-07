@@ -124,7 +124,7 @@ export function Header({ products, announcement }: { products: ProductSummary[];
     timer.current = setTimeout(() => setPanel(null), 180);
   };
 
-  const navItem = "label relative flex h-full items-center text-[11px] tracking-[0.2em] text-espresso nav-link 3xl:text-[12.5px]";
+  const navItem = "label relative flex h-full items-center text-[11px] tracking-[0.2em] text-ivory nav-link 3xl:text-[12.5px]";
 
   return (
     <>
@@ -133,11 +133,11 @@ export function Header({ products, announcement }: { products: ProductSummary[];
         style={{ viewTransitionName: "site-header" }}
         onMouseLeave={close}
       >
-        <div className="flex h-[var(--announce-h)] items-center justify-center bg-espresso px-4 text-center text-[9.5px] font-medium uppercase tracking-[0.16em] text-ivory md:text-[10.5px] md:tracking-[0.22em]">
+        <div className="flex h-[var(--announce-h)] items-center justify-center border-b border-line bg-white px-4 text-center text-[9.5px] font-medium uppercase tracking-[0.16em] text-espresso md:text-[10.5px] md:tracking-[0.22em]">
           <AnnouncementRotator text={announcement} />
         </div>
 
-        <div className={`border-b bg-cream transition-[border-color,box-shadow] duration-500 ${scrolled || panel ? "border-line shadow-[0_1px_0_rgba(48,40,32,0.04)]" : "border-transparent"}`}>
+        <div className={`border-b bg-espresso text-ivory transition-[border-color,box-shadow] duration-500 ${scrolled || panel ? "border-white/10 shadow-[0_1px_0_rgba(0,0,0,0.08)]" : "border-transparent"}`}>
           <div className="container-luxe grid h-[var(--header-h)] grid-cols-[1fr_auto_1fr] items-center">
             {/* left */}
             <div className="flex h-full items-center" data-intro style={{ "--di": "380ms" } as React.CSSProperties}>
@@ -180,7 +180,7 @@ export function Header({ products, announcement }: { products: ProductSummary[];
 
             {/* centre */}
             <div className="justify-self-center" onMouseEnter={close} data-intro style={{ "--di": "60ms" } as React.CSSProperties}>
-              <HeaderWordmark className="text-espresso" />
+              <HeaderWordmark className="text-ivory" />
             </div>
 
             {/* right */}
@@ -194,7 +194,7 @@ export function Header({ products, announcement }: { products: ProductSummary[];
               <button type="button" className="relative -mr-2 p-2 transition-opacity hover:opacity-60" aria-label={`Shopping bag, ${count} ${count === 1 ? "item" : "items"}`} onClick={openBag}>
                 <BagIcon />
                 {count > 0 && (
-                  <span key={count} className="tick absolute right-0 top-0.5 flex h-[17px] min-w-[17px] items-center justify-center rounded-full bg-espresso px-1 text-[9.5px] font-medium text-ivory" aria-hidden="true">
+                  <span key={count} className="tick absolute right-0 top-0.5 flex h-[17px] min-w-[17px] items-center justify-center rounded-full bg-ivory px-1 text-[9.5px] font-medium text-espresso" aria-hidden="true">
                     {count}
                   </span>
                 )}
@@ -250,7 +250,7 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
   useEffect(() => {
     if (open) panelRef.current?.querySelector<HTMLElement>("button, a")?.focus();
   }, [open]);
-  const row = "flex w-full items-center justify-between border-b border-line py-4 text-left text-[12px] font-medium uppercase tracking-[0.2em] text-espresso";
+  const row = "flex w-full items-center justify-between border-b border-white/10 py-4 text-left text-[12px] font-medium uppercase tracking-[0.2em] text-ivory";
   return (
     <div className={`fixed inset-0 z-50 lg:hidden ${open ? "" : "pointer-events-none"}`} aria-hidden={!open} inert={!open}>
       <div className={`absolute inset-0 bg-ink/35 transition-opacity duration-500 ${open ? "opacity-100" : "opacity-0"}`} onClick={onClose} />
@@ -259,10 +259,10 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
         role="dialog"
         aria-modal="true"
         aria-label="Menu"
-        className={`absolute inset-y-0 left-0 flex w-[88%] max-w-[420px] flex-col bg-cream transition-transform duration-700 ease-[var(--ease-drawer)] ${open ? "translate-x-0" : "-translate-x-full"}`}
+        className={`absolute inset-y-0 left-0 flex w-[88%] max-w-[420px] flex-col bg-espresso text-ivory transition-transform duration-700 ease-[var(--ease-drawer)] ${open ? "translate-x-0" : "-translate-x-full"}`}
       >
-        <div className="flex h-[var(--header-h)] shrink-0 items-center justify-between border-b border-line bg-cream px-5">
-          <HeaderWordmark size="sm" className="text-espresso" />
+        <div className="flex h-[var(--header-h)] shrink-0 items-center justify-between border-b border-white/10 bg-espresso px-5">
+          <HeaderWordmark size="sm" className="text-ivory" />
           <button type="button" className="-mr-2 p-2" aria-label="Close menu" onClick={onClose}>
             <CloseIcon />
           </button>
@@ -272,10 +272,10 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
             Men {section === "clothing" ? <MinusIcon size={14} /> : <PlusIcon size={14} />}
           </button>
           {section === "clothing" && (
-            <ul className="border-b border-line py-3">
+            <ul className="border-b border-white/10 py-3">
               {CLOTHING.map((l) => (
                 <li key={l.href}>
-                  <Link href={l.href} className="block py-2.5 pl-1 text-[14px] text-espresso" onClick={onClose}>
+                  <Link href={l.href} className="block py-2.5 pl-1 text-[14px] text-ivory" onClick={onClose}>
                     {l.label}
                   </Link>
                 </li>
@@ -289,14 +289,14 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
             Collections {section === "collections" ? <MinusIcon size={14} /> : <PlusIcon size={14} />}
           </button>
           {section === "collections" && (
-            <ul className="grid grid-cols-3 gap-2 border-b border-line py-4">
+            <ul className="grid grid-cols-3 gap-2 border-b border-white/10 py-4">
               {COLLECTIONS.map((c) => (
                 <li key={c.href}>
                   <Link href={c.href} onClick={onClose} className="block">
                     <div className="relative aspect-[3/4] bg-tile">
                       <Image src={c.image} alt={c.alt} fill sizes="30vw" className="object-cover object-[50%_25%]" />
                     </div>
-                    <p className="mt-2 text-[10px] font-medium uppercase tracking-[0.14em] text-espresso">{c.label}</p>
+                    <p className="mt-2 text-[10px] font-medium uppercase tracking-[0.14em] text-ivory">{c.label}</p>
                   </Link>
                 </li>
               ))}
@@ -308,14 +308,14 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
           <Link href="/journal" className={row} onClick={onClose}>
             Journal
           </Link>
-          <div className="mt-8 space-y-4 text-[13px] text-muted">
+          <div className="mt-8 space-y-4 text-[13px] text-ivory/70">
             <Link href="/account" className="flex items-center gap-3" onClick={onClose}>
               <UserIcon size={18} /> Account
             </Link>
             <Link href="/contact" className="block" onClick={onClose}>
               Client service
             </Link>
-            <CountrySelector />
+            <CountrySelector tone="light" />
           </div>
         </nav>
       </div>

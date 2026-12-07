@@ -83,7 +83,7 @@ export function Footer() {
         </ul>
       </div>
 
-      <div className="bg-cream text-espresso">
+      <div className="bg-espresso text-ivory">
         <div className="container-luxe">
           <Reveal variant="stagger" className="grid gap-12 py-16 md:py-20 lg:grid-cols-12">
             <div className="lg:col-span-4">
@@ -92,7 +92,7 @@ export function Footer() {
             <Reveal as="nav" variant="stagger" aria-label="Footer" className="grid grid-cols-2 gap-10 sm:grid-cols-3 lg:col-span-6 lg:col-start-6">
               {COLUMNS.map((c) => (
                 <div key={c.title}>
-                  <p className="eyebrow mb-5 text-muted">{c.title}</p>
+                  <p className="eyebrow mb-5 text-ivory/65">{c.title}</p>
                   <ul className="space-y-3 text-[13px]">
                     {c.links.map((l) => (
                       <li key={l.href + l.label}>
@@ -107,8 +107,8 @@ export function Footer() {
             </Reveal>
           </Reveal>
 
-          <div className="flex flex-col items-center gap-6 border-t border-line py-10">
-            <Wordmark mark="lockup" size="lg" className="text-espresso" />
+          <div className="flex flex-col items-center gap-6 border-t border-ivory/15 py-10">
+            <Wordmark mark="lockup" size="lg" className="text-ivory" />
             {SOCIAL.length > 0 && (
               <ul className="flex items-center gap-5" aria-label="Social media">
                 {SOCIAL.map(({ href, label, Icon }) => (
@@ -122,23 +122,23 @@ export function Footer() {
             )}
           </div>
 
-          <div className="flex flex-col gap-6 border-t border-line py-8 text-[12px] text-muted lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex flex-col gap-6 border-t border-ivory/15 py-8 text-[12px] text-ivory/65 lg:flex-row lg:items-center lg:justify-between">
             <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-              <CountrySelector />
+              <CountrySelector tone="light" />
               <CurrencySelector />
             </div>
-            <PaymentIcons />
+            <PaymentIcons tone="light" />
             <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
               <span>
                 © <Year /> BAGDATLI
               </span>
-              <Link href="/privacy" className="hover:text-espresso">
+              <Link href="/privacy" className="hover:text-ivory">
                 Privacy
               </Link>
-              <Link href="/cookies" className="hover:text-espresso">
+              <Link href="/cookies" className="hover:text-ivory">
                 Cookies
               </Link>
-              <Link href="/terms" className="hover:text-espresso">
+              <Link href="/terms" className="hover:text-ivory">
                 Terms
               </Link>
             </div>

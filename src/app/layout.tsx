@@ -13,6 +13,8 @@ import { ScrollRestorer } from "@/components/layout/ScrollRestorer";
 import { SiteChrome } from "@/components/layout/SiteChrome";
 import { JsonLd, organizationLd, websiteLd } from "@/lib/seo";
 
+// Poppins sets every title: "block" (it is preloaded) so titles first paint in
+// Poppins instead of a wider stand-in that visibly shrinks when it swaps.
 const poppins = localFont({
   src: [
     { path: "../fonts/poppins-latin-300-normal.woff2", weight: "300", style: "normal" },
@@ -20,7 +22,7 @@ const poppins = localFont({
     { path: "../fonts/poppins-latin-500-normal.woff2", weight: "500", style: "normal" },
   ],
   variable: "--font-poppins",
-  display: "swap",
+  display: "block",
   fallback: ["Helvetica Neue", "Arial", "sans-serif"],
 });
 
@@ -75,7 +77,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#EBE5D9",
+  themeColor: "#FFFFFF",
   width: "device-width",
   initialScale: 1,
 };
@@ -94,7 +96,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         <script
           // mark JS availability before paint so reveal animations never hide content without JS
-          dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }}
+          dangerouslySetInnerHTML={{ __html: "var d=document.documentElement;d.classList.add('js');document.fonts&&document.fonts.ready.then(function(){d.classList.add('fonts')});setTimeout(function(){d.classList.add('fonts')},2500)" }}
         />
         <script
           // Phones: lock the hero height to the viewport measured on load (--hero-vh).

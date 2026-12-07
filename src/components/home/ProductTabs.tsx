@@ -13,7 +13,7 @@ export function ProductTabs({ tabs }: { tabs: { id: string; label: string; produ
   const tab = tabs.find((t) => t.id === active) ?? tabs[0];
   return (
     <div>
-      <div role="tablist" aria-label="Featured products" className="mb-10 flex items-center justify-center gap-8 md:mb-12 md:gap-12">
+      <div role="tablist" aria-label="Featured products" className="font-gate mb-10 flex items-center justify-center gap-8 md:mb-12 md:gap-12">
         {tabs.map((t) => (
           <button
             key={t.id}
