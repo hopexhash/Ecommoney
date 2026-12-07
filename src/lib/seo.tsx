@@ -22,7 +22,7 @@ export function organizationLd() {
     "@id": `${SITE.url}/#organization`,
     name: "MASAL",
     url: SITE.url,
-    logo: absUrl("/icon.png"),
+    logo: absUrl("/brand/masal-logo-dark.png"),
     slogan: SITE.tagline,
     description: SITE.description,
     email: SITE.email,

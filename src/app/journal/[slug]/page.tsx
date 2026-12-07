@@ -52,7 +52,7 @@ async function Article({ params }: { params: PageProps<"/journal/[slug]">["param
     image: absUrl(a.image.src),
     mainEntityOfPage: absUrl(`/journal/${a.slug}`),
     author: { "@type": "Organization", name: "MASAL" },
-    publisher: { "@type": "Organization", name: "MASAL", logo: { "@type": "ImageObject", url: absUrl("/icon.png") } },
+    publisher: { "@type": "Organization", name: "MASAL", logo: { "@type": "ImageObject", url: absUrl("/brand/masal-logo-dark.png") } },
   };
 
   return (

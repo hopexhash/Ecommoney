@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getImageProps } from "next/image";
 import { campaignImage } from "@/lib/campaign";
+import { Logo } from "@/components/brand/Wordmark";
 
 /**
  * Cinematic campaign hero: full-bleed, art-directed (landscape on desktop,
@@ -24,9 +25,9 @@ export function Hero() {
       <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(25,25,25,0.08)_0%,rgba(25,25,25,0)_40%,rgba(25,25,25,0.45)_100%)]" />
 
       <div className="relative flex h-full flex-col items-center justify-end px-6 pb-[max(4.5rem,11vh)] text-center">
-        <p className="wordmark rise mb-5 text-[12px] text-white/90" style={{ animationDelay: "200ms" }}>
-          Masal
-        </p>
+        <div className="rise mb-6 text-white" style={{ animationDelay: "200ms" }}>
+          <Logo size="lg" title={null} />
+        </div>
         <h1 id="hero-title" className="heading rise max-w-[22ch] text-[clamp(1.6rem,3.4vw,3rem)] text-white" style={{ animationDelay: "350ms" }}>
           The new standard of everyday elegance.
         </h1>
