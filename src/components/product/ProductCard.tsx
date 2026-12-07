@@ -105,7 +105,7 @@ export function ProductCard({ product, priority = false, sizes = "(min-width:128
                 type="button"
                 onClick={() => setColorSlug(c.slug)}
                 onMouseEnter={() => setColorSlug(c.slug)}
-                className={`flex h-6 w-6 items-center justify-center rounded-full ${c.slug === color.slug ? "ring-1 ring-espresso/60" : ""}`}
+                className={`flex h-6 w-6 items-center justify-center rounded-full ${c.slug === color.slug ? "ring-1 ring-inset ring-espresso/60" : ""}`}
                 aria-label={`${c.name}${c.slug === color.slug ? " (selected)" : ""}`}
                 aria-pressed={c.slug === color.slug}
                 title={c.name}
