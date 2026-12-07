@@ -12,11 +12,6 @@ const read = (): Record<string, number> => {
     return {};
   }
 };
-
-// While a navigation or a restore is under way, scroll events belong to the
-// transition, not to the visitor, and are not recorded.
-let restoring = false;
-let navigating = false;
 const save = (url: string, y: number) => {
   const all = read();
   all[url] = y;
@@ -25,14 +20,20 @@ const save = (url: string, y: number) => {
   } catch {}
 };
 
+// The page currently shown and the visitor's last scroll position on it.
+// Updated only by the visitor's own scrolling, never during a navigation or a
+// restore, and written to storage only at the moment the page is left.
+const cur = { url: "", y: 0 };
+let busy = false;
+
 /** Scrolls back to `target`, re-applying while the page settles. */
 function restore(target: number) {
-  restoring = true;
-  // Re-apply over the first moments: the router and late-arriving content
-  // (images, streamed sections) can still move the page while it settles.
-  // Stops early if the visitor scrolls themselves.
+  busy = true;
+  // The router and late-arriving content (images, streamed sections) can still
+  // move the page while it settles. Stops early if the visitor scrolls.
   const stop = () => {
-    restoring = false;
+    busy = false;
+    cur.y = window.scrollY;
     timers.forEach(clearTimeout);
     window.removeEventListener("wheel", stop);
     window.removeEventListener("touchstart", stop);
@@ -52,9 +53,9 @@ function restore(target: number) {
 /**
  * Back / forward scroll restoration. The browser restores the old position the
  * moment the URL changes, before the previous page has re-rendered, so long
- * pages came back cut short. Positions are remembered per URL and re-applied
- * from the back/forward event once the page is back. Link navigations are
- * left to Next.js (top of page).
+ * pages came back cut short. Positions are remembered per URL when a page is
+ * left and re-applied from the back/forward event once the page is back. Link
+ * navigations are left to Next.js (top of page).
  */
 export function ScrollRestorer() {
   const pathname = usePathname();
@@ -64,34 +65,31 @@ export function ScrollRestorer() {
   useEffect(() => {
     if (!("scrollRestoration" in history)) return;
     history.scrollRestoration = "manual";
+    cur.url = here();
+    cur.y = window.scrollY;
     // A page reload keeps its position too (as the browser would).
     if ((performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined)?.type === "reload") {
       const y = read()[here()];
       if (y) restore(y);
     }
-    let frame = 0;
-    let last: [string, number] | null = null;
     const onScroll = () => {
-      if (restoring || navigating) return;
-      last = [here(), window.scrollY];
-      if (!frame)
-        frame = requestAnimationFrame(() => {
-          frame = 0;
-          if (last) save(last[0], last[1]);
-        });
+      if (!busy && here() === cur.url) cur.y = window.scrollY;
     };
-    // Record the exact position when a link is followed, before Next.js
+    // Leaving through a link: remember the exact position before Next.js
     // scrolls the next page to the top.
     const onClick = (e: MouseEvent) => {
       const a = (e.target as Element | null)?.closest?.("a[href]");
       if (!a || e.defaultPrevented) return;
-      save(here(), window.scrollY);
-      navigating = true;
+      save(cur.url, cur.y);
+      busy = true;
     };
-    // Next.js re-renders the previous page during its own popstate handling,
-    // so restore from here rather than waiting for a route change.
+    // Leaving through back / forward: remember the page we left, then restore
+    // the one we return to. Next.js re-renders the previous page during its own
+    // popstate handling, so this runs from here rather than on a route change.
     const onPop = () => {
-      const target = read()[here()] ?? 0;
+      if (cur.url) save(cur.url, cur.y);
+      cur.url = here();
+      const target = read()[cur.url] ?? 0;
       requestAnimationFrame(() => restore(target));
     };
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -99,15 +97,18 @@ export function ScrollRestorer() {
     document.addEventListener("click", onClick, true);
     return () => {
       window.removeEventListener("scroll", onScroll);
-      document.removeEventListener("click", onClick, true);
       window.removeEventListener("popstate", onPop);
-      if (frame) cancelAnimationFrame(frame);
+      document.removeEventListener("click", onClick, true);
     };
   }, []);
 
   useEffect(() => {
-    // The new page is committed: let the visitor's scrolling be recorded again.
-    const t = setTimeout(() => (navigating = false), 400);
+    // The new page is committed: track the visitor's scrolling on it again.
+    const t = setTimeout(() => {
+      cur.url = here();
+      if (!document.hidden) cur.y = window.scrollY;
+      busy = false;
+    }, 400);
     return () => clearTimeout(t);
   }, [url]);
 
