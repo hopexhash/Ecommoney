@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import type { CardProduct } from "@/lib/commerce/card";
 import { Price } from "@/components/ui/Price";
 
@@ -22,6 +22,16 @@ export function ProductCard({ product, priority = false, sizes = "(min-width:128
   const gallery = color.gallery?.length ? color.gallery : [color.front, ...(color.hover ? [color.hover] : [])];
   const [shown, setShown] = useState<number | null>(null);
   const [armed, setArmed] = useState(false);
+  const touchTimer = useRef<number | undefined>(undefined);
+  const touchStart = useRef<number | null>(null);
+  const held = useRef(false);
+  function endTouch() {
+    window.clearTimeout(touchTimer.current);
+    // Held long enough to show the photos: swallow the click that follows.
+    held.current = touchStart.current !== null;
+    touchStart.current = null;
+    setShown(null);
+  }
 
   /** Maps the pointer's horizontal position to one of the hover photos (index ≥ 1). */
   function scrub(e: React.PointerEvent<HTMLElement>) {
@@ -37,15 +47,39 @@ export function ProductCard({ product, priority = false, sizes = "(min-width:128
       <div className="relative aspect-[4/5] overflow-hidden bg-tile">
         <Link
           href={href}
-          className="absolute inset-0 block transition-[scale] duration-[1200ms] ease-[var(--ease-expo)] md:group-hover/card:scale-[1.03]"
+          className="absolute inset-0 block select-none [-webkit-touch-callout:none] transition-[scale] duration-[1200ms] ease-[var(--ease-expo)] md:group-hover/card:scale-[1.03]"
           aria-label={`${name}, ${color.name}`}
           onPointerEnter={(e) => {
             if (e.pointerType !== "mouse") return;
             setArmed(true);
             scrub(e);
           }}
-          onPointerMove={(e) => e.pointerType === "mouse" && scrub(e)}
+          onPointerMove={(e) => {
+            if (e.pointerType === "mouse" || (e.pointerType === "touch" && shown !== null)) scrub(e);
+          }}
           onPointerLeave={() => setShown(null)}
+          // Touch: holding a finger on the photo shows the next photo (sliding
+          // sideways steps through them); lifting returns to the first. A quick
+          // tap still opens the product; scrolling cancels it.
+          onPointerDown={(e) => {
+            if (e.pointerType !== "touch" || gallery.length < 2) return;
+            setArmed(true);
+            const x = e.clientX;
+            touchTimer.current = window.setTimeout(() => {
+              touchStart.current = x;
+              setShown(1);
+            }, 140);
+          }}
+          onPointerUp={() => endTouch()}
+          onPointerCancel={() => endTouch()}
+          onClick={(e) => {
+            // A hold that showed other photos ends without opening the product.
+            if (held.current) {
+              e.preventDefault();
+              held.current = false;
+            }
+          }}
+          onContextMenu={(e) => shown !== null && e.preventDefault()}
         >
           <Image
             src={color.front}
@@ -67,13 +101,13 @@ export function ProductCard({ product, priority = false, sizes = "(min-width:128
                 fill
                 sizes={sizes}
                 loading={armed ? "eager" : "lazy"}
-                className={`hidden object-cover transition-opacity duration-[450ms] ease-[var(--ease-luxe)] md:block ${shown === i + 1 ? "opacity-100" : "opacity-0"}`}
+                className={`object-cover transition-opacity duration-[450ms] ease-[var(--ease-luxe)] ${shown === i + 1 ? "opacity-100" : "opacity-0"}`}
               />
             ) : null,
           )}
         </Link>
         {shown !== null && gallery.length > 2 && (
-          <div className="pointer-events-none absolute inset-x-3 top-3 z-[1] hidden gap-1 md:flex" aria-hidden="true">
+          <div className="pointer-events-none absolute inset-x-3 top-3 z-[1] flex gap-1" aria-hidden="true">
             {gallery.slice(1).map((src, i) => (
               <span key={src} className={`h-[2px] flex-1 transition-colors duration-300 ${shown === i + 1 ? "bg-espresso/80" : "bg-espresso/15"}`} />
             ))}
@@ -81,7 +115,7 @@ export function ProductCard({ product, priority = false, sizes = "(min-width:128
         )}
 
         {(product.isNew || soldOut || onSale) && (
-          <span className="pointer-events-none absolute left-3 top-3 text-[9.5px] transition-opacity duration-300 md:group-hover/card:opacity-0 font-medium uppercase tracking-[0.18em] text-espresso">
+          <span className={`pointer-events-none absolute left-3 top-3 text-[9.5px] transition-opacity duration-300 md:group-hover/card:opacity-0 ${shown !== null ? "opacity-0" : ""} font-medium uppercase tracking-[0.18em] text-espresso`}>
             {soldOut ? "Sold out" : onSale ? `−${Math.round((1 - product.price / product.compareAt!) * 100)}%` : "New"}
           </span>
         )}
