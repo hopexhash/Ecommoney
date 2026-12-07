@@ -80,7 +80,9 @@ export function ScrollRestorer() {
     const onClick = (e: MouseEvent) => {
       const a = (e.target as Element | null)?.closest?.("a[href]");
       if (!a || e.defaultPrevented) return;
-      save(cur.url, cur.y);
+      // Read the live position: a scroll just before the click may not have
+      // reported its scroll event yet.
+      save(cur.url, !busy && here() === cur.url ? window.scrollY : cur.y);
       busy = true;
     };
     // Leaving through back / forward: remember the page we left, then restore

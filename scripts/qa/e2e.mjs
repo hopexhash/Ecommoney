@@ -279,6 +279,8 @@ await step("Motion: intro once per session, reduced motion, no layout shift, his
     }),
   );
   assert(idx >= 0, "no product fully in view");
+  // Record the position at the moment of the click (Playwright may scroll first).
+  await page.evaluate(() => document.addEventListener("click", () => sessionStorage.setItem("qa:y", String(scrollY)), { capture: true, once: true }));
   await page.locator("main article a").nth(idx).click();
   await page.waitForURL(/\/products\//);
   const pdp = page.url();
@@ -287,7 +289,8 @@ await step("Motion: intro once per session, reduced motion, no layout shift, his
   await page.waitForURL(/\/collections\/denim/);
   await page.waitForTimeout(600);
   const y = await page.evaluate(() => scrollY);
-  assert(before > 200 && Math.abs(y - before) < 80, `scroll not restored on back (${before} → ${y})`);
+  const atClick = Number(await page.evaluate(() => sessionStorage.getItem("qa:y")));
+  assert(before > 200 && Math.abs(y - atClick) < 80, `scroll not restored on back (${atClick} → ${y})`);
   await page.goForward();
   await page.waitForURL(pdp);
   assert(!errors.length, "console errors:\n" + errors.join("\n"));
