@@ -39,7 +39,7 @@ export default async function HomePage() {
   const tileDenim = campaignImage("tileDenim");
   const tileSets = campaignImage("tileSets");
   const editorial = campaignImage("editorial");
-  const story = campaignImage("brandStory");
+  const story = campaignImage("philosophy");
 
   return (
     <>
@@ -148,7 +148,7 @@ export default async function HomePage() {
       {/* 8 — Brand story */}
       <section className="grid bg-white md:grid-cols-2" aria-labelledby="brand-story">
         <div className="relative aspect-[4/5] md:order-2 md:aspect-auto md:min-h-[680px] lg:h-[clamp(640px,88vh,980px)] lg:min-h-0">
-          <Image src={story.src} alt={story.alt} fill sizes="(min-width:768px) 50vw, 100vw" className="object-cover object-[50%_35%] lg:object-[50%_22%]" />
+          <Image src={story.src} alt={story.alt} fill sizes="(min-width:768px) 50vw, 100vw" className="object-cover object-[50%_45%]" />
         </div>
         <div className="flex items-center bg-mist px-(--gutter) py-20 md:px-[8%] md:py-24">
           <Reveal className="max-w-lg">

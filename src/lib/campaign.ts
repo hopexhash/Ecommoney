@@ -15,7 +15,7 @@ export interface CampaignImage {
 }
 
 export type CampaignSlot =
-  | "heroDesktop" | "heroMobile" | "tileDenim" | "tileSets" | "editorial" | "brandStory"
+  | "heroDesktop" | "heroMobile" | "tileDenim" | "tileSets" | "editorial" | "brandStory" | "philosophy"
   | "worldDenim" | "worldEffortless" | "worldEssentials" | "worldSimplicity" | "bannerAll" | "bannerNew";
 
 type Slot = { file: string; alt: string; w: number; h: number; fallback: { file: string; alt: string; w: number; h: number } };
@@ -29,6 +29,7 @@ const SLOTS: Record<CampaignSlot, Slot> = {
   tileDenim: { file: "tile-denim.webp", alt: `Model in dark indigo straight-leg jeans and a white shirt against a sunlit limestone wall${AI}`, w: 960, h: 1280, fallback: { file: "editorial-denim.webp", alt: `Folded BAGDATLI denim${R}`, w: 1600, h: 2000 } },
   tileSets: { file: "tile-sets.webp", alt: `Model in a matching taupe knit polo and trouser set on a sunlit terrace${AI}`, w: 960, h: 1280, fallback: { file: "story-niche.webp", alt: `BAGDATLI set in an arched niche${R}`, w: 1600, h: 2000 } },
   editorial: { file: "editorial-denim-monogram.webp", alt: "Close-up of dark indigo BAGDATLI jeans with the silver B monogram below the coin pocket, worn with a cream knit sweater", w: 1199, h: 1312, fallback: { file: "../products/minimalist-cotton-set/ivory/still-life.webp", alt: `Model in the ivory cotton set seated on a sunlit Mediterranean terrace${AI}`, w: 1024, h: 1280 } },
+  philosophy: { file: "packaging-gift-box.webp", alt: "BAGDATLI gift box in warm beige with the BB monogram and a monogrammed ribbon", w: 1086, h: 1448, fallback: { file: "story-niche.webp", alt: "BAGDATLI still life", w: 1600, h: 2000 } },
   brandStory: { file: "brand-story.webp", alt: `A sunlit villa terrace with a folded knit sweater and suede loafers${AI}`, w: 1536, h: 864, fallback: { file: "../products/heritage-knit-set/taupe/still-life.webp", alt: `Model in the taupe knit set on a stone terrace above the sea${AI}`, w: 1024, h: 1280 } },
   worldDenim: { file: "world-denim-edit.webp", alt: `Folded jeans in several washes on a travertine table${AI}`, w: 1024, h: 1280, fallback: { file: "../products/essential-straight-denim/indigo-rinse/still-life.webp", alt: `Folded indigo jeans, a cream sweater and suede loafers on travertine${AI}`, w: 1024, h: 1280 } },
   worldEffortless: { file: "world-effortless.webp", alt: `Model in a heather-grey hoodie set at a sunlit café${AI}`, w: 1024, h: 1280, fallback: { file: "../products/everyday-premium-set/heather-grey/still-life.webp", alt: `Model in the heather-grey hoodie set on a terrace at golden hour${AI}`, w: 1024, h: 1280 } },
