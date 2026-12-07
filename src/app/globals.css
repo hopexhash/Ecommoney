@@ -734,8 +734,14 @@ html.intro .words-in {
 
 /* Elements whose layout depends on the title font (tab underlines) wait for
    it, so they never appear at a stand-in width and then shrink. */
-html.js:not(.fonts) .font-gate {
-  visibility: hidden;
+.font-gate {
+  transition:
+    opacity 0.9s var(--ease-expo) 0.15s,
+    transform 1s var(--ease-expo) 0.15s;
+}
+html.js .font-gate:not([data-ready]) {
+  opacity: 0;
+  transform: translateY(12px);
 }
 
 /* Small number changes (bag quantity, count) tick in. */
