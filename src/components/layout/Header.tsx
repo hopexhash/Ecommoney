@@ -27,7 +27,7 @@ const COLLECTIONS = [
 
 // Desktop mega menus: quiet text columns and small captioned images.
 const MEN_COLUMNS = [
-  { title: "New Arrivals", links: [{ href: "/collections/new-arrivals", label: "This Season" }, { href: "/collections/all", label: "All Clothing" }] },
+  { title: "New In", links: [{ href: "/collections/new-arrivals", label: "New Arrivals" }, { href: "/collections/all", label: "All Clothing" }] },
   { title: "Clothing", links: [{ href: "/collections/denim", label: "Jeans" }, { href: "/collections/sets", label: "Matching Sets" }, { href: "/collections/all", label: "View All" }] },
   { title: "Collections", links: COLLECTIONS.map(({ href, label }) => ({ href, label })) },
 ];
