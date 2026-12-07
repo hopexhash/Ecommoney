@@ -1,8 +1,8 @@
 // Builds the BAGDATLI brand assets.
 //  - Monogram: traced from the supplied "B" mark (brand-source/bagdatli-monogram-original.png,
 //    black on light grey) into a transparency mask plus coloured PNGs.
-//  - Wordmark + lockup: "BAGDATLI" (and "A LEGACY OF ELEGANCE.") set in Bodoni Moda,
-//    rendered once in a headless browser so the logo never depends on font loading.
+//  - Wordmark: traced from the supplied logo (brand-source/bagdatli-wordmark-original.jpg).
+//  - Lockup: that wordmark with "A LEGACY OF ELEGANCE." beneath, set in Poppins.
 // Outputs public/brand/*.png and src/components/brand/logo-meta.ts.
 // Usage: node scripts/brand/build-brand.mjs
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
@@ -63,32 +63,46 @@ function bbox(buf, W, H, test) {
   globalThis.MONO = { W, H };
 }
 
-// ── Wordmark and lockup ───────────────────────────────────────────────────
-const font = readFileSync("src/fonts/bodoni-moda-latin-wght-normal.woff2").toString("base64");
-const browser = await chromium.launch();
-const page = await browser.newPage({ deviceScaleFactor: 1 });
-await page.setContent(`<!doctype html><html><head><style>
-  @font-face { font-family: Bodoni; src: url(data:font/woff2;base64,${font}) format("woff2"); font-weight: 400 900; }
-  html, body { margin: 0; background: transparent; }
-  .wm { display: inline-block; padding: 40px 60px; font-family: Bodoni; color: #000; text-align: center; }
-  .name { font-size: 220px; font-weight: 500; letter-spacing: 0.2em; margin-right: -0.2em; line-height: 1; }
-  .motto { margin-top: 70px; font-size: 50px; font-weight: 500; letter-spacing: 0.42em; margin-right: -0.42em; line-height: 1; }
-</style></head><body>
-  <div id="wordmark" class="wm"><div class="name">BAGDATLI</div></div><br>
-  <div id="lockup" class="wm"><div class="name">BAGDATLI</div><div class="motto">A LEGACY OF ELEGANCE.</div></div>
-</body></html>`);
-await page.evaluate(() => document.fonts.ready);
-
+// ── Wordmark: traced from the supplied logo (black on white) ─────────────
 const meta = {};
-for (const id of ["wordmark", "lockup"]) {
-  const png = await page.locator(`#${id}`).screenshot({ omitBackground: true });
-  // Black text on transparency → alpha channel is the mask; trim to the ink.
-  const trimmed = await sharp(png).trim({ threshold: 1 }).toBuffer();
-  const { data, info } = await sharp(trimmed).ensureAlpha().extractChannel(3).raw().toBuffer({ resolveWithObject: true });
-  await writeVariants(data, info.width, info.height, `bagdatli-${id}`);
-  meta[id] = { W: info.width, H: info.height };
+{
+  const src = "brand-source/bagdatli-wordmark-original.jpg";
+  const { data, info } = await sharp(src).greyscale().raw().toBuffer({ resolveWithObject: true });
+  const b = bbox(data, info.width, info.height, (v) => v < 128);
+  const pad = 4;
+  const crop = { left: b.x0 - pad, top: b.y0 - pad, width: b.x1 - b.x0 + 1 + pad * 2, height: b.y1 - b.y0 + 1 + pad * 2 };
+  const lum = await sharp(src).extract(crop).greyscale().raw().toBuffer();
+  const W = crop.width, H = crop.height;
+  const alpha = Buffer.alloc(W * H);
+  for (let i = 0; i < W * H; i++) alpha[i] = Math.max(0, Math.min(255, Math.round(((235 - lum[i]) / 215) * 255)));
+  await writeVariants(alpha, W, H, "bagdatli-wordmark");
+  meta.wordmark = { W, H, alpha };
 }
-await browser.close();
+
+// ── Lockup: the wordmark with the motto set beneath it ────────────────────
+{
+  const font = readFileSync("src/fonts/poppins-latin-400-normal.woff2").toString("base64");
+  const browser = await chromium.launch();
+  const page = await browser.newPage({ deviceScaleFactor: 1 });
+  const { W } = meta.wordmark;
+  const size = Math.round(W * 0.034);
+  await page.setContent(`<!doctype html><html><head><style>
+    @font-face { font-family: P; src: url(data:font/woff2;base64,${font}) format("woff2"); }
+    html, body { margin: 0; background: transparent; }
+    #m { display: inline-block; font-family: P; font-size: ${size}px; letter-spacing: 0.42em; margin-right: -0.42em; color: #000; line-height: 1; padding: 10px; white-space: nowrap; }
+  </style></head><body><div id="m">A LEGACY OF ELEGANCE.</div></body></html>`);
+  await page.evaluate(() => document.fonts.ready);
+  const motto = await sharp(await page.locator("#m").screenshot({ omitBackground: true })).trim({ threshold: 1 }).ensureAlpha().extractChannel(3).raw().toBuffer({ resolveWithObject: true });
+  await browser.close();
+  const gap = Math.round(meta.wordmark.H * 0.42);
+  const LW = Math.max(W, motto.info.width), LH = meta.wordmark.H + gap + motto.info.height;
+  const out = Buffer.alloc(LW * LH);
+  const blit = (src, w, h, x0, y0) => { for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) out[(y0 + y) * LW + x0 + x] = src[y * w + x]; };
+  blit(meta.wordmark.alpha, W, meta.wordmark.H, Math.round((LW - W) / 2), 0);
+  blit(motto.data, motto.info.width, motto.info.height, Math.round((LW - motto.info.width) / 2), meta.wordmark.H + gap);
+  await writeVariants(out, LW, LH, "bagdatli-lockup");
+  meta.lockup = { W: LW, H: LH };
+}
 
 writeFileSync(
   "src/components/brand/logo-meta.ts",

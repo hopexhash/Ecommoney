@@ -32,8 +32,6 @@
   --font-sans: var(--font-dmsans), "DM Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
   /* Brand serif for the motto and brand lines (the logo itself is an image). */
   --font-wordmark: var(--font-bodoni), "Bodoni Moda", Didot, "Bodoni 72", Georgia, serif;
-  /* Header wordmark: Arial Black, with Archivo Black as the bundled stand-in. */
-  --font-heavy: "Arial Black", var(--font-archivo-black), "Archivo Black", Arial, sans-serif;
   --font-menu: var(--font-poppins), "Poppins", "Helvetica Neue", Arial, sans-serif;
 
   --ease-luxe: cubic-bezier(0.22, 0.61, 0.36, 1);

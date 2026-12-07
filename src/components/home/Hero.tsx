@@ -37,8 +37,7 @@ export function Hero() {
 
       <div className="relative flex h-full flex-col items-center justify-center px-6 pb-6 text-center lg:mx-auto lg:justify-end lg:max-w-[1680px] lg:items-start lg:px-(--gutter) lg:pb-[max(4rem,10vh)] lg:text-left 3xl:max-w-[1840px]">
         <div className="rise mb-5 text-white lg:mb-8" style={{ "--d": "200ms", "--di": "450ms" } as React.CSSProperties}>
-          <Logo size="lg" title={null} className="mx-auto lg:mx-0" />
-          <p className="mt-3 pl-[0.42em] font-wordmark text-[11px] tracking-[0.42em] text-white/85 uppercase lg:mt-4 lg:pl-0 lg:text-[12px]">A legacy of elegance.</p>
+          <Logo mark="lockup" size="lg" title={null} className="mx-auto lg:mx-0" />
         </div>
         <h1 id="hero-title" className="heading words-in max-w-[22ch] text-[clamp(1.3rem,5.6vw,2.2rem)] text-white lg:max-w-none lg:text-[clamp(2.2rem,3.1vw,4rem)] lg:leading-[1.1]">
           <SplitWords lines={["Timeless style.", "Distinctive character."]} />

@@ -2,7 +2,7 @@
 
 Storefront for **BAGDATLI**, a European fashion house of understated luxury. *A legacy of elegance.*
 
-**Brand assets** (`public/brand/`): the BAGDATLI wordmark and the wordmark + motto lockup, set in Bodoni Moda, and the "B" monogram traced from `brand-source/bagdatli-monogram-original.png`. Each comes as `-mask` (used as a CSS mask so it takes the text colour), `-dark` (espresso) and `-light` (white) PNGs. Rebuild with `node scripts/brand/build-brand.mjs`, then `npm run render:icons` for the favicon, app icons and Open Graph image.
+**Brand assets** (`public/brand/`): the BAGDATLI wordmark traced from `brand-source/bagdatli-wordmark-original.jpg`, the wordmark + motto lockup, and the "B" monogram traced from `brand-source/bagdatli-monogram-original.png`. Each comes as `-mask` (used as a CSS mask so it takes the text colour), `-dark` (espresso) and `-light` (white) PNGs. Rebuild with `node scripts/brand/build-brand.mjs`, then `npm run render:icons` for the favicon, app icons and Open Graph image.
 
 Built with Next.js 16 (App Router, Cache Components, Turbopack), React 19, Tailwind CSS v4 and three.js.
 

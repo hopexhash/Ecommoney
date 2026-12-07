@@ -34,15 +34,6 @@ const bodoni = localFont({
   fallback: ["Didot", "Georgia", "serif"],
 });
 
-// Header wordmark: Arial Black where the device has it (Windows, macOS);
-// Archivo Black (open-source, near-identical proportions) everywhere else.
-const archivoBlack = localFont({
-  src: [{ path: "../fonts/archivo-black-latin-400-normal.woff2", weight: "900", style: "normal" }],
-  variable: "--font-archivo-black",
-  display: "swap",
-  fallback: ["Arial Black", "Arial", "sans-serif"],
-});
-
 const dmSans = localFont({
   src: [{ path: "../fonts/dm-sans-latin-wght-normal.woff2", weight: "100 1000", style: "normal" }],
   variable: "--font-dmsans",
@@ -99,7 +90,7 @@ const HERO_LOCK = `(function(){var d=document.documentElement,w=innerWidth;funct
 export default async function RootLayout({ children }: LayoutProps<"/">) {
   const [products, settings] = await Promise.all([getProducts(), getSiteSettings()]);
   return (
-    <html lang="en" suppressHydrationWarning className={`${dmSans.variable} ${poppins.variable} ${bodoni.variable} ${archivoBlack.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${dmSans.variable} ${poppins.variable} ${bodoni.variable}`}>
       <head>
         <script
           // mark JS availability before paint so reveal animations never hide content without JS

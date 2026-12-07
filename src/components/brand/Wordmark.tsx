@@ -4,7 +4,7 @@ import { LOCKUP_RATIO, LOCKUP_SRC, MONOGRAM_RATIO, MONOGRAM_SRC, WORDMARK_RATIO,
 /**
  * BAGDATLI brand marks, rendered as CSS masks so they take the current text
  * colour: espresso on light surfaces, white over campaign imagery.
- *  - wordmark: "BAGDATLI" in Bodoni Moda (header, footer)
+ *  - wordmark: the supplied BAGDATLI logo (header, menus)
  *  - lockup:   wordmark with "A LEGACY OF ELEGANCE." beneath (hero, launch)
  *  - monogram: the B mark (favicon, small brand moments)
  * Sized by height; width follows each mark's aspect ratio.
@@ -17,7 +17,7 @@ const MARKS = {
 type Mark = keyof typeof MARKS;
 
 const HEIGHTS: Record<Mark, Record<"xs" | "sm" | "md" | "lg" | "xl", string>> = {
-  wordmark: { xs: "h-[11px]", sm: "h-[15px]", md: "h-[16px] md:h-[19px] 3xl:h-[21px]", lg: "h-[22px] md:h-[26px]", xl: "h-[clamp(1.6rem,4.5vw,3.4rem)]" },
+  wordmark: { xs: "h-[12px]", sm: "h-[18px]", md: "h-[18px] md:h-[21px] 3xl:h-[23px]", lg: "h-[26px] md:h-[32px]", xl: "h-[clamp(1.6rem,4.5vw,3.4rem)]" },
   lockup: { xs: "h-[22px]", sm: "h-[30px]", md: "h-[40px]", lg: "h-[46px] md:h-[60px]", xl: "h-[clamp(3rem,9vw,6.5rem)]" },
   monogram: { xs: "h-[18px]", sm: "h-[24px]", md: "h-[32px]", lg: "h-[44px]", xl: "h-[64px]" },
 };
@@ -48,12 +48,11 @@ export function Logo({ className = "", size = "md", mark = "wordmark", title = "
   );
 }
 
-/** Header wordmark: "BAGDATLI" set as live text in Arial Black. */
+/** Header wordmark: the BAGDATLI logo, linking home. */
 export function HeaderWordmark({ className = "", size = "md" }: { className?: string; size?: "sm" | "md" }) {
-  const text = size === "sm" ? "text-[19px]" : "text-[19px] md:text-[22px] 3xl:text-[24px]";
   return (
     <LogoLink href="/">
-      <span className={`font-heavy block font-black leading-none tracking-[0.06em] [font-synthesis:none] ${text} ${className}`}>BAGDATLI</span>
+      <Logo size={size} title={null} className={className} />
     </LogoLink>
   );
 }
