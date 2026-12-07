@@ -11,21 +11,9 @@ import { CartDrawer } from "@/components/cart/CartDrawer";
 import { SiteChrome } from "@/components/layout/SiteChrome";
 import { JsonLd, organizationLd, websiteLd } from "@/lib/seo";
 
-const bodoni = localFont({
-  src: [
-    { path: "../fonts/bodoni-moda-latin-wght-normal.woff2", weight: "400 900", style: "normal" },
-    { path: "../fonts/bodoni-moda-latin-wght-italic.woff2", weight: "400 900", style: "italic" },
-  ],
-  variable: "--font-bodoni",
-  display: "swap",
-  // Headlines fade in after a short delay, so the serif need not compete
-  // with the hero image for bandwidth.
-  preload: false,
-  fallback: ["Didot", "Times New Roman", "serif"],
-});
-
 const poppins = localFont({
   src: [
+    { path: "../fonts/poppins-latin-300-normal.woff2", weight: "300", style: "normal" },
     { path: "../fonts/poppins-latin-400-normal.woff2", weight: "400", style: "normal" },
     { path: "../fonts/poppins-latin-500-normal.woff2", weight: "500", style: "normal" },
   ],
@@ -83,7 +71,7 @@ export const viewport: Viewport = {
 export default async function RootLayout({ children }: LayoutProps<"/">) {
   const [products, settings] = await Promise.all([getProducts(), getSiteSettings()]);
   return (
-    <html lang="en" className={`${bodoni.variable} ${dmSans.variable} ${poppins.variable}`}>
+    <html lang="en" className={`${dmSans.variable} ${poppins.variable}`}>
       <head>
         <script
           // mark JS availability before paint so reveal animations never hide content without JS
