@@ -54,7 +54,7 @@ export function Footer() {
       </h2>
 
       {/* Service strip */}
-      <div className="border-t border-line bg-ivory">
+      <div className="bg-mist">
         <ul className="container-luxe grid grid-cols-2 gap-y-8 py-10 md:grid-cols-4 md:py-12">
           {SERVICES.map((s) => (
             <li key={s.title} className="px-2 text-center">
