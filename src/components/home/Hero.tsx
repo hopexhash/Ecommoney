@@ -2,6 +2,7 @@ import Link from "next/link";
 import { getImageProps } from "next/image";
 import { campaignImage } from "@/lib/campaign";
 import { Logo } from "@/components/brand/Wordmark";
+import { ScrollCue } from "./ScrollCue";
 
 /**
  * Cinematic campaign hero: full-bleed, art-directed (landscape on desktop,
@@ -41,11 +42,7 @@ export function Hero() {
           </Link>
         </div>
       </div>
-      <a href="#collections-nav" className="absolute bottom-6 left-1/2 hidden h-11 w-11 -translate-x-1/2 items-center justify-center rounded-full border border-white/60 text-white transition-colors hover:bg-white hover:text-espresso md:flex" aria-label="Scroll to collections">
-        <svg width="12" height="8" viewBox="0 0 12 8" fill="none" aria-hidden="true">
-          <path d="m1 1.5 5 5 5-5" stroke="currentColor" />
-        </svg>
-      </a>
+      <ScrollCue target="collections-nav" />
     </section>
   );
 }
