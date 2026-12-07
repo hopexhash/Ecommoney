@@ -1,4 +1,4 @@
-# MASAL — masalglobal.com
+# MASAL — masalamsterdam.com
 
 Storefront for **MASAL**, a quiet-luxury menswear label. *Timeless by nature. Refined by design.*
 
@@ -85,6 +85,12 @@ scripts/                    render pipeline, Shopify seed, QA
 - **Accessibility:** skip link, focus-trapped dialogs, keyboard-operable gallery and lightbox, visible focus, labelled controls, `prefers-reduced-motion` respected (no auto-rotate in 3D, no reveal animations).
 - **Security headers:** HSTS, nosniff, frame options, referrer and permissions policies (`next.config.ts`).
 
+## Pre-launch password gate
+
+While the `SITE_PASSWORD` environment variable is set, every page shows the launch screen (`/launch`) until the visitor enters the password. A correct password sets an httpOnly cookie (an HMAC signature, not the password) valid for 30 days. The whole site is `noindex` and `robots.txt` disallows crawling while the gate is on, and APIs answer 401. Logic: `src/proxy.ts`, `src/lib/site-lock.ts`, `src/app/api/unlock`.
+
+**To launch publicly:** delete `SITE_PASSWORD` in Vercel → Project → Settings → Environment Variables, then redeploy. Changing the password signs everyone out.
+
 ## Deployment
 
-Deploy to Vercel (or any Node host): set the environment variables, then run `npm run build`. Point `masalglobal.com` at the deployment and set `NEXT_PUBLIC_SITE_URL`.
+Deploy to Vercel (or any Node host): set the environment variables, then run `npm run build`. The production domain is `masalamsterdam.com` (apex) with `www` redirecting to it; `NEXT_PUBLIC_SITE_URL` is set to `https://masalamsterdam.com`.

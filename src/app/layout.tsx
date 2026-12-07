@@ -8,6 +8,7 @@ import { StoreProvider } from "@/components/store/store";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { CartDrawer } from "@/components/cart/CartDrawer";
+import { SiteChrome } from "@/components/layout/SiteChrome";
 import { JsonLd, organizationLd, websiteLd } from "@/lib/seo";
 
 const bodoni = localFont({
@@ -84,10 +85,14 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           Skip to content
         </a>
         <StoreProvider>
-          <Header products={products.map(summarize)} announcement={settings.announcement} />
+          <SiteChrome>
+            <Header products={products.map(summarize)} announcement={settings.announcement} />
+          </SiteChrome>
           <main id="main">{children}</main>
-          <Footer />
-          <CartDrawer />
+          <SiteChrome>
+            <Footer />
+            <CartDrawer />
+          </SiteChrome>
         </StoreProvider>
         <JsonLd data={[organizationLd(), websiteLd()]} />
       </body>

@@ -337,7 +337,9 @@ select.field {
   }
 }
 .page-transition {
-  animation: page-in 0.7s var(--ease-luxe) both;
+  /* backwards: no transform is retained afterwards, so fixed-position
+     descendants (launch screen, sticky bars) stay relative to the viewport. */
+  animation: page-in 0.7s var(--ease-luxe) backwards;
 }
 
 @keyframes hero-drift {

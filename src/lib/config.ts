@@ -5,7 +5,7 @@
 export const SITE = {
   name: "MASAL",
   legalName: process.env.NEXT_PUBLIC_LEGAL_NAME ?? "MASAL",
-  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://masalglobal.com").replace(/\/$/, ""),
+  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://masalamsterdam.com").replace(/\/$/, ""),
   tagline: "Timeless by nature. Refined by design.",
   description:
     "MASAL is a European menswear house for quiet luxury: premium denim and matching sets with timeless silhouettes, restrained details and an old-money sensibility.",
