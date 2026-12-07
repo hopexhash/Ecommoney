@@ -157,7 +157,7 @@ export function Gallery({ images, title, model }: { images: ProductImage[]; titl
             <div
               ref={track}
               onScroll={onTrackScroll}
-              className="no-scrollbar flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain"
+              className="no-scrollbar flex snap-x snap-mandatory overflow-x-auto overflow-y-hidden overscroll-x-contain"
               aria-roledescription="carousel"
               aria-label={`${title} images`}
               tabIndex={0}

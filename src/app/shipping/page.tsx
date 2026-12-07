@@ -19,7 +19,7 @@ export default function ShippingPage() {
             id: "rates",
             title: "Rates & delivery times",
             body: (
-              <div className="not-prose overflow-x-auto">
+              <div className="not-prose overflow-x-auto overflow-y-hidden">
                 <table className="w-full min-w-[480px] border-collapse text-left text-[14px]">
                   <thead>
                     <tr className="border-b border-line-strong">

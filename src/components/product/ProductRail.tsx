@@ -95,7 +95,7 @@ export function ProductRail({
         <ul
           ref={ref}
           onScroll={measure}
-          className="reveal-stagger no-scrollbar -mx-(--gutter) flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain scroll-px-(--gutter) px-(--gutter) md:gap-5 lg:mx-0 lg:gap-2 lg:scroll-px-0 lg:px-0"
+          className="reveal-stagger no-scrollbar -mx-(--gutter) flex snap-x snap-mandatory gap-4 overflow-x-auto overflow-y-hidden overscroll-x-contain scroll-px-(--gutter) px-(--gutter) md:gap-5 lg:mx-0 lg:gap-2 lg:scroll-px-0 lg:px-0"
           aria-label={label}
         >
           {products.map((p) => (

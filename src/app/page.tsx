@@ -126,7 +126,7 @@ export default async function HomePage() {
               <SplitWords text="The BAGDATLI World" />
             </Reveal>
           </div>
-          <ul className="no-scrollbar -mx-(--gutter) flex snap-x snap-mandatory gap-4 overflow-x-auto px-(--gutter) md:mx-0 md:grid md:grid-cols-4 md:gap-5 md:overflow-visible md:px-0">
+          <ul className="no-scrollbar -mx-(--gutter) flex snap-x snap-mandatory gap-4 overflow-x-auto overflow-y-hidden px-(--gutter) md:mx-0 md:grid md:grid-cols-4 md:gap-5 md:overflow-visible md:px-0">
             {WORLD.map((w, i) => {
               const img = campaignImage(w.slot);
               return (
