@@ -56,7 +56,13 @@ html {
   scroll-padding-top: calc(var(--header-h) + 16px);
 }
 
+/* Overscroll (pull-to-refresh, rubber-band at the ends) shows espresso, the
+   colour of the header and footer, rather than white. */
+html {
+  background: var(--color-espresso);
+}
 body {
+  min-height: 100svh;
   background: var(--color-white);
   color: var(--color-espresso);
   font-family: var(--font-sans);

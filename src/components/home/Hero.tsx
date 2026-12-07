@@ -20,8 +20,10 @@ export function Hero() {
   // viewport unit, so the image doesn't rescale when the address bar hides.
   // Below lg the banner is ~70% of the screen with the copy centred and the
   // scroll button resting on its lower edge; desktop keeps the left-aligned layout.
+  // The ::before strip runs up behind the header, so pulling the page down
+  // (pull-to-refresh) shows espresso, matching the header, not a white gap.
   return (
-    <section className="relative z-10 mt-[calc(var(--announce-h)+var(--header-h))] h-[calc(var(--hero-vh,100svh)*0.7)] min-h-[440px] w-full bg-ivory text-white lg:h-[calc(78svh-var(--announce-h)-var(--header-h))] lg:min-h-[560px]" aria-labelledby="hero-title">
+    <section className="relative z-10 mt-[calc(var(--announce-h)+var(--header-h))] before:pointer-events-none before:absolute before:inset-x-0 before:bottom-full before:h-[100svh] before:bg-espresso before:content-[''] h-[calc(var(--hero-vh,100svh)*0.7)] min-h-[440px] w-full bg-ivory text-white lg:h-[calc(78svh-var(--announce-h)-var(--header-h))] lg:min-h-[560px]" aria-labelledby="hero-title">
       {/* Unveiled from the ivory ground on load (clip-path, so it paints at once). */}
       <div className="hero-frame absolute inset-0 overflow-hidden bg-sand">
       <picture>
