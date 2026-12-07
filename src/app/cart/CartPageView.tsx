@@ -9,7 +9,7 @@ export function CartPageView() {
   const { lines } = useBag();
   if (!lines.length) {
     return (
-      <div className="max-w-md">
+      <div className="stagger-in max-w-md">
         <p className="text-[15px] text-muted">Your bag is empty.</p>
         <div className="mt-8 flex flex-wrap gap-3">
           <Link href="/collections/denim" className="btn btn-primary">Shop jeans</Link>

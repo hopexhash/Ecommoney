@@ -77,7 +77,7 @@ export function CartDrawer() {
             </div>
           </>
         ) : (
-          <div className="flex flex-1 flex-col items-center justify-center px-10 text-center">
+          <div className="stagger-in flex flex-1 flex-col items-center justify-center px-10 text-center">
             <p className="heading text-[18px]">Your bag is empty.</p>
             <p className="mt-3 text-[14px] text-muted">Begin with the essentials.</p>
             <div className="mt-8 flex w-full flex-col gap-3">
