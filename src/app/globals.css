@@ -638,6 +638,12 @@ html.intro .words-in {
 .panel-stagger > :nth-child(4) { animation-delay: 180ms; }
 .panel-stagger > :nth-child(5) { animation-delay: 240ms; }
 
+/* Bag lines glide in when added. */
+.bag-line {
+  animation: fade-up 0.5s var(--ease-expo) both;
+  --rise: 10px;
+}
+
 /* Small number changes (bag quantity, count) tick in. */
 .tick {
   animation: fade-up 0.35s var(--ease-expo) both;
