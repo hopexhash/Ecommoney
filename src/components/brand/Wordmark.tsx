@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { LogoLink } from "./LogoLink";
 import { LOGO_RATIO, LOGO_SRC } from "./logo-meta";
 
 /**
@@ -34,8 +34,8 @@ export function Logo({ className = "", size = "md", title = "MASAL" }: { classNa
 export function Wordmark({ className = "", href = "/", size = "md" }: { className?: string; href?: string | null; size?: keyof typeof HEIGHTS }) {
   if (!href) return <Logo className={className} size={size} />;
   return (
-    <Link href={href} aria-label="MASAL — home" className="inline-flex items-center">
+    <LogoLink href={href}>
       <Logo className={className} size={size} title={null} />
-    </Link>
+    </LogoLink>
   );
 }
