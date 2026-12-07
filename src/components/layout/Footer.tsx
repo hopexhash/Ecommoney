@@ -41,10 +41,11 @@ const COLUMNS = [
 ];
 
 const SERVICES = [
-  { title: "Complimentary shipping", text: "On Dutch orders over €150, EU over €250", href: "/shipping" },
-  { title: "30-day returns", text: "Easy returns and exchanges", href: "/returns" },
-  { title: "Secure payment", text: "iDEAL, cards, Apple Pay, PayPal", href: "/faq" },
-  { title: "Client service", text: "Personal advice on fit and sizing", href: "/contact" },
+  // `short` / `brief`: one-line versions for the two-column phone layout.
+  { title: "Complimentary shipping", short: "Free shipping", text: "On Dutch orders over €150, EU over €250", brief: "NL over €150", href: "/shipping" },
+  { title: "30-day returns", short: "30-day returns", text: "Easy returns and exchanges", brief: "Easy exchanges", href: "/returns" },
+  { title: "Secure payment", short: "Secure payment", text: "iDEAL, cards, Apple Pay, PayPal", brief: "iDEAL, cards, PayPal", href: "/faq" },
+  { title: "Client service", short: "Client service", text: "Personal advice on fit and sizing", brief: "Advice on fit", href: "/contact" },
 ];
 
 
@@ -64,12 +65,18 @@ export function Footer() {
 
       {/* Service strip */}
       <div className="bg-mist">
-        <ul className="container-luxe grid grid-cols-2 gap-y-8 py-10 md:grid-cols-4 md:py-12">
-          {SERVICES.map((s) => (
-            <li key={s.title} className="px-2 text-center">
+        <ul className="container-luxe grid grid-cols-2 py-4 md:grid-cols-4 md:py-12">
+          {SERVICES.map((s, i) => (
+            <li key={s.title} className={`px-2 py-6 text-center md:py-0 ${i % 2 === 0 ? "border-r border-line md:border-r-0" : ""} ${i < 2 ? "border-b border-line md:border-b-0" : ""}`}>
               <Link href={s.href} className="group block">
-                <p className="label md:text-[10.5px] text-espresso">{s.title}</p>
-                <p className="mt-2 text-[12.5px] text-muted group-hover:text-espresso">{s.text}</p>
+                <p className="label whitespace-nowrap text-[11px] tracking-[0.12em] text-espresso md:text-[10.5px] md:tracking-[0.16em]">
+                  <span className="md:hidden">{s.short}</span>
+                  <span className="hidden md:inline">{s.title}</span>
+                </p>
+                <p className="mt-1.5 text-[12.5px] text-muted group-hover:text-espresso md:mt-2">
+                  <span className="md:hidden">{s.brief}</span>
+                  <span className="hidden md:inline">{s.text}</span>
+                </p>
               </Link>
             </li>
           ))}
