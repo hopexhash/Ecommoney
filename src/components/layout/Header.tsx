@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import type { ProductSummary } from "@/lib/commerce";
-import { HeaderWordmark } from "@/components/brand/Wordmark";
+import { HeaderWordmark, Logo } from "@/components/brand/Wordmark";
 import { BagIcon, CloseIcon, MenuIcon, SearchIcon, UserIcon, ChevronDown, PlusIcon, MinusIcon } from "@/components/ui/Icons";
 import { useBag, useUI } from "@/components/store/store";
 import { SearchOverlay } from "./SearchOverlay";
@@ -318,6 +318,9 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
             <CountrySelector tone="light" />
           </div>
         </nav>
+        <div className="flex shrink-0 justify-end px-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-4">
+          <Logo mark="monogram" size="sm" title={null} className="text-ivory/80" />
+        </div>
       </div>
     </div>
   );
