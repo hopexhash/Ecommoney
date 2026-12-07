@@ -129,11 +129,11 @@ export function Header({ products, announcement }: { products: ProductSummary[];
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-40 transition-transform duration-500 ease-[var(--ease-luxe)] ${scrolled ? "-translate-y-[var(--announce-h)]" : ""}`}
+        className={`fixed inset-x-0 top-0 z-40 bg-espresso transition-transform duration-500 ease-[var(--ease-luxe)] ${scrolled ? "-translate-y-[var(--announce-h)]" : ""}`}
         style={{ viewTransitionName: "site-header" }}
         onMouseLeave={close}
       >
-        <div className="flex h-[var(--announce-h)] items-center justify-center border-b border-white/10 bg-espresso px-4 text-center text-[9.5px] font-medium uppercase tracking-[0.16em] text-ivory md:text-[10.5px] md:tracking-[0.22em]">
+        <div className="flex h-[var(--announce-h)] items-center justify-center bg-white px-4 text-center text-[9.5px] font-medium uppercase tracking-[0.16em] text-espresso md:text-[10.5px] md:tracking-[0.22em]">
           <AnnouncementRotator text={announcement} />
         </div>
 
