@@ -83,10 +83,10 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-// First visit in a session: play the branded entrance (html.intro) unless the
+// Every load of the homepage: play the branded entrance (html.intro) unless the
 // visitor prefers reduced motion or the device asks to save data / is low on
 // memory. The class is removed once the sequence has finished.
-const INTRO = `(function(){try{var d=document.documentElement,n=navigator,c=n.connection;if(sessionStorage.getItem("bagdatli:intro")||matchMedia("(prefers-reduced-motion: reduce)").matches||(c&&c.saveData)||(n.deviceMemory&&n.deviceMemory<2))return;sessionStorage.setItem("bagdatli:intro","1");d.classList.add("intro");setTimeout(function(){d.classList.remove("intro")},4000)}catch(e){}})()`;
+const INTRO = `(function(){try{var d=document.documentElement,n=navigator,c=n.connection;if(location.pathname!=="/"||matchMedia("(prefers-reduced-motion: reduce)").matches||(c&&c.saveData)||(n.deviceMemory&&n.deviceMemory<2))return;d.classList.add("intro");setTimeout(function(){d.classList.remove("intro")},4000)}catch(e){}})()`;
 
 const HERO_LOCK = `(function(){var d=document.documentElement,w=innerWidth;function s(){d.style.setProperty("--hero-vh",innerHeight+"px")}s();addEventListener("resize",function(){if(innerWidth!==w){w=innerWidth;s()}})})()`;
 

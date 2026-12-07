@@ -64,16 +64,16 @@ export function Footer() {
       </h2>
 
       {/* Service strip */}
-      <div className="border-b border-ivory/15 bg-espresso text-ivory">
+      <div className="bg-mist">
         <ul className="container-luxe grid grid-cols-2 py-4 md:grid-cols-4 md:py-12">
           {SERVICES.map((s, i) => (
-            <li key={s.title} className={`px-2 py-6 text-center md:py-0 ${i % 2 === 0 ? "border-r border-ivory/15 md:border-r-0" : ""} ${i < 2 ? "border-b border-ivory/15 md:border-b-0" : ""}`}>
+            <li key={s.title} className={`px-2 py-6 text-center md:py-0 ${i % 2 === 0 ? "border-r border-line md:border-r-0" : ""} ${i < 2 ? "border-b border-line md:border-b-0" : ""}`}>
               <Link href={s.href} className="group block">
-                <p className="label whitespace-nowrap text-[11px] tracking-[0.12em] text-ivory md:text-[10.5px] md:tracking-[0.16em]">
+                <p className="label whitespace-nowrap text-[11px] tracking-[0.12em] text-espresso md:text-[10.5px] md:tracking-[0.16em]">
                   <span className="md:hidden">{s.short}</span>
                   <span className="hidden md:inline">{s.title}</span>
                 </p>
-                <p className="mt-1.5 text-[12.5px] text-muted group-hover:text-ivory md:mt-2">
+                <p className="mt-1.5 text-[12.5px] text-muted group-hover:text-espresso md:mt-2">
                   <span className="md:hidden">{s.brief}</span>
                   <span className="hidden md:inline">{s.text}</span>
                 </p>

@@ -248,7 +248,7 @@ await step("Structured data: Organization, WebSite, Product, Breadcrumb", async 
 });
 
 // 9. API hardening.
-await step("Motion: intro once per session, reduced motion, no layout shift, history + scroll restore", async () => {
+await step("Motion: intro on every homepage load, reduced motion, no layout shift, history + scroll restore", async () => {
   // First visit in a session plays the branded entrance; a reload does not.
   const { ctx, page, errors } = await newPage();
   await ctx.addInitScript(() => {
@@ -265,7 +265,9 @@ await step("Motion: intro once per session, reduced motion, no layout shift, his
   const cls = await page.evaluate(() => window.__cls);
   assert(cls < 0.02, `homepage layout shift ${cls}`);
   await page.reload({ waitUntil: "domcontentloaded" });
-  assert(!(await page.evaluate(() => document.documentElement.classList.contains("intro"))), "intro must not replay in the same session");
+  assert(await page.evaluate(() => document.documentElement.classList.contains("intro")), "intro should play on every homepage load");
+  await page.goto(BASE + "/collections/denim", { waitUntil: "domcontentloaded" });
+  assert(!(await page.evaluate(() => document.documentElement.classList.contains("intro"))), "intro must only play on the homepage");
   // Client navigation, back / forward and scroll restoration.
   await page.goto(BASE + "/collections/denim", { waitUntil: "networkidle" });
   await page.evaluate(() => window.scrollTo(0, 900));
