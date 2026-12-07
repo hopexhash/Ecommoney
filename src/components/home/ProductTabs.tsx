@@ -31,8 +31,8 @@ export function ProductTabs({ tabs }: { tabs: { id: string; label: string; produ
           </button>
         ))}
       </div>
-      <div role="tabpanel" id={`panel-${tab.id}`} aria-labelledby={`tab-${tab.id}`} key={tab.id} className="animate-[panel-in_0.5s_var(--ease-luxe)]">
-        <ProductRail products={tab.products} label={tab.label} href={tab.href} cta={tab.cta} fiveUp />
+      <div role="tabpanel" id={`panel-${tab.id}`} aria-labelledby={`tab-${tab.id}`} key={tab.id}>
+        <ProductRail key={tab.id} products={tab.products} label={tab.label} href={tab.href} cta={tab.cta} fiveUp />
       </div>
     </div>
   );

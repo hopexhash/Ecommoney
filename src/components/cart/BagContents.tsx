@@ -58,7 +58,9 @@ export function BagLines({ compact = false }: { compact?: boolean }) {
                 <button type="button" className="p-2.5 disabled:opacity-30" aria-label="Decrease quantity" onClick={() => update(l.variantId, l.quantity - 1)}>
                   <MinusIcon size={14} />
                 </button>
-                <span className="w-7 text-center text-[13px]" aria-live="polite">{l.quantity}</span>
+                <span className="w-7 text-center text-[13px]" aria-live="polite">
+                  <span key={l.quantity} className="tick inline-block">{l.quantity}</span>
+                </span>
                 <button type="button" className="p-2.5 disabled:opacity-30" aria-label="Increase quantity" disabled={l.quantity >= l.maxQuantity} onClick={() => update(l.variantId, l.quantity + 1)}>
                   <PlusIcon size={14} />
                 </button>

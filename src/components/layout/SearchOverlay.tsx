@@ -35,7 +35,7 @@ export function SearchOverlay({ products }: { products: ProductSummary[] }) {
         aria-label="Search"
         className={`absolute inset-x-0 top-0 bg-white transition-transform duration-700 ease-[var(--ease-drawer)] ${searchOpen ? "translate-y-0" : "-translate-y-full"}`}
       >
-        <div className="container-luxe py-6 md:py-10">
+        <div className={`container-luxe py-6 transition-[opacity,translate] duration-700 ease-[var(--ease-expo)] md:py-10 ${searchOpen ? "translate-y-0 opacity-100 delay-200" : "-translate-y-2 opacity-0"}`}>
           <form
             role="search"
             className="flex items-center gap-4 border-b border-espresso pb-4"

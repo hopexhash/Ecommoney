@@ -82,7 +82,7 @@ export function Gallery({ images, title, model }: { images: ProductImage[]; titl
     <div className="md:flex md:gap-4 lg:gap-6">
       {/* Thumbnails (desktop, sticky) */}
       <div className="hidden w-[60px] shrink-0 md:block lg:w-[68px]">
-        <ul className="sticky top-[calc(var(--header-h)+1.5rem)] flex flex-col gap-2.5" aria-label="Product images">
+        <ul className="stagger-in sticky top-[calc(var(--header-h)+1.5rem)] flex flex-col gap-2.5" aria-label="Product images">
           {images.map((img, i) => (
             <li key={img.src}>
               <button
@@ -133,7 +133,7 @@ export function Gallery({ images, title, model }: { images: ProductImage[]; titl
                 desktopImg.current[i] = el;
               }}
               data-index={i}
-              className="relative aspect-[4/5] scroll-mt-[calc(var(--header-h)+1rem)] overflow-hidden bg-tile"
+              className={`relative aspect-[4/5] scroll-mt-[calc(var(--header-h)+1rem)] overflow-hidden bg-tile ${i === 0 ? "enter-image" : ""}`}
             >
               <ZoomImage image={img} onOpen={() => setLightbox(i)} priority={i === 0} />
               <ImageBadge image={img} />

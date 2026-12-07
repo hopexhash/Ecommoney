@@ -138,7 +138,7 @@ export function ProductExperience({ product, initialColor, details }: { product:
         <Gallery images={color.images} title={`${name}, ${color.name}`} model={product.model3d ? { src: product.model3d.src, textureBase } : undefined} />
       </div>
 
-      <div className="md:sticky md:top-[calc(var(--header-h)+1.5rem)] md:self-start md:pt-2">
+      <div className="stagger-in md:sticky md:top-[calc(var(--header-h)+1.5rem)] md:self-start md:pt-2">
         <div className="flex items-start justify-between gap-4">
           <div>
             <p className="eyebrow mb-3 text-bronze">

@@ -78,12 +78,13 @@ export function Header({ products, announcement }: { products: ProductSummary[];
     timer.current = setTimeout(() => setPanel(null), 180);
   };
 
-  const navItem = "label relative flex h-full items-center text-[11px] tracking-[0.2em] text-espresso transition-opacity hover:opacity-60 3xl:text-[12.5px]";
+  const navItem = "label relative flex h-full items-center text-[11px] tracking-[0.2em] text-espresso nav-link 3xl:text-[12.5px]";
 
   return (
     <>
       <header
         className={`fixed inset-x-0 top-0 z-40 transition-transform duration-500 ease-[var(--ease-luxe)] ${scrolled ? "-translate-y-[var(--announce-h)]" : ""}`}
+        style={{ viewTransitionName: "site-header" }}
         onMouseLeave={close}
       >
         <div className="flex h-[var(--announce-h)] items-center justify-center bg-espresso px-4 text-center text-[9.5px] font-medium uppercase tracking-[0.16em] text-ivory md:text-[10.5px] md:tracking-[0.22em]">
@@ -96,7 +97,7 @@ export function Header({ products, announcement }: { products: ProductSummary[];
         <div className={`border-b bg-cream transition-[border-color,box-shadow] duration-500 ${scrolled || panel ? "border-line shadow-[0_1px_0_rgba(48,40,32,0.04)]" : "border-transparent"}`}>
           <div className="container-luxe grid h-[var(--header-h)] grid-cols-[1fr_auto_1fr] items-center">
             {/* left */}
-            <div className="flex h-full items-center">
+            <div className="flex h-full items-center" data-intro style={{ "--di": "380ms" } as React.CSSProperties}>
               <div className="flex items-center gap-1 lg:hidden">
                 <button type="button" className="-ml-2 p-2" aria-label="Open menu" aria-expanded={mobileOpen} onClick={() => setMobileOpen(true)}>
                   <MenuIcon />
@@ -135,12 +136,12 @@ export function Header({ products, announcement }: { products: ProductSummary[];
             </div>
 
             {/* centre */}
-            <div className="justify-self-center" onMouseEnter={close}>
+            <div className="justify-self-center" onMouseEnter={close} data-intro style={{ "--di": "60ms" } as React.CSSProperties}>
               <HeaderWordmark className="text-espresso" />
             </div>
 
             {/* right */}
-            <div className="flex items-center justify-end gap-1 md:gap-2" onMouseEnter={close}>
+            <div className="flex items-center justify-end gap-1 md:gap-2" onMouseEnter={close} data-intro style={{ "--di": "460ms" } as React.CSSProperties}>
               <button type="button" className="hidden p-2 transition-opacity hover:opacity-60 lg:inline-flex" aria-label="Search" onClick={() => setSearchOpen(true)}>
                 <SearchIcon />
               </button>
@@ -150,7 +151,7 @@ export function Header({ products, announcement }: { products: ProductSummary[];
               <button type="button" className="relative -mr-2 p-2 transition-opacity hover:opacity-60" aria-label={`Shopping bag, ${count} ${count === 1 ? "item" : "items"}`} onClick={openBag}>
                 <BagIcon />
                 {count > 0 && (
-                  <span className="absolute right-0 top-0.5 flex h-[17px] min-w-[17px] items-center justify-center rounded-full bg-espresso px-1 text-[9.5px] font-medium text-ivory" aria-hidden="true">
+                  <span key={count} className="tick absolute right-0 top-0.5 flex h-[17px] min-w-[17px] items-center justify-center rounded-full bg-espresso px-1 text-[9.5px] font-medium text-ivory" aria-hidden="true">
                     {count}
                   </span>
                 )}
@@ -162,7 +163,7 @@ export function Header({ products, announcement }: { products: ProductSummary[];
         {/* Mega menus (desktop) */}
         {panel === "men" && (
           <div id="panel-men" className="absolute inset-x-0 top-full hidden border-b border-line bg-white font-menu animate-[panel-in_0.45s_var(--ease-luxe)] lg:block" onMouseEnter={() => open("men")} onMouseLeave={close}>
-            <div className="container-luxe grid grid-cols-[1fr_1fr_2.2fr] gap-12 py-12">
+            <div className="panel-stagger container-luxe grid grid-cols-[1fr_1fr_2.2fr] gap-12 py-12">
               <div>
                 <p className="eyebrow mb-6 text-bronze">Clothing</p>
                 <ul className="space-y-3.5">
@@ -205,7 +206,7 @@ export function Header({ products, announcement }: { products: ProductSummary[];
         )}
         {panel === "collections" && (
           <div id="panel-collections" className="absolute inset-x-0 top-full hidden border-b border-line bg-white font-menu animate-[panel-in_0.45s_var(--ease-luxe)] lg:block" onMouseEnter={() => open("collections")} onMouseLeave={close}>
-            <div className="container-luxe grid grid-cols-3 gap-5 py-12">
+            <div className="panel-stagger container-luxe grid grid-cols-3 gap-5 py-12">
               {COLLECTIONS.map((c) => (
                 <Link key={c.href} href={c.href} className="group block">
                   <div className="img-zoom relative aspect-[16/10] bg-tile">

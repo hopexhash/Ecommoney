@@ -37,7 +37,7 @@ export function ProductCard({ product, priority = false, sizes = "(min-width:128
       <div className="relative aspect-[4/5] overflow-hidden bg-tile">
         <Link
           href={href}
-          className="absolute inset-0 block"
+          className="absolute inset-0 block transition-[scale] duration-[1200ms] ease-[var(--ease-expo)] md:group-hover/card:scale-[1.03]"
           aria-label={`${name}, ${color.name}`}
           onPointerEnter={(e) => {
             if (e.pointerType !== "mouse") return;
@@ -53,7 +53,7 @@ export function ProductCard({ product, priority = false, sizes = "(min-width:128
             fill
             sizes={sizes}
             loading={priority ? "eager" : "lazy"}
-            className={`object-cover transition-[opacity,transform,scale] duration-[700ms] ease-[var(--ease-luxe)] ${shown !== null ? "opacity-0" : "opacity-100"} ${gallery.length < 2 ? "group-hover/card:scale-[1.03]" : ""}`}
+            className={`object-cover transition-[opacity,transform,scale] duration-[700ms] ease-[var(--ease-luxe)] ${shown !== null ? "opacity-0" : "opacity-100"}`}
           />
           {/* Desktop hover scrub: moving across the image steps through the product's photos
               (on-model first). Extra photos load on first hover only. */}

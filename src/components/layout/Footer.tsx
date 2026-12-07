@@ -6,6 +6,7 @@ import { FooterNewsletter } from "./FooterNewsletter";
 import { PaymentIcons } from "./PaymentIcons";
 import { CountrySelector, CurrencySelector } from "./CountrySelector";
 import { Year } from "@/components/ui/Year";
+import { Reveal } from "@/components/ui/Reveal";
 
 const COLUMNS = [
   {
@@ -77,11 +78,11 @@ export function Footer() {
 
       <div className="bg-cream text-espresso">
         <div className="container-luxe">
-          <div className="grid gap-12 py-16 md:py-20 lg:grid-cols-12">
+          <Reveal variant="stagger" className="grid gap-12 py-16 md:py-20 lg:grid-cols-12">
             <div className="lg:col-span-4">
               <FooterNewsletter />
             </div>
-            <nav aria-label="Footer" className="grid grid-cols-2 gap-10 sm:grid-cols-3 lg:col-span-6 lg:col-start-6">
+            <Reveal as="nav" variant="stagger" aria-label="Footer" className="grid grid-cols-2 gap-10 sm:grid-cols-3 lg:col-span-6 lg:col-start-6">
               {COLUMNS.map((c) => (
                 <div key={c.title}>
                   <p className="eyebrow mb-5 text-muted">{c.title}</p>
@@ -96,8 +97,8 @@ export function Footer() {
                   </ul>
                 </div>
               ))}
-            </nav>
-          </div>
+            </Reveal>
+          </Reveal>
 
           <div className="flex flex-col items-center gap-6 border-t border-line py-10">
             <Wordmark mark="lockup" size="lg" className="text-espresso" />

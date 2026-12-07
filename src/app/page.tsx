@@ -8,6 +8,7 @@ import { Hero } from "@/components/home/Hero";
 import { ProductRail } from "@/components/product/ProductRail";
 import { ProductTabs } from "@/components/home/ProductTabs";
 import { Reveal } from "@/components/ui/Reveal";
+import { SplitWords } from "@/components/ui/SplitWords";
 import { NewsletterForm } from "@/components/layout/NewsletterForm";
 
 export const metadata: Metadata = {
@@ -46,7 +47,8 @@ export default async function HomePage() {
       <Hero />
 
       {/* 2 — Bestsellers | New arrivals */}
-      <section id="featured" className="container-luxe scroll-mt-[calc(var(--header-h)+1rem)] py-14 md:py-28" aria-label="Bestsellers and new arrivals">
+      <section id="featured" className="container-luxe scroll-mt-[calc(var(--header-h)+1rem)] py-14 md:py-28" aria-labelledby="featured-title">
+        <h2 id="featured-title" className="sr-only">Bestsellers and new arrivals</h2>
         <ProductTabs
           tabs={[
             { id: "bestsellers", label: "Bestsellers", products: bestsellers, href: "/collections/all", cta: "View all" },
@@ -120,9 +122,9 @@ export default async function HomePage() {
         <div className="container-luxe">
           <div className="mb-12 text-center md:mb-16">
             <p className="eyebrow mb-3 text-bronze">Journal</p>
-            <h2 id="brand-world" className="heading text-[clamp(1.35rem,calc(1.6vw+0.5rem),2.4rem)]">
-              The BAGDATLI World
-            </h2>
+            <Reveal as="h2" variant="words" id="brand-world" className="heading text-[clamp(1.35rem,calc(1.6vw+0.5rem),2.4rem)]">
+              <SplitWords text="The BAGDATLI World" />
+            </Reveal>
           </div>
           <ul className="no-scrollbar -mx-(--gutter) flex snap-x snap-mandatory gap-4 overflow-x-auto px-(--gutter) md:mx-0 md:grid md:grid-cols-4 md:gap-5 md:overflow-visible md:px-0">
             {WORLD.map((w, i) => {
@@ -168,13 +170,15 @@ export default async function HomePage() {
       {/* 9 — Newsletter */}
       <section className="bg-white py-24 md:py-32" aria-labelledby="newsletter">
         <div className="container-luxe mx-auto max-w-xl text-center lg:max-w-3xl">
-          <h2 id="newsletter" className="heading text-[clamp(1.35rem,calc(1.6vw+0.5rem),2.4rem)] lg:whitespace-nowrap">
-            Enter the world of BAGDATLI.
-          </h2>
-          <p className="mx-auto mt-5 max-w-md text-[14px] leading-relaxed text-muted">Discover new collections, exclusive releases and stories from BAGDATLI.</p>
-          <div className="mx-auto mt-10 max-w-md text-left">
-            <NewsletterForm tone="dark" id="home" />
-          </div>
+          <Reveal as="h2" variant="words" id="newsletter" className="heading text-[clamp(1.35rem,calc(1.6vw+0.5rem),2.4rem)] lg:whitespace-nowrap">
+            <SplitWords text="Enter the world of BAGDATLI." />
+          </Reveal>
+          <Reveal delay={250}>
+            <p className="mx-auto mt-5 max-w-md text-[14px] leading-relaxed text-muted">Discover new collections, exclusive releases and stories from BAGDATLI.</p>
+            <div className="mx-auto mt-10 max-w-md text-left">
+              <NewsletterForm tone="dark" id="home" />
+            </div>
+          </Reveal>
         </div>
       </section>
     </>

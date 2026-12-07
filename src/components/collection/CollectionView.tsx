@@ -134,7 +134,7 @@ export function CollectionView({ products, query = "" }: { products: CardProduct
         {results.length ? (
           <>
             <h2 className="sr-only">Products</h2>
-            <ul className="grid grid-cols-2 gap-x-3 gap-y-12 md:grid-cols-3 md:gap-x-5 md:gap-y-16 lg:gap-x-2 lg:gap-y-12 xl:grid-cols-4">
+            <ul className="stagger-in grid grid-cols-2 gap-x-3 gap-y-12 md:grid-cols-3 md:gap-x-5 md:gap-y-16 lg:gap-x-2 lg:gap-y-12 xl:grid-cols-4">
               {results.map((p, i) => (
                 <li key={p.handle}>
                   <ProductCard

@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { Reveal, useRevealOnce } from "@/components/ui/Reveal";
+import { SplitWords } from "@/components/ui/SplitWords";
 import type { CardProduct } from "@/lib/commerce/card";
 import { ProductCard } from "./ProductCard";
 import { ArrowLeft, ArrowRight } from "@/components/ui/Icons";
@@ -31,6 +33,7 @@ export function ProductRail({
   fiveUp?: boolean;
 }) {
   const ref = useRef<HTMLUListElement>(null);
+  useRevealOnce(ref);
   const [state, setState] = useState({ start: true, end: false, progress: 0, ratio: 1 });
 
   const measure = useCallback(() => {
@@ -74,9 +77,9 @@ export function ProductRail({
         <div className="relative mb-10 flex items-end justify-between gap-6 md:mb-12 lg:mb-9 lg:justify-center lg:text-center">
           <div>
             {eyebrow && <p className="eyebrow mb-3 text-bronze lg:mb-2.5">{eyebrow}</p>}
-            <h2 id={id} className="heading text-[clamp(1.35rem,calc(1.6vw+0.5rem),2.4rem)] lg:text-[clamp(1.05rem,calc(0.6vw+0.55rem),1.45rem)] lg:tracking-[0.16em]">
-              {title}
-            </h2>
+            <Reveal as="h2" variant="words" id={id} className="heading text-[clamp(1.35rem,calc(1.6vw+0.5rem),2.4rem)] lg:text-[clamp(1.05rem,calc(0.6vw+0.55rem),1.45rem)] lg:tracking-[0.16em]">
+              <SplitWords text={title} />
+            </Reveal>
           </div>
           <div className="flex items-center gap-8 lg:absolute lg:bottom-0 lg:right-0">
             {href && (
@@ -92,7 +95,7 @@ export function ProductRail({
         <ul
           ref={ref}
           onScroll={measure}
-          className="no-scrollbar -mx-(--gutter) flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain scroll-px-(--gutter) px-(--gutter) md:gap-5 lg:mx-0 lg:gap-2 lg:scroll-px-0 lg:px-0"
+          className="reveal-stagger no-scrollbar -mx-(--gutter) flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain scroll-px-(--gutter) px-(--gutter) md:gap-5 lg:mx-0 lg:gap-2 lg:scroll-px-0 lg:px-0"
           aria-label={label}
         >
           {products.map((p) => (

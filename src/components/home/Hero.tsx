@@ -3,6 +3,7 @@ import { getImageProps } from "next/image";
 import { campaignImage } from "@/lib/campaign";
 import { Logo } from "@/components/brand/Wordmark";
 import { ScrollCue } from "./ScrollCue";
+import { SplitWords } from "@/components/ui/SplitWords";
 
 /**
  * Cinematic campaign hero: full-bleed, art-directed (landscape on desktop,
@@ -20,8 +21,9 @@ export function Hero() {
   // Below lg the banner is ~70% of the screen with the copy centred and the
   // scroll button resting on its lower edge; desktop keeps the left-aligned layout.
   return (
-    <section className="relative z-10 mt-[calc(var(--announce-h)+var(--header-h))] h-[calc(var(--hero-vh,100svh)*0.7)] min-h-[440px] w-full bg-espresso text-white lg:h-[calc(78svh-var(--announce-h)-var(--header-h))] lg:min-h-[560px]" aria-labelledby="hero-title">
-      <div className="absolute inset-0 overflow-hidden">
+    <section className="relative z-10 mt-[calc(var(--announce-h)+var(--header-h))] h-[calc(var(--hero-vh,100svh)*0.7)] min-h-[440px] w-full bg-ivory text-white lg:h-[calc(78svh-var(--announce-h)-var(--header-h))] lg:min-h-[560px]" aria-labelledby="hero-title">
+      {/* Unveiled from the ivory ground on load (clip-path, so it paints at once). */}
+      <div className="hero-frame absolute inset-0 overflow-hidden bg-sand">
       <picture>
         <source media="(min-width: 768px)" srcSet={desktop} />
         <source media="(max-width: 767px)" srcSet={mobile} />
@@ -34,19 +36,17 @@ export function Hero() {
       </div>
 
       <div className="relative flex h-full flex-col items-center justify-center px-6 pb-6 text-center lg:mx-auto lg:justify-end lg:max-w-[1680px] lg:items-start lg:px-(--gutter) lg:pb-[max(4rem,10vh)] lg:text-left 3xl:max-w-[1840px]">
-        <div className="rise mb-5 text-white lg:mb-8" style={{ animationDelay: "200ms" }}>
+        <div className="rise mb-5 text-white lg:mb-8" style={{ "--d": "200ms", "--di": "450ms" } as React.CSSProperties}>
           <Logo size="lg" title={null} className="mx-auto lg:mx-0" />
           <p className="mt-3 pl-[0.42em] font-wordmark text-[11px] tracking-[0.42em] text-white/85 uppercase lg:mt-4 lg:pl-0 lg:text-[12px]">A legacy of elegance.</p>
         </div>
-        <h1 id="hero-title" className="heading rise max-w-[22ch] text-[clamp(1.3rem,5.6vw,2.2rem)] text-white lg:max-w-none lg:text-[clamp(2.2rem,3.1vw,4rem)] lg:leading-[1.1]" style={{ animationDelay: "350ms" }}>
-          Timeless style.
-          <br />
-          Distinctive character.
+        <h1 id="hero-title" className="heading words-in max-w-[22ch] text-[clamp(1.3rem,5.6vw,2.2rem)] text-white lg:max-w-none lg:text-[clamp(2.2rem,3.1vw,4rem)] lg:leading-[1.1]">
+          <SplitWords lines={["Timeless style.", "Distinctive character."]} />
         </h1>
-        <p className="rise mt-5 hidden max-w-[44ch] text-[14px] leading-[1.8] text-white/85 lg:block 3xl:text-[15px]" style={{ animationDelay: "450ms" }}>
+        <p className="rise mt-5 hidden max-w-[44ch] text-[14px] leading-[1.8] text-white/85 lg:block 3xl:text-[15px]" style={{ "--d": "520ms", "--di": "980ms" } as React.CSSProperties}>
           Discover a considered collection of timeless essentials, refined silhouettes and enduring sophistication.
         </p>
-        <div className="rise mt-8 lg:mt-10" style={{ animationDelay: "550ms" }}>
+        <div className="rise mt-8 lg:mt-10" style={{ "--d": "620ms", "--di": "1100ms" } as React.CSSProperties}>
           <Link href="/collections/all" className="btn btn-ghost-light">
             Discover the collection
           </Link>

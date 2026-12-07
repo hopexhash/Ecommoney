@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
@@ -8,6 +9,7 @@ import { StoreProvider } from "@/components/store/store";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { CartDrawer } from "@/components/cart/CartDrawer";
+import { ScrollRestorer } from "@/components/layout/ScrollRestorer";
 import { SiteChrome } from "@/components/layout/SiteChrome";
 import { JsonLd, organizationLd, websiteLd } from "@/lib/seo";
 
@@ -87,12 +89,17 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
+// First visit in a session: play the branded entrance (html.intro) unless the
+// visitor prefers reduced motion or the device asks to save data / is low on
+// memory. The class is removed once the sequence has finished.
+const INTRO = `(function(){try{var d=document.documentElement,n=navigator,c=n.connection;if(sessionStorage.getItem("bagdatli:intro")||matchMedia("(prefers-reduced-motion: reduce)").matches||(c&&c.saveData)||(n.deviceMemory&&n.deviceMemory<2))return;sessionStorage.setItem("bagdatli:intro","1");d.classList.add("intro");setTimeout(function(){d.classList.remove("intro")},2600)}catch(e){}})()`;
+
 const HERO_LOCK = `(function(){var d=document.documentElement,w=innerWidth;function s(){d.style.setProperty("--hero-vh",innerHeight+"px")}s();addEventListener("resize",function(){if(innerWidth!==w){w=innerWidth;s()}})})()`;
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
   const [products, settings] = await Promise.all([getProducts(), getSiteSettings()]);
   return (
-    <html lang="en" className={`${dmSans.variable} ${poppins.variable} ${bodoni.variable} ${archivoBlack.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${dmSans.variable} ${poppins.variable} ${bodoni.variable} ${archivoBlack.variable}`}>
       <head>
         <script
           // mark JS availability before paint so reveal animations never hide content without JS
@@ -105,6 +112,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           // Only a width change (rotation) re-measures.
           dangerouslySetInnerHTML={{ __html: HERO_LOCK }}
         />
+        <script dangerouslySetInnerHTML={{ __html: INTRO }} />
       </head>
       <body>
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-espresso focus:px-4 focus:py-3 focus:text-ivory">
@@ -115,6 +123,9 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
             <Header products={products.map(summarize)} announcement={settings.announcement} />
           </SiteChrome>
           <main id="main">{children}</main>
+          <Suspense fallback={null}>
+            <ScrollRestorer />
+          </Suspense>
           <SiteChrome>
             <Footer />
             <CartDrawer />

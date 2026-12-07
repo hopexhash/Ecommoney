@@ -248,6 +248,57 @@ await step("Structured data: Organization, WebSite, Product, Breadcrumb", async 
 });
 
 // 9. API hardening.
+await step("Motion: intro once per session, reduced motion, no layout shift, history + scroll restore", async () => {
+  // First visit in a session plays the branded entrance; a reload does not.
+  const { ctx, page, errors } = await newPage();
+  await ctx.addInitScript(() => {
+    window.__cls = 0;
+    new PerformanceObserver((l) => { for (const e of l.getEntries()) if (!e.hadRecentInput) window.__cls += e.value; }).observe({ type: "layout-shift", buffered: true });
+  });
+  await page.goto(BASE + "/", { waitUntil: "domcontentloaded" });
+  assert(await page.evaluate(() => document.documentElement.classList.contains("intro")), "intro should play on the first visit");
+  // Interactive during the entrance: the bag opens straight away.
+  await page.getByRole("button", { name: /shopping bag/i }).click();
+  await page.getByRole("dialog", { name: /bag/i }).waitFor();
+  await page.keyboard.press("Escape");
+  await page.waitForFunction(() => !document.documentElement.classList.contains("intro"), null, { timeout: 4000 });
+  const cls = await page.evaluate(() => window.__cls);
+  assert(cls < 0.02, `homepage layout shift ${cls}`);
+  await page.reload({ waitUntil: "domcontentloaded" });
+  assert(!(await page.evaluate(() => document.documentElement.classList.contains("intro"))), "intro must not replay in the same session");
+  // Client navigation, back / forward and scroll restoration.
+  await page.goto(BASE + "/collections/denim", { waitUntil: "networkidle" });
+  await page.evaluate(() => window.scrollTo(0, 900));
+  await page.waitForTimeout(300);
+  const before = await page.evaluate(() => scrollY);
+  // Click a product that is fully on screen, so the click itself does not scroll.
+  const idx = await page.evaluate(() =>
+    [...document.querySelectorAll("main article a")].findIndex((el) => {
+      const r = el.getBoundingClientRect();
+      return r.width > 0 && r.top > 120 && r.bottom < innerHeight;
+    }),
+  );
+  assert(idx >= 0, "no product fully in view");
+  await page.locator("main article a").nth(idx).click();
+  await page.waitForURL(/\/products\//);
+  const pdp = page.url();
+  await page.locator("h1:visible").first().waitFor();
+  await page.goBack();
+  await page.waitForURL(/\/collections\/denim/);
+  await page.waitForTimeout(600);
+  const y = await page.evaluate(() => scrollY);
+  assert(before > 200 && Math.abs(y - before) < 80, `scroll not restored on back (${before} → ${y})`);
+  await page.goForward();
+  await page.waitForURL(pdp);
+  assert(!errors.length, "console errors:\n" + errors.join("\n"));
+  await ctx.close();
+  // Reduced motion: no intro, content immediately visible.
+  const rm = await newPage({ reducedMotion: "reduce" });
+  await rm.page.goto(BASE + "/", { waitUntil: "domcontentloaded" });
+  assert(!(await rm.page.evaluate(() => document.documentElement.classList.contains("intro"))), "intro must be skipped with reduced motion");
+  await rm.ctx.close();
+});
+
 await step("Checkout API validates input and never fakes success", async () => {
   const { ctx, page } = await newPage();
   const r1 = await page.request.post(BASE + "/api/checkout", { data: { lines: [] } });
