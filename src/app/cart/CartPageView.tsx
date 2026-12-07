@@ -1,12 +1,21 @@
 "use client";
 
 import Link from "next/link";
-import { useBag } from "@/components/store/store";
+import { useEffect, useRef } from "react";
+import { fetchLiveLines, useBag } from "@/components/store/store";
 import { BagFooter, BagLines, FreeShippingBar } from "@/components/cart/BagContents";
 import { CountrySelector } from "@/components/layout/CountrySelector";
 
 export function CartPageView() {
-  const { lines } = useBag();
+  const { lines, sync } = useBag();
+  // Refresh prices and stock from the store when the bag page opens.
+  // (Runs once, as soon as the saved bag has loaded.)
+  const synced = useRef(false);
+  useEffect(() => {
+    if (synced.current || !lines.length) return;
+    synced.current = true;
+    fetchLiveLines(lines.map((l) => l.variantId)).then((live) => live && sync(live));
+  }, [lines, sync]);
   if (!lines.length) {
     return (
       <div className="stagger-in max-w-md">

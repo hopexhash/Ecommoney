@@ -61,6 +61,19 @@ Campaign/editorial slots are defined in `src/lib/campaign.ts`. Each slot falls b
 
 **Replacing with photography:** with Shopify, upload images to the product and tag the alt text with colour and role, e.g. `Essential Straight in Ecru #ecru #model` (roles: `#model #back #detail #lifestyle #angle`). Locally, replace files under `public/images/products/<handle>/<colour>/` (4:5) and remove them from `generated-images.json` so they are shown without an AI label.
 
+## Shopify
+
+With `SHOPIFY_STORE_DOMAIN` and `SHOPIFY_STOREFRONT_ACCESS_TOKEN` set, Shopify is the single source of truth and is managed entirely in Shopify Admin:
+
+- **Products** (title, description, images, prices, compare-at prices, variants with Color/Size options, SKUs, stock) come from the Storefront API. New products appear automatically; archived or unpublished ones disappear and cannot be bought. Optional extras use metafields in namespace `bagdatli` (subtitle, composition, fit, care, highlights, color_swatches, complete_the_look, new, featured_rank); missing ones are simply not shown. Image alt text `#<color-slug>` assigns images to a colour.
+- **Collections**: every published Shopify collection is available at `/collections/<handle>` with its products; site copy for `denim`, `sets`, etc. is kept when the handles match.
+- **Caching**: the catalogue is cached and refreshed by webhooks (`/api/webhooks/shopify`, HMAC-verified, duplicate deliveries ignored) within seconds of a change, and at least hourly.
+- **Bag**: stores Shopify variant IDs only; each time it opens, prices and stock are re-read from Shopify, and sold-out items are removed.
+- **Checkout**: `/api/checkout` validates the variant IDs and live stock, creates a Shopify cart (`cartCreate`, with the customer's country) and redirects to Shopify Checkout. Payment methods, shipping rates, taxes, discount codes, order confirmation and shipping/tracking emails are all configured in Shopify. When the customer returns after a completed order, the bag empties itself.
+- **Orders, fulfilment, refunds, customers**: Shopify Admin. The site stores no order or customer data; order webhooks are acknowledged and logged by topic and ID only.
+
+Setup: create a Headless storefront (Storefront API private token), set the variables above on Vercel, run `node scripts/shopify/register-webhooks.mjs` once with an Admin API token from a custom app, and set that app's API secret as `SHOPIFY_WEBHOOK_SECRET`. `scripts/qa/shopify-mock.mjs` + `scripts/qa/shopify-integration.mjs` test the whole flow against a local mock of the Storefront API.
+
 **Videos and photos in collection grids:** add an entry to `src/data/collection-media.ts` (file in `public/videos` or `public/images/campaign`, plus a poster for videos). Tiles span two columns, play muted on screen only, and are hidden while filtering.
 
 **Announcement bar:** edit it in Shopify Admin → Settings → Custom data → Shop metafields, namespace `bagdatli`, key `announcement` (single line text, Storefront access enabled). Without Shopify, set `ANNOUNCEMENT_TEXT`.

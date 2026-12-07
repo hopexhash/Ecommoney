@@ -1,7 +1,8 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { checkoutProvider } from "@/lib/config";
 import { localVariant } from "@/lib/commerce/local";
-import { shopify } from "@/lib/commerce/shopify";
+import { isVariantGid, shopify } from "@/lib/commerce/shopify";
+import { rateLimited } from "@/lib/server/rate-limit";
 import { MARKETS, SHIPPING, marketFor } from "@/lib/i18n/markets";
 import { stripe } from "@/lib/server/stripe";
 
@@ -20,6 +21,7 @@ const MAX_LINES = 30;
 const MAX_QTY = 10;
 
 export async function POST(req: NextRequest) {
+  if (rateLimited(req, "checkout", 20)) return NextResponse.json({ error: "Too many attempts. Please wait a moment and try again." }, { status: 429 });
   let body: Body;
   try {
     body = await req.json();
@@ -38,8 +40,17 @@ export async function POST(req: NextRequest) {
 
   try {
     if (provider === "shopify") {
-      const url = await shopify.checkout(clean, country);
-      return NextResponse.json({ url });
+      // Only real Shopify variant IDs; then check live stock before creating the cart.
+      if (clean.some((l) => !isVariantGid(l.variantId))) {
+        return NextResponse.json({ error: "Your bag contains items that are no longer available. Please review your bag.", refresh: true }, { status: 409 });
+      }
+      const live = await shopify.variants(clean.map((l) => l.variantId));
+      const problem = clean.find((l, i) => !live[i] || !live[i]!.available || live[i]!.quantityAvailable < l.quantity);
+      if (problem) {
+        return NextResponse.json({ error: "Some items in your bag have sold out or have limited stock. We have updated your bag.", refresh: true }, { status: 409 });
+      }
+      const { url, cartId } = await shopify.checkout(clean, country);
+      return NextResponse.json({ url, cartId });
     }
 
     if (provider === "stripe") {

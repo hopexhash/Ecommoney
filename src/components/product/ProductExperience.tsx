@@ -117,7 +117,7 @@ export function ProductExperience({ product, initialColor, details }: { product:
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ lines: [{ variantId: variant.id, quantity: qty }], country: market.code }),
       });
-      const data = (await res.json()) as { url?: string; error?: string };
+      const data = (await res.json()) as { url?: string; cartId?: string; error?: string };
       if (res.ok && data.url) {
         window.location.assign(data.url);
         return;
@@ -149,9 +149,10 @@ export function ProductExperience({ product, initialColor, details }: { product:
           </div>
         </div>
         <p className="mt-4 text-[15px] tracking-[0.06em] text-espresso">
-          <Price amount={variant?.price.amount ?? product.price.amount} compareAt={product.compareAtPrice?.amount} />
+          <Price amount={variant?.price.amount ?? product.price.amount} compareAt={variant ? variant.compareAtPrice?.amount : product.compareAtPrice?.amount} />
         </p>
         <p className="mt-1 text-[11.5px] text-muted">
+          {variant?.sku ? <span className="mr-1">Ref. {variant.sku} ·</span> : null}
           {market.currency === "EUR" ? "Incl. VAT where applicable." : "Indicative conversion. You are charged in EUR at checkout."} Shipping calculated at checkout.
         </p>
 

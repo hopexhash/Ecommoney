@@ -168,9 +168,11 @@ function ProductDetails({ product, look }: { product: Product; look: Product[] }
           </ul>
         )}
       </Acc>
-      <Acc title="Material & composition">
-        <p>{product.composition}</p>
-      </Acc>
+      {product.composition && (
+        <Acc title="Material & composition">
+          <p>{product.composition}</p>
+        </Acc>
+      )}
       <Acc title="Fit">
         <ul className="space-y-1.5">
           {product.fit.map((f) => (
@@ -185,13 +187,15 @@ function ProductDetails({ product, look }: { product: Product; look: Product[] }
           for measurements.
         </p>
       </Acc>
-      <Acc title="Care">
-        <ul className="space-y-1.5">
-          {product.care.map((c) => (
-            <li key={c}>{c}</li>
-          ))}
-        </ul>
-      </Acc>
+      {product.care.length > 0 && (
+        <Acc title="Care">
+          <ul className="space-y-1.5">
+            {product.care.map((c) => (
+              <li key={c}>{c}</li>
+            ))}
+          </ul>
+        </Acc>
+      )}
       <Acc title="Shipping & returns">
         <ul className="space-y-1.5">
           {Object.values(SHIPPING).map((s) => (

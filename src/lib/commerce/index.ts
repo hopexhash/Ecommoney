@@ -7,7 +7,7 @@ import { cacheLife, cacheTag } from "next/cache";
 import { commerceProvider } from "@/lib/config";
 import { COLLECTIONS } from "@/data/collections";
 import { local } from "./local";
-import { shopify } from "./shopify";
+import { mergeCollection, shopify } from "./shopify";
 import type { Collection, Product } from "./types";
 
 export type { Product, Collection } from "./types";
@@ -16,13 +16,10 @@ export async function getProducts(): Promise<Product[]> {
   "use cache";
   cacheLife("hours");
   cacheTag("products");
-  if (commerceProvider() === "shopify") {
-    try {
-      return await shopify.products();
-    } catch (e) {
-      console.error("[commerce] Shopify unavailable, falling back to local catalogue:", (e as Error).message);
-    }
-  }
+  // With Shopify connected, Shopify is the only source of products: no fallback
+  // to the local catalogue (its variant IDs could not be checked out). If
+  // Shopify is briefly unreachable the previously cached catalogue keeps serving.
+  if (commerceProvider() === "shopify") return shopify.products();
   return local.products();
 }
 
@@ -31,15 +28,28 @@ export async function getProduct(handle: string): Promise<Product | undefined> {
   return all.find((p) => p.handle === handle);
 }
 
+/**
+ * Collections. With Shopify, every published Shopify collection is available
+ * (membership managed in Shopify); local definitions supply editorial copy and
+ * keep "all", "denim", "sets" and "new-arrivals" working by rule.
+ */
 export async function getCollections(): Promise<Collection[]> {
-  return COLLECTIONS;
+  "use cache";
+  cacheLife("hours");
+  cacheTag("products", "collections");
+  if (commerceProvider() !== "shopify") return COLLECTIONS;
+  const remote = await shopify.collections();
+  const merged = remote.filter((r) => r.handle !== "frontpage").map((r) => mergeCollection(r, COLLECTIONS.find((c) => c.handle === r.handle)));
+  return [...COLLECTIONS.filter((c) => !merged.some((m) => m.handle === c.handle)), ...merged];
 }
 
 export async function getCollection(handle: string): Promise<Collection | undefined> {
-  return COLLECTIONS.find((c) => c.handle === handle);
+  return (await getCollections()).find((c) => c.handle === handle);
 }
 
 export function inCollection(p: Product, c: Collection) {
+  if (c.handle === "all") return true;
+  if (c.fromShopify) return !!p.collections?.includes(c.handle);
   if (c.rule.handles && !c.rule.handles.includes(p.handle)) return false;
   if (c.rule.collection && p.collection !== c.rule.collection) return false;
   if (c.rule.isNew && !p.isNew) return false;
@@ -51,7 +61,7 @@ export async function getCollectionProducts(handle: string): Promise<Product[]> 
   if (!c) return [];
   const all = await getProducts();
   const list = all.filter((p) => inCollection(p, c));
-  if (c.rule.handles) return list.sort((a, b) => c.rule.handles!.indexOf(a.handle) - c.rule.handles!.indexOf(b.handle));
+  if (c.rule.handles && !c.fromShopify) return list.sort((a, b) => c.rule.handles!.indexOf(a.handle) - c.rule.handles!.indexOf(b.handle));
   return list.sort((a, b) => a.featuredRank - b.featuredRank || (a.collection < b.collection ? -1 : 1));
 }
 

@@ -21,6 +21,29 @@ export interface BagLine {
   maxQuantity: number;
 }
 
+export interface LiveLine {
+  id: string;
+  exists: boolean;
+  available?: boolean;
+  quantityAvailable?: number;
+  price?: number;
+  compareAt?: number;
+}
+
+/** Fetches live price and stock for the given variant IDs. */
+export async function fetchLiveLines(ids: string[]): Promise<LiveLine[] | null> {
+  if (!ids.length) return [];
+  try {
+    const res = await fetch("/api/cart/validate", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ids }) });
+    if (!res.ok) return null;
+    return ((await res.json()) as { lines: LiveLine[] }).lines;
+  } catch {
+    return null;
+  }
+}
+
+export const PENDING_CHECKOUT_KEY = "bagdatli:checkout-cart";
+
 interface State {
   lines: BagLine[];
   country: string;
@@ -109,6 +132,21 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       setBagOpen(true);
     };
     window.addEventListener("bagdatli:added", onAdd);
+    // Back from Shopify checkout: once the checkout cart is completed Shopify no
+    // longer returns it, so the order went through and the bag is emptied.
+    const pending = localStorage.getItem(PENDING_CHECKOUT_KEY);
+    if (pending) {
+      fetch(`/api/cart/status?id=${encodeURIComponent(pending)}`)
+        .then((r) => r.json())
+        .then((d: { open?: boolean }) => {
+          if (d.open === false) {
+            localStorage.removeItem(PENDING_CHECKOUT_KEY);
+            load();
+            set({ ...state, lines: [] });
+          }
+        })
+        .catch(() => {});
+    }
     return () => window.removeEventListener("bagdatli:added", onAdd);
   }, []);
   const value = useMemo<UI>(
@@ -144,10 +182,28 @@ export function useBag() {
     set({ ...state, lines });
   }, []);
   const remove = useCallback((variantId: string) => update(variantId, 0), [update]);
+  /** Applies live store data: current prices, stock limits; drops lines that no longer exist or are sold out. */
+  const sync = useCallback((live: LiveLine[]) => {
+    load();
+    const byId = new Map(live.map((l) => [l.id, l]));
+    let removed = 0;
+    const lines = state.lines.flatMap((l) => {
+      const v = byId.get(l.variantId);
+      if (!v) return [l];
+      if (!v.exists || !v.available || !v.quantityAvailable) {
+        removed++;
+        return [];
+      }
+      const maxQuantity = Math.max(1, Math.min(10, v.quantityAvailable ?? l.maxQuantity));
+      return [{ ...l, price: v.price ?? l.price, maxQuantity, quantity: Math.min(l.quantity, maxQuantity) }];
+    });
+    set({ ...state, lines });
+    return removed;
+  }, []);
   const clear = useCallback(() => set({ ...state, lines: [] }), []);
   const count = s.lines.reduce((n, l) => n + l.quantity, 0);
   const subtotal = s.lines.reduce((n, l) => n + l.price * l.quantity, 0);
-  return { lines: s.lines, count, subtotal, add, update, remove, clear };
+  return { lines: s.lines, count, subtotal, add, update, remove, clear, sync };
 }
 
 export function useMarket(): { market: Market; setCountry: (code: string) => void; setCurrency: (currency: string | undefined) => void } {

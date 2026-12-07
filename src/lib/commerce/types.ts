@@ -75,6 +75,8 @@ export interface Product {
   completeTheLook: string[];
   seo: { title: string; description: string };
   garment?: GarmentSpec;
+  /** Handles of the Shopify collections this product belongs to (Shopify provider only). */
+  collections?: string[];
 }
 
 export type CollectionHandle = "denim" | "sets";
@@ -89,6 +91,8 @@ export interface Collection {
   seo: { title: string; description: string };
   /** Which products belong to the collection (serializable rule). */
   rule: { collection?: CollectionHandle; isNew?: boolean; handles?: string[] };
+  /** True when the collection exists in Shopify: membership then comes from Shopify. */
+  fromShopify?: boolean;
 }
 
 export interface CheckoutLine {

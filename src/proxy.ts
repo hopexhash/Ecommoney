@@ -5,7 +5,7 @@ import { ACCESS_COOKIE, accessToken, safeEqual, siteLocked } from "@/lib/site-lo
  * Pre-launch gate: while SITE_PASSWORD is set, every page redirects to the
  * launch screen until the visitor has entered the password.
  */
-const OPEN = ["/launch", "/api/unlock", "/api/revalidate", "/robots.txt", "/manifest.webmanifest"];
+const OPEN = ["/launch", "/api/unlock", "/api/revalidate", "/api/webhooks", "/robots.txt", "/manifest.webmanifest"];
 
 export async function proxy(request: NextRequest) {
   if (!siteLocked()) return NextResponse.next();

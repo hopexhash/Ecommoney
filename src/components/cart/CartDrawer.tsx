@@ -1,15 +1,31 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef } from "react";
-import { useBag, useUI } from "@/components/store/store";
+import { useEffect, useRef, useState } from "react";
+import { fetchLiveLines, useBag, useUI } from "@/components/store/store";
 import { CloseIcon } from "@/components/ui/Icons";
 import { BagFooter, BagLines, FreeShippingBar } from "./BagContents";
 
 export function CartDrawer() {
   const { bagOpen, closeBag } = useUI();
-  const { lines, count } = useBag();
+  const { lines, count, sync } = useBag();
   const panel = useRef<HTMLDivElement>(null);
+  const [notice, setNotice] = useState("");
+
+  // Each time the bag opens, refresh prices and stock from the store.
+  useEffect(() => {
+    if (!bagOpen || !lines.length) return;
+    let cancelled = false;
+    fetchLiveLines(lines.map((l) => l.variantId)).then((live) => {
+      if (cancelled || !live) return;
+      const removed = sync(live);
+      setNotice(removed ? `${removed === 1 ? "An item in your bag has" : "Some items in your bag have"} sold out and ${removed === 1 ? "was" : "were"} removed.` : "");
+    });
+    return () => {
+      cancelled = true;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [bagOpen]);
   const lastFocus = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
@@ -61,6 +77,11 @@ export function CartDrawer() {
             <CloseIcon />
           </button>
         </div>
+        {notice && (
+          <p role="status" className="enter border-b border-line bg-mist px-6 py-3 text-[12.5px] text-muted">
+            {notice}
+          </p>
+        )}
         {lines.length ? (
           <>
             <div className="border-b border-line px-6 py-4">
