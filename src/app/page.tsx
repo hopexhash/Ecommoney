@@ -71,7 +71,7 @@ export default async function HomePage() {
       ) : (
         <section className="grid bg-white md:grid-cols-2" aria-labelledby="editorial">
           <div className="relative aspect-[4/5] overflow-hidden md:aspect-auto md:min-h-[720px] lg:h-[clamp(640px,88vh,980px)] lg:min-h-0">
-            <Image src={editorial.src} alt={editorial.alt} fill sizes="(min-width:768px) 50vw, 100vw" className="object-cover object-[50%_35%] lg:object-[50%_24%]" />
+            <Image src={editorial.src} alt={editorial.alt} fill sizes="(min-width:768px) 50vw, 100vw" className="object-cover object-[40%_50%]" />
           </div>
           <div className="flex items-center bg-mist px-(--gutter) py-20 text-espresso md:px-[8%] md:py-24">
             <Reveal className="max-w-md">
