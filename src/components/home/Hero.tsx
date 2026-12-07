@@ -17,23 +17,28 @@ export function Hero() {
 
   // Phones use --hero-vh (set once on load in the root layout) instead of a live
   // viewport unit, so the image doesn't rescale when the address bar hides.
+  // Below lg the banner is ~70% of the screen with the copy centred and the
+  // scroll button resting on its lower edge; desktop keeps the left-aligned layout.
   return (
-    <section className="relative mt-[calc(var(--announce-h)+var(--header-h))] h-[calc(var(--hero-vh,100svh)-var(--announce-h)-var(--header-h))] lg:h-[calc(78svh-var(--announce-h)-var(--header-h))] min-h-[560px] w-full overflow-hidden bg-espresso text-white" aria-labelledby="hero-title">
+    <section className="relative z-10 mt-[calc(var(--announce-h)+var(--header-h))] h-[calc(var(--hero-vh,100svh)*0.7)] min-h-[440px] w-full bg-espresso text-white lg:h-[calc(78svh-var(--announce-h)-var(--header-h))] lg:min-h-[560px]" aria-labelledby="hero-title">
+      <div className="absolute inset-0 overflow-hidden">
       <picture>
         <source media="(min-width: 768px)" srcSet={desktop} />
         <source media="(max-width: 767px)" srcSet={mobile} />
         {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text */}
-        <img {...rest} className="hero-drift absolute inset-0 h-full w-full object-cover object-[50%_35%] md:object-[60%_40%] lg:object-[60%_0%] lg:origin-top" fetchPriority="high" />
+        <img {...rest} className="hero-drift absolute inset-0 h-full w-full object-cover object-[50%_12%] md:object-[60%_30%] lg:object-[60%_0%] lg:origin-top" fetchPriority="high" />
       </picture>
       <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(25,25,25,0.08)_0%,rgba(25,25,25,0)_40%,rgba(25,25,25,0.45)_100%)]" />
+      <div className="absolute inset-0 bg-[rgba(25,25,25,0.18)] lg:hidden" />
       <div className="absolute inset-0 hidden bg-[linear-gradient(90deg,rgba(25,25,25,0.38)_0%,rgba(25,25,25,0.12)_38%,rgba(25,25,25,0)_55%)] lg:block" />
+      </div>
 
-      <div className="relative flex h-full flex-col items-center justify-end px-6 pb-[max(4.5rem,11vh)] text-center lg:mx-auto lg:max-w-[1680px] lg:items-start lg:px-(--gutter) lg:pb-[max(4rem,10vh)] lg:text-left 3xl:max-w-[1840px]">
-        <div className="rise mb-6 text-white lg:mb-8" style={{ animationDelay: "200ms" }}>
-          <Logo size="lg" title={null} />
+      <div className="relative flex h-full flex-col items-center justify-center px-6 pb-6 text-center lg:mx-auto lg:justify-end lg:max-w-[1680px] lg:items-start lg:px-(--gutter) lg:pb-[max(4rem,10vh)] lg:text-left 3xl:max-w-[1840px]">
+        <div className="rise mb-5 text-white lg:mb-8" style={{ animationDelay: "200ms" }}>
+          <Logo size="lg" title={null} className="mx-auto lg:mx-0" />
           <p className="mt-3 pl-[0.42em] font-wordmark text-[11px] tracking-[0.42em] text-white/85 uppercase lg:mt-4 lg:pl-0 lg:text-[12px]">A legacy of elegance.</p>
         </div>
-        <h1 id="hero-title" className="heading rise max-w-[22ch] text-[clamp(1.5rem,3.4vw,3rem)] text-white lg:max-w-none lg:text-[clamp(2.2rem,3.1vw,4rem)] lg:leading-[1.1]" style={{ animationDelay: "350ms" }}>
+        <h1 id="hero-title" className="heading rise max-w-[22ch] text-[clamp(1.3rem,5.6vw,2.2rem)] text-white lg:max-w-none lg:text-[clamp(2.2rem,3.1vw,4rem)] lg:leading-[1.1]" style={{ animationDelay: "350ms" }}>
           Timeless style.
           <br />
           Distinctive character.
@@ -41,7 +46,7 @@ export function Hero() {
         <p className="rise mt-5 hidden max-w-[44ch] text-[14px] leading-[1.8] text-white/85 lg:block 3xl:text-[15px]" style={{ animationDelay: "450ms" }}>
           Discover a considered collection of timeless essentials, refined silhouettes and enduring sophistication.
         </p>
-        <div className="rise mt-9 lg:mt-10" style={{ animationDelay: "550ms" }}>
+        <div className="rise mt-8 lg:mt-10" style={{ animationDelay: "550ms" }}>
           <Link href="/collections/all" className="btn btn-ghost-light">
             Discover the collection
           </Link>
