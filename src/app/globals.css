@@ -437,6 +437,12 @@ html:not(.js) .reveal-image {
 }
 
 /* Header fade-in for dropdown panels */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
 @keyframes panel-in {
   from {
     opacity: 0;

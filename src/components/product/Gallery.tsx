@@ -10,7 +10,7 @@ import Image from "next/image";
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { ProductImage } from "@/lib/commerce/types";
-import { ArrowLeft, ArrowRight, CloseIcon, CubeIcon, ExpandIcon, PlusIcon, MinusIcon } from "@/components/ui/Icons";
+import { ArrowLeft, ArrowRight, CloseIcon, CubeIcon } from "@/components/ui/Icons";
 
 const Viewer3D = dynamic(() => import("./Viewer3D"), {
   ssr: false,
@@ -229,68 +229,61 @@ function ImageBadge(_props: { image: ProductImage }) {
 }
 
 /**
- * Desktop click-to-zoom: click zooms in at the clicked point (2×) and the
- * zoomed image follows the pointer; click again or leave to zoom out.
- * A corner button opens the fullscreen viewer.
+ * Desktop gallery image: a click opens the fullscreen viewer, where a second
+ * click zooms in.
  */
 function ZoomImage({ image, onOpen, priority }: { image: ProductImage; onOpen: () => void; priority: boolean }) {
-  const [zoomed, setZoomed] = useState(false);
-  const [origin, setOrigin] = useState("50% 50%");
-  const point = (e: React.MouseEvent<HTMLElement>) => {
-    const r = e.currentTarget.getBoundingClientRect();
-    return `${((e.clientX - r.left) / r.width) * 100}% ${((e.clientY - r.top) / r.height) * 100}%`;
-  };
   return (
-    <>
-      <button
-        type="button"
-        className={`absolute inset-0 block h-full w-full overflow-hidden ${zoomed ? "cursor-zoom-out" : "cursor-zoom-in"}`}
-        onClick={(e) => {
-          setOrigin(point(e));
-          setZoomed((z) => !z);
-        }}
-        onMouseMove={(e) => zoomed && setOrigin(point(e))}
-        onMouseLeave={() => setZoomed(false)}
-        aria-pressed={zoomed}
-        aria-label={`${image.alt}. ${zoomed ? "Zoom out" : "Zoom in"}`}
-      >
-        <Image
-          src={image.src}
-          alt={image.alt}
-          fill
-          preload={priority}
-          sizes="(min-width:1280px) 52vw, (min-width:768px) 55vw, 100vw"
-          className="object-cover transition-[transform,scale] duration-500 ease-[var(--ease-luxe)]"
-          style={{ transform: zoomed ? "scale(2)" : "scale(1)", transformOrigin: origin }}
-        />
-      </button>
-      <button
-        type="button"
-        onClick={onOpen}
-        className="absolute right-3 top-3 z-[1] flex h-9 w-9 items-center justify-center bg-white/85 text-espresso transition-colors hover:bg-white"
-        aria-label="Open fullscreen gallery"
-      >
-        <ExpandIcon size={16} />
-      </button>
-    </>
+    <button
+      type="button"
+      className="group absolute inset-0 block h-full w-full cursor-zoom-in overflow-hidden"
+      onClick={onOpen}
+      aria-label={`${image.alt}. Open fullscreen`}
+    >
+      <Image
+        src={image.src}
+        alt={image.alt}
+        fill
+        preload={priority}
+        sizes="(min-width:1280px) 52vw, (min-width:768px) 55vw, 100vw"
+        className="object-cover"
+      />
+    </button>
   );
 }
 
+/**
+ * Fullscreen viewer: fades in on the packshot grey, image centred; a click
+ * zooms in at that point and the zoomed image follows the pointer, a second
+ * click zooms out. Round previous / close / next buttons sit at the bottom.
+ */
 function Lightbox({ images, start, title, onClose }: { images: ProductImage[]; start: number; title: string; onClose: () => void }) {
   const [i, setI] = useState(start);
-  const [zoom, setZoom] = useState(1);
+  const [zoom, setZoom] = useState(false);
   const [pan, setPan] = useState({ x: 50, y: 50 });
+  const [shown, setShown] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   const touch = useRef<number | null>(null);
   const img = images[i];
 
   const go = useCallback(
     (d: number) => {
-      setZoom(1);
+      setZoom(false);
       setI((n) => (n + d + images.length) % images.length);
     },
     [images.length],
   );
+
+  // Animate in on mount, animate out before unmounting.
+  useEffect(() => {
+    const r = requestAnimationFrame(() => setShown(true));
+    return () => cancelAnimationFrame(r);
+  }, []);
+  const close = useCallback(() => {
+    setShown(false);
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.setTimeout(onClose, reduced ? 0 : 320);
+  }, [onClose]);
 
   useEffect(() => {
     const prevFocus = document.activeElement as HTMLElement | null;
@@ -298,7 +291,7 @@ function Lightbox({ images, start, title, onClose }: { images: ProductImage[]; s
     const prevOverflow = document.documentElement.style.overflow;
     document.documentElement.style.overflow = "hidden";
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
+      if (e.key === "Escape") close();
       if (e.key === "ArrowRight") go(1);
       if (e.key === "ArrowLeft") go(-1);
       if (e.key === "Tab" && ref.current) {
@@ -321,47 +314,42 @@ function Lightbox({ images, start, title, onClose }: { images: ProductImage[]; s
       document.documentElement.style.overflow = prevOverflow;
       prevFocus?.focus();
     };
-  }, [go, onClose]);
+  }, [go, close]);
+
+  const at = (e: React.MouseEvent<HTMLElement>) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    return { x: ((e.clientX - r.left) / r.width) * 100, y: ((e.clientY - r.top) / r.height) * 100 };
+  };
+  const round = "flex items-center justify-center rounded-full bg-white text-espresso shadow-[0_4px_18px_rgba(25,25,25,0.10)] transition-transform duration-300 hover:scale-105";
 
   return (
-    <div ref={ref} tabIndex={-1} role="dialog" aria-modal="true" aria-label={`${title} — fullscreen gallery`} className="fixed inset-0 z-[80] flex flex-col bg-ivory outline-none">
-      <div className="flex h-16 shrink-0 items-center justify-between px-4 md:px-8">
-        <p className="label text-muted" aria-live="polite">
-          {i + 1} / {images.length}
-        </p>
-        <div className="flex items-center gap-1">
-          <button type="button" className="flex h-11 w-11 items-center justify-center hover:bg-cream" onClick={() => setZoom((z) => Math.min(3, z + 0.75))} aria-label="Zoom in">
-            <PlusIcon size={18} />
-          </button>
-          <button type="button" className="flex h-11 w-11 items-center justify-center hover:bg-cream" onClick={() => setZoom((z) => Math.max(1, z - 0.75))} aria-label="Zoom out" disabled={zoom === 1}>
-            <MinusIcon size={18} />
-          </button>
-          <button type="button" className="flex h-11 w-11 items-center justify-center hover:bg-cream" onClick={onClose} aria-label="Close fullscreen gallery">
-            <CloseIcon size={20} />
-          </button>
-        </div>
-      </div>
+    <div
+      ref={ref}
+      tabIndex={-1}
+      role="dialog"
+      aria-modal="true"
+      aria-label={`${title} — fullscreen gallery`}
+      className={`fixed inset-0 z-[80] bg-tile outline-none transition-opacity duration-500 ease-[var(--ease-luxe)] motion-reduce:transition-none ${shown ? "opacity-100" : "opacity-0"}`}
+    >
+      <p className="label absolute left-5 top-5 z-[1] text-muted md:left-8 md:top-7" aria-live="polite">
+        {i + 1} / {images.length}
+      </p>
       <div
-        className={`relative min-h-0 flex-1 overflow-hidden ${zoom > 1 ? "cursor-zoom-out" : "cursor-zoom-in"}`}
+        className={`absolute inset-x-0 bottom-24 top-14 overflow-hidden transition-[scale,opacity] duration-500 ease-[var(--ease-luxe)] motion-reduce:transition-none md:bottom-28 md:top-8 ${shown ? "scale-100 opacity-100" : "scale-[0.97] opacity-0"} ${zoom ? "cursor-zoom-out" : "cursor-zoom-in"}`}
         onClick={(e) => {
-          if (zoom > 1) return setZoom(1);
-          const r = e.currentTarget.getBoundingClientRect();
-          setPan({ x: ((e.clientX - r.left) / r.width) * 100, y: ((e.clientY - r.top) / r.height) * 100 });
-          setZoom(2.2);
+          if (zoom) return setZoom(false);
+          setPan(at(e));
+          setZoom(true);
         }}
-        onMouseMove={(e) => {
-          if (zoom === 1) return;
-          const r = e.currentTarget.getBoundingClientRect();
-          setPan({ x: ((e.clientX - r.left) / r.width) * 100, y: ((e.clientY - r.top) / r.height) * 100 });
-        }}
+        onMouseMove={(e) => zoom && setPan(at(e))}
         onTouchStart={(e) => (touch.current = e.touches.length === 1 ? e.touches[0].clientX : null)}
         onTouchMove={(e) => {
-          if (zoom === 1 || e.touches.length !== 1) return;
+          if (!zoom || e.touches.length !== 1) return;
           const r = e.currentTarget.getBoundingClientRect();
           setPan({ x: 100 - ((e.touches[0].clientX - r.left) / r.width) * 100, y: 100 - ((e.touches[0].clientY - r.top) / r.height) * 100 });
         }}
         onTouchEnd={(e) => {
-          if (zoom > 1 || touch.current === null) return;
+          if (zoom || touch.current === null) return;
           const dx = e.changedTouches[0].clientX - touch.current;
           if (Math.abs(dx) > 50) go(dx < 0 ? 1 : -1);
           touch.current = null;
@@ -374,34 +362,20 @@ function Lightbox({ images, start, title, onClose }: { images: ProductImage[]; s
           fill
           sizes="100vw"
           quality={90}
-          className="select-none object-contain transition-transform duration-300 ease-out"
-          style={{ transform: `scale(${zoom})`, transformOrigin: `${pan.x}% ${pan.y}%` }}
+          className="animate-[fade-in_0.4s_ease-out] select-none object-contain transition-[transform] duration-500 ease-[var(--ease-luxe)]"
+          style={{ transform: `scale(${zoom ? 2.2 : 1})`, transformOrigin: `${pan.x}% ${pan.y}%` }}
           draggable={false}
         />
       </div>
-      <div className="flex h-20 shrink-0 items-center justify-center gap-3">
-        <button type="button" className="flex h-11 w-11 items-center justify-center border border-line hover:border-espresso" onClick={() => go(-1)} aria-label="Previous image">
-          <ArrowLeft size={16} />
+      <div className={`absolute inset-x-0 bottom-6 flex items-center justify-center gap-4 transition-[translate,opacity] duration-500 ease-[var(--ease-luxe)] md:bottom-9 ${shown ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"}`}>
+        <button type="button" className={`${round} h-11 w-11`} onClick={() => go(-1)} aria-label="Previous image">
+          <ArrowLeft size={15} />
         </button>
-        <div className="hidden gap-2 sm:flex">
-          {images.map((im, n) => (
-            <button
-              key={im.src}
-              type="button"
-              onClick={() => {
-                setZoom(1);
-                setI(n);
-              }}
-              aria-label={`Show image ${n + 1}`}
-              aria-current={n === i}
-              className={`relative h-12 w-10 overflow-hidden bg-tile ${n === i ? "ring-1 ring-espresso" : "opacity-60 hover:opacity-100"}`}
-            >
-              <Image src={im.src} alt="" fill sizes="40px" className="object-cover" />
-            </button>
-          ))}
-        </div>
-        <button type="button" className="flex h-11 w-11 items-center justify-center border border-line hover:border-espresso" onClick={() => go(1)} aria-label="Next image">
-          <ArrowRight size={16} />
+        <button type="button" className={`${round} h-14 w-14`} onClick={close} aria-label="Close fullscreen gallery">
+          <CloseIcon size={18} />
+        </button>
+        <button type="button" className={`${round} h-11 w-11`} onClick={() => go(1)} aria-label="Next image">
+          <ArrowRight size={15} />
         </button>
       </div>
     </div>
