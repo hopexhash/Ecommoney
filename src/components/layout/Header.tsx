@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import type { ProductSummary } from "@/lib/commerce";
-import { Wordmark } from "@/components/brand/Wordmark";
+import { HeaderWordmark } from "@/components/brand/Wordmark";
 import { BagIcon, CloseIcon, MenuIcon, SearchIcon, UserIcon, ChevronDown, PlusIcon, MinusIcon } from "@/components/ui/Icons";
 import { useBag, useUI } from "@/components/store/store";
 import { SearchOverlay } from "./SearchOverlay";
@@ -136,7 +136,7 @@ export function Header({ products, announcement }: { products: ProductSummary[];
 
             {/* centre */}
             <div className="justify-self-center" onMouseEnter={close}>
-              <Wordmark className="text-espresso" />
+              <HeaderWordmark className="text-espresso" />
             </div>
 
             {/* right */}
@@ -254,7 +254,7 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
         className={`absolute inset-y-0 left-0 flex w-[88%] max-w-[420px] flex-col bg-cream transition-transform duration-700 ease-[var(--ease-drawer)] ${open ? "translate-x-0" : "-translate-x-full"}`}
       >
         <div className="flex h-[var(--header-h)] shrink-0 items-center justify-between border-b border-line bg-cream px-5">
-          <Wordmark size="sm" />
+          <HeaderWordmark size="sm" className="text-espresso" />
           <button type="button" className="-mr-2 p-2" aria-label="Close menu" onClick={onClose}>
             <CloseIcon />
           </button>

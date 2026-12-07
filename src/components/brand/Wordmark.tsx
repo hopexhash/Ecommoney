@@ -48,6 +48,16 @@ export function Logo({ className = "", size = "md", mark = "wordmark", title = "
   );
 }
 
+/** Header wordmark: "BAGDATLI" set as live text in Arial Black. */
+export function HeaderWordmark({ className = "", size = "md" }: { className?: string; size?: "sm" | "md" }) {
+  const text = size === "sm" ? "text-[19px]" : "text-[19px] md:text-[22px] 3xl:text-[24px]";
+  return (
+    <LogoLink href="/">
+      <span className={`font-heavy block font-black leading-none tracking-[0.06em] [font-synthesis:none] ${text} ${className}`}>BAGDATLI</span>
+    </LogoLink>
+  );
+}
+
 export function Wordmark({ className = "", href = "/", size = "md", mark = "wordmark" }: { className?: string; href?: string | null; size?: Size; mark?: Mark }) {
   if (!href) return <Logo className={className} size={size} mark={mark} />;
   return (
