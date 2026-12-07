@@ -53,6 +53,8 @@ There is no photography yet. Two kinds of images are used, and every image is la
 - **AI-generated visuals** (Figma AI). Each colourway has an isolated product visual, an on-model image, a back view, a detail and a lifestyle image, generated from one fixed garment description per product (`scripts/imagery/build-prompts.mjs` → `scripts/imagery/jobs.json`) so the garment stays as consistent as AI allows. They are a visualisation, not the exact manufactured garment. Every AI file is listed in `src/data/generated-images.json`, and `scripts/imagery/ingest.mjs` registers new ones automatically.
 - **3D renders** from the procedural garment studio (`src/lib/garments`) for colourways not yet regenerated. They also power the interactive 3D viewer (`public/models/*.glb`).
 
+**Packshot style** (product images 1 and 3): one garment laid flat and viewed from above, small and centred with generous margin, on a seamless very light neutral grey (`#EEEDEA`), soft shadowless light — the calm merchandising look of a luxury grid. When the new packshots are in, set `--color-tile` in `globals.css` to `#EEEDEA` so tiles and image backgrounds are seamless. The queued generation run is `scripts/imagery/next-run.json` (packshots first).
+
 Campaign/editorial slots are defined in `src/lib/campaign.ts`. Each slot falls back to an existing image until its own file exists in `public/images/campaign/`.
 
 **Replacing with photography:** with Shopify, upload images to the product and tag the alt text with colour and role, e.g. `Essential Straight in Ecru #ecru #model` (roles: `#model #back #detail #lifestyle #angle`). Locally, replace files under `public/images/products/<handle>/<colour>/` (4:5) and remove them from `generated-images.json` so they are shown without an AI label.

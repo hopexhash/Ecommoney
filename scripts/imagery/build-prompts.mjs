@@ -6,7 +6,12 @@ import { writeFileSync } from "node:fs";
 import { loadCatalog } from "../garments/catalog-loader.mjs";
 
 const NO = "No logos, no brand names, no text, no watermark.";
-const STUDIO = "isolated on a seamless warm cream background (#F1ECE3), soft diffused studio light, subtle natural contact shadow";
+// Packshot style (reference: clean luxury merchandising grids): one flat-laid
+// product, small and centred with generous empty margin, on a seamless very
+// light neutral grey, soft even shadowless light. The storefront tile colour
+// (--color-tile) matches PACKSHOT_BG so the image edge is invisible.
+export const PACKSHOT_BG = "#EEEDEA";
+const PACKSHOT = `viewed from directly above, perfectly centred with generous empty margin on all sides (the product fills only about 55% of the frame height), on a seamless, completely uniform very light neutral grey background (${PACKSHOT_BG}), soft even shadowless studio lighting, crisp true-to-colour fabric detail, no mannequin, no hanger, no props, no model, no harsh shadow. Minimal luxury menswear e-commerce packshot`;
 const MODEL = "a tall male model in his early thirties with short dark-brown hair, light stubble and Mediterranean features";
 const PLACE = "a sunlit Mediterranean courtyard with warm limestone walls, arched doorways and travertine floor, soft natural late-morning light";
 
@@ -71,10 +76,12 @@ for (const p of products) {
     const styling = jeans ? JEANS_STYLING[p.handle] : SET_STYLING[p.handle];
     const shots = {
       front: jeans
-        ? `Photorealistic 3D product render of ${g}. Front view on an invisible ghost mannequin, full length, perfectly centred, ${STUDIO}. Premium luxury menswear e-commerce packshot. ${NO}`
-        : `Photorealistic 3D product render of ${g}. Front view on an invisible ghost mannequin, the top worn over the trousers as a complete outfit, full length, perfectly centred, ${STUDIO}. Premium luxury menswear e-commerce packshot. ${NO}`,
+        ? `Product photograph of ${g}, laid perfectly flat and straight, front side up, full length, ${PACKSHOT}. ${NO}`
+        : `Product photograph of ${g}, both pieces laid perfectly flat, front side up: the top neatly arranged above the trousers with a small gap, sleeves relaxed at the sides, ${PACKSHOT}. ${NO}`,
       model: `Editorial luxury menswear photograph of ${MODEL} wearing ${g}${jeans ? `, styled with ${styling}` : `, with ${styling}`}. Full-length, standing relaxed in ${PLACE}. Quiet luxury, old-money elegance, muted palette of cream, sand, taupe and dark brown, premium fashion campaign quality. ${NO}`,
-      back: `Photorealistic 3D product render of ${g}. Back view on an invisible ghost mannequin, full length, perfectly centred, ${STUDIO}. Premium luxury menswear e-commerce packshot. ${NO}`,
+      back: jeans
+        ? `Product photograph of ${g}, laid perfectly flat and straight, back side up showing the back pockets and waist patch, full length, ${PACKSHOT}. ${NO}`
+        : `Product photograph of ${g}, both pieces laid perfectly flat, back side up: the top neatly arranged above the trousers with a small gap, ${PACKSHOT}. ${NO}`,
       detail: jeans
         ? `Macro close-up product photograph of ${g}: the front pocket, waistband, button and topstitching, showing the denim twill texture in sharp detail, shallow depth of field, soft warm studio light, cream background tones. Luxury menswear detail shot. ${NO}`
         : `Macro close-up product photograph of ${g}: fabric texture, ribbing, seams and trims in sharp detail, shallow depth of field, soft warm studio light, cream background tones. Luxury menswear detail shot. ${NO}`,
