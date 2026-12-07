@@ -73,9 +73,9 @@ export default async function HomePage() {
           <div className="relative aspect-[4/5] overflow-hidden md:aspect-auto md:min-h-[720px] lg:h-[clamp(640px,88vh,980px)] lg:min-h-0">
             <Image src={editorial.src} alt={editorial.alt} fill sizes="(min-width:768px) 50vw, 100vw" className="object-cover object-[50%_35%] lg:object-[50%_24%]" />
           </div>
-          <div className="flex items-center bg-espresso px-(--gutter) py-20 text-white md:px-[8%] md:py-24">
+          <div className="flex items-center bg-mist px-(--gutter) py-20 text-espresso md:px-[8%] md:py-24">
             <Reveal className="max-w-md">
-              <EditorialCopy light />
+              <EditorialCopy />
             </Reveal>
           </div>
         </section>
