@@ -391,7 +391,7 @@ select.field {
   }
 }
 .rise {
-  animation: rise 1.1s var(--ease-expo) both;
+  animation: rise 1.1s var(--ease-expo) backwards;
   animation-delay: var(--d, 0ms);
 }
 
@@ -471,7 +471,7 @@ html:not(.js) .reveal-stagger > * {
   display: inline-block;
 }
 .words-in .w {
-  animation: word-up 0.85s var(--ease-expo) both;
+  animation: word-up 0.85s var(--ease-expo) backwards;
   animation-delay: calc(var(--words-delay, 250ms) + var(--i, 0) * 70ms);
 }
 .reveal-words .w {
@@ -522,7 +522,7 @@ html:not(.js) .reveal-stagger > * {
 
 /* Hero: the campaign image is unveiled from the ivory ground. */
 .hero-frame {
-  animation: unveil 1.15s var(--ease-expo) 0.1s both;
+  animation: unveil 1.15s var(--ease-expo) 0.1s backwards;
 }
 
 /* First visit in a session (html.intro, set before paint by the root layout):
