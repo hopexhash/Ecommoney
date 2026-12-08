@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useState } from "react";
 import type { CardProduct } from "@/lib/commerce/card";
 import { Price } from "@/components/ui/Price";
 
@@ -22,23 +22,13 @@ export function ProductCard({ product, priority = false, sizes = "(min-width:128
   const gallery = color.gallery?.length ? color.gallery : [color.front, ...(color.hover ? [color.hover] : [])];
   const [shown, setShown] = useState<number | null>(null);
   const [armed, setArmed] = useState(false);
-  // "touch": a finger is holding the photo — only the second photo is shown, cross-faded over the first.
-  const [touch, setTouch] = useState(false);
-  const touchTimer = useRef<number | undefined>(undefined);
-  const touchStart = useRef<number | null>(null);
-  const held = useRef(false);
-  const downAt = useRef<{ x: number; y: number } | null>(null);
-  function endTouch() {
-    window.clearTimeout(touchTimer.current);
-    downAt.current = null;
-    // Held long enough to show the photos: swallow the click that follows.
-    held.current = touchStart.current !== null;
-    touchStart.current = null;
-    setShown(null);
-  }
+  // Touch screens need no script: the browser's own tap-hover reveals the second
+  // photo (see .card-alt in globals.css) — first tap shows it, second tap opens.
 
   /** Maps the pointer's horizontal position to one of the hover photos (index ≥ 1). */
   function scrub(e: React.PointerEvent<HTMLElement>) {
+    // Touch screens use the CSS tap reveal (.card-alt) instead.
+    if (!window.matchMedia("(hover: hover)").matches) return;
     const n = gallery.length - 1;
     if (n < 1) return;
     const r = e.currentTarget.getBoundingClientRect();
@@ -51,47 +41,17 @@ export function ProductCard({ product, priority = false, sizes = "(min-width:128
       <div className="relative aspect-[4/5] overflow-hidden bg-tile">
         <Link
           href={href}
-          className="absolute inset-0 block select-none [-webkit-touch-callout:none] transition-[scale] duration-[1200ms] ease-[var(--ease-expo)] md:group-hover/card:scale-[1.03]"
+          className="card-media absolute inset-0 block select-none [-webkit-touch-callout:none] transition-[scale] duration-[1200ms] ease-[var(--ease-expo)] md:group-hover/card:scale-[1.03]"
           aria-label={`${name}, ${color.name}`}
           onPointerEnter={(e) => {
-            if (e.pointerType !== "mouse") return;
-            setTouch(false);
+            if (e.pointerType !== "mouse" || !window.matchMedia("(hover: hover)").matches) return;
             setArmed(true);
             scrub(e);
           }}
           onPointerMove={(e) => {
-            if (e.pointerType === "mouse") return scrub(e);
-            // A finger that starts moving before the hold registers is scrolling: never flash the photo.
-            const d = downAt.current;
-            if (e.pointerType === "touch" && d && touchStart.current === null && Math.hypot(e.clientX - d.x, e.clientY - d.y) > 6) {
-              window.clearTimeout(touchTimer.current);
-              downAt.current = null;
-            }
+            if (e.pointerType === "mouse") scrub(e);
           }}
           onPointerLeave={(e) => e.pointerType === "mouse" && setShown(null)}
-          // Touch: holding a finger on the photo cross-fades to the second photo
-          // (no stepping through the others); lifting fades back. A quick tap
-          // still opens the product; scrolling cancels it.
-          onPointerDown={(e) => {
-            if (e.pointerType !== "touch" || gallery.length < 2) return;
-            setTouch(true);
-            const x = e.clientX;
-            downAt.current = { x, y: e.clientY };
-            touchTimer.current = window.setTimeout(() => {
-              touchStart.current = x;
-              setShown(1);
-            }, 160);
-          }}
-          onPointerUp={() => endTouch()}
-          onPointerCancel={() => endTouch()}
-          onClick={(e) => {
-            // A hold that showed other photos ends without opening the product.
-            if (held.current) {
-              e.preventDefault();
-              held.current = false;
-            }
-          }}
-          onContextMenu={(e) => shown !== null && e.preventDefault()}
         >
           <Image
             src={color.front}
@@ -99,7 +59,7 @@ export function ProductCard({ product, priority = false, sizes = "(min-width:128
             fill
             sizes={sizes}
             loading={priority ? "eager" : "lazy"}
-            className={`object-cover transition-[opacity,transform,scale] duration-[700ms] ease-[var(--ease-luxe)] ${shown !== null && !touch ? "opacity-0" : "opacity-100"}`}
+            className={`object-cover transition-[opacity,transform,scale] duration-[700ms] ease-[var(--ease-luxe)] ${shown !== null ? "opacity-0" : "opacity-100"}`}
           />
           {/* Desktop hover scrub: moving across the image steps through the product's photos
               (on-model first). Extra photos load on first hover only. */}
@@ -113,12 +73,12 @@ export function ProductCard({ product, priority = false, sizes = "(min-width:128
                 fill
                 sizes={sizes}
                 loading={armed ? "eager" : "lazy"}
-                className={`object-cover transition-opacity ${touch ? "duration-[550ms] ease-in-out" : "duration-[450ms] ease-[var(--ease-luxe)]"} ${shown === i + 1 ? "opacity-100" : "opacity-0"}`}
+                className={`object-cover transition-opacity duration-[450ms] ease-[var(--ease-luxe)] ${i === 0 ? "card-alt" : ""} ${shown === i + 1 ? "opacity-100" : "opacity-0"}`}
               />
             ) : null,
           )}
         </Link>
-        {shown !== null && !touch && gallery.length > 2 && (
+        {shown !== null && gallery.length > 2 && (
           <div className="pointer-events-none absolute inset-x-3 top-3 z-[1] flex gap-1" aria-hidden="true">
             {gallery.slice(1).map((src, i) => (
               <span key={src} className={`h-[2px] flex-1 transition-colors duration-300 ${shown === i + 1 ? "bg-espresso/80" : "bg-espresso/15"}`} />
@@ -127,7 +87,7 @@ export function ProductCard({ product, priority = false, sizes = "(min-width:128
         )}
 
         {(product.isNew || soldOut || onSale) && (
-          <span className={`pointer-events-none absolute left-3 top-3 text-[9.5px] transition-opacity duration-300 md:group-hover/card:opacity-0 ${shown !== null ? "opacity-0" : ""} font-medium uppercase tracking-[0.18em] text-espresso`}>
+          <span className={`card-badge pointer-events-none absolute left-3 top-3 text-[9.5px] transition-opacity duration-300 md:group-hover/card:opacity-0 ${shown !== null ? "opacity-0" : ""} font-medium uppercase tracking-[0.18em] text-espresso`}>
             {soldOut ? "Sold out" : onSale ? `−${Math.round((1 - product.price / product.compareAt!) * 100)}%` : "New"}
           </span>
         )}
