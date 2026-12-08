@@ -124,7 +124,7 @@ export function Header({ products, announcement }: { products: ProductSummary[];
     timer.current = setTimeout(() => setPanel(null), 180);
   };
 
-  const navItem = "label relative flex h-full items-center text-[11px] tracking-[0.2em] text-ivory nav-link 3xl:text-[12.5px]";
+  const navItem = "label relative flex h-full items-center whitespace-nowrap text-[11px] tracking-[0.2em] text-ivory nav-link 3xl:text-[12.5px]";
 
   return (
     <>
@@ -149,7 +149,10 @@ export function Header({ products, announcement }: { products: ProductSummary[];
                   <SearchIcon />
                 </button>
               </div>
-              <nav aria-label="Primary" className="hidden h-full items-center gap-10 font-menu lg:flex">
+              <nav aria-label="Primary" className="hidden h-full items-center gap-6 font-menu lg:flex xl:gap-10">
+                <Link href="/" className={navItem} onMouseEnter={close} aria-current={pathname === "/" ? "page" : undefined}>
+                  Home
+                </Link>
                 <div className="h-full" onMouseEnter={() => open("men")}>
                   <button
                     type="button"
