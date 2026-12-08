@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import type { CardProduct } from "@/lib/commerce/card";
 import { Price } from "@/components/ui/Price";
 
@@ -11,9 +11,6 @@ import { Price } from "@/components/ui/Price";
  * Desktop hover steps through the product photos (on-model first) as the
  * pointer moves across the image.
  */
-/** Touch screens: only one card shows its second photo at a time. */
-let clearTapped: (() => void) | null = null;
-
 export function ProductCard({ product, priority = false, sizes = "(min-width:1280px) 25vw, (min-width:768px) 33vw, 50vw", initialColor }: { product: CardProduct; priority?: boolean; sizes?: string; initialColor?: string }) {
   const [colorSlug, setColorSlug] = useState(initialColor ?? product.colors[0]?.slug);
   const color = product.colors.find((c) => c.slug === colorSlug) ?? product.colors[0];
@@ -25,25 +22,21 @@ export function ProductCard({ product, priority = false, sizes = "(min-width:128
   const gallery = color.gallery?.length ? color.gallery : [color.front, ...(color.hover ? [color.hover] : [])];
   const [shown, setShown] = useState<number | null>(null);
   const [armed, setArmed] = useState(false);
-  // Touch screens: the first tap on the photo fades in the second photo, a
-  // second tap opens the product. Tapping another card moves it there; tapping
-  // anywhere else returns the photo. (Styling: .card-alt in globals.css.)
-  const [tapped, setTapped] = useState(false);
-  const mediaRef = useRef<HTMLAnchorElement>(null);
-  const tapFrom = useRef<{ x: number; y: number } | null>(null);
+  // Touch screens: while a finger rests on the photo (holding, or holding and
+  // swiping the page) the second photo fades in over the first; lifting the
+  // finger fades it back. A quick tap still opens the product.
+  const [held, setHeld] = useState(false);
+  const holdTimer = useRef<number | undefined>(undefined);
+  const heldSince = useRef(0);
   const swallowClick = useRef(false);
-  useEffect(() => {
-    if (!tapped) return;
-    const off = (e: PointerEvent) => {
-      if (!mediaRef.current?.contains(e.target as Node)) setTapped(false);
-    };
-    document.addEventListener("pointerdown", off, { passive: true });
-    return () => document.removeEventListener("pointerdown", off);
-  }, [tapped]);
+  function release() {
+    window.clearTimeout(holdTimer.current);
+    setHeld(false);
+  }
 
   /** Maps the pointer's horizontal position to one of the hover photos (index ≥ 1). */
   function scrub(e: React.PointerEvent<HTMLElement>) {
-    // Touch screens use the CSS tap reveal (.card-alt) instead.
+    // Touch screens use the hold reveal (.card-alt) instead.
     if (!window.matchMedia("(hover: hover)").matches) return;
     const n = gallery.length - 1;
     if (n < 1) return;
@@ -57,32 +50,31 @@ export function ProductCard({ product, priority = false, sizes = "(min-width:128
       <div className="relative aspect-[4/5] overflow-hidden bg-tile">
         <Link
           href={href}
-          ref={mediaRef}
-          data-tapped={tapped || undefined}
-          // Driven by the finger itself (pointer events), not by click or
-          // hover emulation, which iOS Safari handles inconsistently.
-          onPointerDown={(e) => {
+          data-held={held || undefined}
+          // Touch events (not pointer events): they keep firing while the
+          // page scrolls under the finger, so the photo stays until release.
+          onTouchStart={() => {
+            if (gallery.length < 2) return;
             swallowClick.current = false;
-            tapFrom.current = e.pointerType === "touch" ? { x: e.clientX, y: e.clientY } : null;
+            window.clearTimeout(holdTimer.current);
+            holdTimer.current = window.setTimeout(() => {
+              heldSince.current = Date.now();
+              setHeld(true);
+            }, 110);
           }}
-          onPointerCancel={() => (tapFrom.current = null)}
-          onPointerUp={(e) => {
-            const from = tapFrom.current;
-            tapFrom.current = null;
-            if (e.pointerType !== "touch" || !from || tapped || gallery.length < 2) return;
-            if (Math.hypot(e.clientX - from.x, e.clientY - from.y) > 10) return; // a scroll, not a tap
-            swallowClick.current = true;
-            clearTapped?.();
-            setTapped(true);
-            clearTapped = () => setTapped(false);
+          onTouchEnd={() => {
+            // A long hold was for looking, not for opening the product.
+            if (held && Date.now() - heldSince.current > 350) swallowClick.current = true;
+            release();
           }}
+          onTouchCancel={release}
           onClick={(e) => {
-            // The tap that revealed the second photo does not open the product.
             if (swallowClick.current) {
               e.preventDefault();
               swallowClick.current = false;
             }
           }}
+          onContextMenu={(e) => held && e.preventDefault()}
           className="card-media absolute inset-0 block select-none [-webkit-touch-callout:none] transition-[scale] duration-[1200ms] ease-[var(--ease-expo)] md:group-hover/card:scale-[1.03]"
           aria-label={`${name}, ${color.name}`}
           onPointerEnter={(e) => {
