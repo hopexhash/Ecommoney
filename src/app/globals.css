@@ -887,12 +887,32 @@ html.js .font-gate:not([data-ready]) {
 
 /* Product cards on touch screens (as on aurelien-online.com): the first tap
    fades in the second photo over the first, the second tap opens the product.
-   ProductCard sets data-tapped on touch taps only, so this needs no media query. */
-.card-media .card-alt {
-  transition: opacity 0.35s var(--ease-luxe);
-}
+   Two triggers, so it works on every phone browser:
+   - the browser's own tap-hover (:hover; the visibility change is what makes
+     iOS treat the first tap as "show" rather than "open"), and
+   - data-tapped, set by ProductCard from the finger itself, which keeps it
+     working when iOS hover gets stuck on an earlier card. */
 .card-media[data-tapped] .card-alt {
   opacity: 1 !important;
+}
+@media (hover: none) {
+  .card-media .card-alt {
+    visibility: hidden;
+    transition:
+      opacity 0.35s var(--ease-luxe),
+      visibility 0s linear 0.35s;
+  }
+  .card-media:hover .card-alt,
+  .card-media[data-tapped] .card-alt {
+    visibility: visible;
+    opacity: 1 !important;
+    transition:
+      opacity 0.35s var(--ease-luxe),
+      visibility 0s;
+  }
+  .group\/card:has(.card-media:hover) .card-badge {
+    opacity: 0;
+  }
 }
 .group\/card:has(.card-media[data-tapped]) .card-badge {
   opacity: 0;
