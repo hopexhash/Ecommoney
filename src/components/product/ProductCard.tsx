@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { CardProduct } from "@/lib/commerce/card";
 import { Price } from "@/components/ui/Price";
 
@@ -33,6 +33,23 @@ export function ProductCard({ product, priority = false, sizes = "(min-width:128
     window.clearTimeout(holdTimer.current);
     setHeld(false);
   }
+  // Safety net: however the touch ends (even if Safari takes the gesture over),
+  // the photo always returns, so the next hold starts from a clean state.
+  useEffect(() => {
+    if (!held) return;
+    const end = () => {
+      window.clearTimeout(holdTimer.current);
+      setHeld(false);
+    };
+    window.addEventListener("touchend", end, { passive: true });
+    window.addEventListener("touchcancel", end, { passive: true });
+    window.addEventListener("blur", end);
+    return () => {
+      window.removeEventListener("touchend", end);
+      window.removeEventListener("touchcancel", end);
+      window.removeEventListener("blur", end);
+    };
+  }, [held]);
 
   /** Maps the pointer's horizontal position to one of the hover photos (index ≥ 1). */
   function scrub(e: React.PointerEvent<HTMLElement>) {
@@ -64,7 +81,7 @@ export function ProductCard({ product, priority = false, sizes = "(min-width:128
           }}
           onTouchEnd={() => {
             // A long hold was for looking, not for opening the product.
-            if (held && Date.now() - heldSince.current > 350) swallowClick.current = true;
+            if (held && Date.now() - heldSince.current > 150) swallowClick.current = true;
             release();
           }}
           onTouchCancel={release}
@@ -75,7 +92,8 @@ export function ProductCard({ product, priority = false, sizes = "(min-width:128
             }
           }}
           onContextMenu={(e) => held && e.preventDefault()}
-          className="card-media absolute inset-0 block select-none [-webkit-touch-callout:none] transition-[scale] duration-[1200ms] ease-[var(--ease-expo)] md:group-hover/card:scale-[1.03]"
+          draggable={false}
+          className="card-media absolute inset-0 block select-none [-webkit-touch-callout:none] [-webkit-user-drag:none] transition-[scale] duration-[1200ms] ease-[var(--ease-expo)] md:group-hover/card:scale-[1.03]"
           aria-label={`${name}, ${color.name}`}
           onPointerEnter={(e) => {
             if (e.pointerType !== "mouse" || !window.matchMedia("(hover: hover)").matches) return;
@@ -93,6 +111,7 @@ export function ProductCard({ product, priority = false, sizes = "(min-width:128
             fill
             sizes={sizes}
             loading={priority ? "eager" : "lazy"}
+            draggable={false}
             className={`object-cover transition-[opacity,transform,scale] duration-[700ms] ease-[var(--ease-luxe)] ${shown !== null ? "opacity-0" : "opacity-100"}`}
           />
           {/* Desktop hover scrub: moving across the image steps through the product's photos
@@ -106,7 +125,11 @@ export function ProductCard({ product, priority = false, sizes = "(min-width:128
                 aria-hidden="true"
                 fill
                 sizes={sizes}
-                loading={armed ? "eager" : "lazy"}
+                // The second photo always loads with the card (low priority), so a
+                // hold on a phone never reveals an empty frame.
+                loading={armed || i === 0 ? "eager" : "lazy"}
+                fetchPriority={armed ? "auto" : "low"}
+                draggable={false}
                 className={`object-cover transition-opacity duration-[450ms] ease-[var(--ease-luxe)] ${i === 0 ? "card-alt" : ""} ${shown === i + 1 ? "opacity-100" : "opacity-0"}`}
               />
             ) : null,
