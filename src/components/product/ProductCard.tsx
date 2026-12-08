@@ -30,6 +30,8 @@ export function ProductCard({ product, priority = false, sizes = "(min-width:128
   // anywhere else returns the photo. (Styling: .card-alt in globals.css.)
   const [tapped, setTapped] = useState(false);
   const mediaRef = useRef<HTMLAnchorElement>(null);
+  const tapFrom = useRef<{ x: number; y: number } | null>(null);
+  const swallowClick = useRef(false);
   useEffect(() => {
     if (!tapped) return;
     const off = (e: PointerEvent) => {
@@ -57,12 +59,29 @@ export function ProductCard({ product, priority = false, sizes = "(min-width:128
           href={href}
           ref={mediaRef}
           data-tapped={tapped || undefined}
-          onClick={(e) => {
-            if (tapped || gallery.length < 2 || window.matchMedia("(hover: hover)").matches) return;
-            e.preventDefault();
+          // Driven by the finger itself (pointer events), not by click or
+          // hover emulation, which iOS Safari handles inconsistently.
+          onPointerDown={(e) => {
+            swallowClick.current = false;
+            tapFrom.current = e.pointerType === "touch" ? { x: e.clientX, y: e.clientY } : null;
+          }}
+          onPointerCancel={() => (tapFrom.current = null)}
+          onPointerUp={(e) => {
+            const from = tapFrom.current;
+            tapFrom.current = null;
+            if (e.pointerType !== "touch" || !from || tapped || gallery.length < 2) return;
+            if (Math.hypot(e.clientX - from.x, e.clientY - from.y) > 10) return; // a scroll, not a tap
+            swallowClick.current = true;
             clearTapped?.();
             setTapped(true);
             clearTapped = () => setTapped(false);
+          }}
+          onClick={(e) => {
+            // The tap that revealed the second photo does not open the product.
+            if (swallowClick.current) {
+              e.preventDefault();
+              swallowClick.current = false;
+            }
           }}
           className="card-media absolute inset-0 block select-none [-webkit-touch-callout:none] transition-[scale] duration-[1200ms] ease-[var(--ease-expo)] md:group-hover/card:scale-[1.03]"
           aria-label={`${name}, ${color.name}`}

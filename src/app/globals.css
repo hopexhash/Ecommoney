@@ -886,16 +886,14 @@ html.js .font-gate:not([data-ready]) {
 }
 
 /* Product cards on touch screens (as on aurelien-online.com): the first tap
-   fades in the second photo over the first, the second tap opens the product
-   (ProductCard sets data-tapped). */
-@media (hover: none) {
-  .card-media .card-alt {
-    transition: opacity 0.35s var(--ease-luxe);
-  }
-  .card-media[data-tapped] .card-alt {
-    opacity: 1 !important;
-  }
-  .group\/card:has(.card-media[data-tapped]) .card-badge {
-    opacity: 0;
-  }
+   fades in the second photo over the first, the second tap opens the product.
+   ProductCard sets data-tapped on touch taps only, so this needs no media query. */
+.card-media .card-alt {
+  transition: opacity 0.35s var(--ease-luxe);
+}
+.card-media[data-tapped] .card-alt {
+  opacity: 1 !important;
+}
+.group\/card:has(.card-media[data-tapped]) .card-badge {
+  opacity: 0;
 }
