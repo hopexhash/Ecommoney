@@ -885,25 +885,17 @@ html.js .font-gate:not([data-ready]) {
   }
 }
 
-/* Product cards on touch screens (as on aurelien-online.com): a tap puts the
-   photo in :hover, which reveals the second photo over the first; the browser
-   then needs a second tap to open the product. The visibility change is what
-   tells iOS to hold that first tap. No script, so it responds instantly. */
+/* Product cards on touch screens (as on aurelien-online.com): the first tap
+   fades in the second photo over the first, the second tap opens the product
+   (ProductCard sets data-tapped). */
 @media (hover: none) {
   .card-media .card-alt {
-    visibility: hidden;
-    transition:
-      opacity 0.35s var(--ease-luxe),
-      visibility 0s linear 0.35s;
+    transition: opacity 0.35s var(--ease-luxe);
   }
-  .card-media:hover .card-alt {
-    visibility: visible;
+  .card-media[data-tapped] .card-alt {
     opacity: 1 !important;
-    transition:
-      opacity 0.35s var(--ease-luxe),
-      visibility 0s;
   }
-  .group\/card:has(.card-media:hover) .card-badge {
+  .group\/card:has(.card-media[data-tapped]) .card-badge {
     opacity: 0;
   }
 }

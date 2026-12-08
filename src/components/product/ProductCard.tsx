@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { CardProduct } from "@/lib/commerce/card";
 import { Price } from "@/components/ui/Price";
 
@@ -11,6 +11,9 @@ import { Price } from "@/components/ui/Price";
  * Desktop hover steps through the product photos (on-model first) as the
  * pointer moves across the image.
  */
+/** Touch screens: only one card shows its second photo at a time. */
+let clearTapped: (() => void) | null = null;
+
 export function ProductCard({ product, priority = false, sizes = "(min-width:1280px) 25vw, (min-width:768px) 33vw, 50vw", initialColor }: { product: CardProduct; priority?: boolean; sizes?: string; initialColor?: string }) {
   const [colorSlug, setColorSlug] = useState(initialColor ?? product.colors[0]?.slug);
   const color = product.colors.find((c) => c.slug === colorSlug) ?? product.colors[0];
@@ -22,8 +25,19 @@ export function ProductCard({ product, priority = false, sizes = "(min-width:128
   const gallery = color.gallery?.length ? color.gallery : [color.front, ...(color.hover ? [color.hover] : [])];
   const [shown, setShown] = useState<number | null>(null);
   const [armed, setArmed] = useState(false);
-  // Touch screens need no script: the browser's own tap-hover reveals the second
-  // photo (see .card-alt in globals.css) — first tap shows it, second tap opens.
+  // Touch screens: the first tap on the photo fades in the second photo, a
+  // second tap opens the product. Tapping another card moves it there; tapping
+  // anywhere else returns the photo. (Styling: .card-alt in globals.css.)
+  const [tapped, setTapped] = useState(false);
+  const mediaRef = useRef<HTMLAnchorElement>(null);
+  useEffect(() => {
+    if (!tapped) return;
+    const off = (e: PointerEvent) => {
+      if (!mediaRef.current?.contains(e.target as Node)) setTapped(false);
+    };
+    document.addEventListener("pointerdown", off, { passive: true });
+    return () => document.removeEventListener("pointerdown", off);
+  }, [tapped]);
 
   /** Maps the pointer's horizontal position to one of the hover photos (index ≥ 1). */
   function scrub(e: React.PointerEvent<HTMLElement>) {
@@ -41,6 +55,15 @@ export function ProductCard({ product, priority = false, sizes = "(min-width:128
       <div className="relative aspect-[4/5] overflow-hidden bg-tile">
         <Link
           href={href}
+          ref={mediaRef}
+          data-tapped={tapped || undefined}
+          onClick={(e) => {
+            if (tapped || gallery.length < 2 || window.matchMedia("(hover: hover)").matches) return;
+            e.preventDefault();
+            clearTapped?.();
+            setTapped(true);
+            clearTapped = () => setTapped(false);
+          }}
           className="card-media absolute inset-0 block select-none [-webkit-touch-callout:none] transition-[scale] duration-[1200ms] ease-[var(--ease-expo)] md:group-hover/card:scale-[1.03]"
           aria-label={`${name}, ${color.name}`}
           onPointerEnter={(e) => {
